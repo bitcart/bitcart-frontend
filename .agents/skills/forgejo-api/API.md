@@ -157,7 +157,7 @@ to add one label silently strips every other label off the issue, and the bare `
 
 | Action              | Request                                                                                 |
 | ------------------- | --------------------------------------------------------------------------------------- |
-| List runs           | `GET /repos/{owner}/{repo}/actions/runs?limit=50` → `{workflow_runs: […]}`              |
+| List runs           | `GET /repos/{owner}/{repo}/actions/runs?page=1&limit=50` → `{workflow_runs: […]}`       |
 | Run from a web URL  | `GET /repos/{owner}/{repo}/actions/runs?run_number={index}`                             |
 | Get one run         | `GET /repos/{owner}/{repo}/actions/runs/{run_id}`                                       |
 | Jobs of a run       | `GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs` → a bare array                   |
@@ -181,9 +181,9 @@ runs list returns that one run with its `id`, and in the jobs list each job's `h
 run index as `{run_id}` 404s with "resource does not exist", which means a wrong id, not a missing
 endpoint.
 
-- **Always pass `limit` to the runs list.** Without it, the list returns every run in the repo at
-  once, each inlining a repository object and the triggering `event_payload`. `jq`-select what you
-  need even with `limit`. The list also filters by `event`, `status`, `head_sha`, `ref` and
+- **Always pass `page` to the runs list.** Without `page` it ignores `limit` and returns every run in
+  the repo at once, each inlining a repository object and the triggering `event_payload`. `jq`-select
+  what you need even when paging. The list also filters by `event`, `status`, `head_sha`, `ref` and
   `workflow_id`.
 - A run's fields: `title`, `commit_sha`, `prettyref` (the PR as `#<index>` for a PR run),
   `workflow_id`, `status` and `html_url`.
