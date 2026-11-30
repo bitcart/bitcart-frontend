@@ -46,6 +46,6 @@ export default defineConfig({
     //* The readiness probe targets the preview: it renders without the API.
     url: `${E2E_BASE_URL}/preview/flow`,
 
-    reuseExistingServer: true,
+    reuseExistingServer: !isCI,
   },
 })

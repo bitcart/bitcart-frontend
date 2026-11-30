@@ -43,6 +43,6 @@ export default defineConfig({
   webServer: {
     command: `pnpm preview --port ${E2E_PORT}`,
     url: E2E_BASE_URL,
-    reuseExistingServer: true,
+    reuseExistingServer: !isCI,
   },
 })

@@ -39,6 +39,6 @@ export default defineConfig({
   webServer: {
     command: "pnpm preview",
     url: "http://localhost:3011",
-    reuseExistingServer: true,
+    reuseExistingServer: !isCI,
   },
 })
