@@ -17,6 +17,7 @@ export const createInvoicePromocodeDefault = ``
 export const createInvoiceProductsTwoExclusiveMinOne = 0
 
 export const createInvoiceProductsDefault = {}
+export const createInvoiceExpirationOneMin = 1
 
 export const CreateInvoice = zod.object({
   metadata: zod
@@ -43,7 +44,7 @@ export const CreateInvoice = zod.object({
       zod.record(zod.string(), zod.int().gt(createInvoiceProductsTwoExclusiveMinOne)),
     ])
     .default(createInvoiceProductsDefault),
-  expiration: zod.union([zod.int().min(1), zod.null()]).optional(),
+  expiration: zod.union([zod.int().min(createInvoiceExpirationOneMin), zod.null()]).optional(),
   payment_methods: zod.union([zod.array(zod.string()), zod.null()]).optional(),
 })
 

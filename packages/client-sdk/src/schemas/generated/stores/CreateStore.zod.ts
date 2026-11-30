@@ -30,7 +30,6 @@ export const CreateStore = zod.object({
       recommended_fee_target_blocks: 1,
       show_recommended_fee: true,
       use_dark_mode: false,
-      use_html_templates: false,
       email_required: true,
       ask_address: false,
       randomize_wallet_selection: false,

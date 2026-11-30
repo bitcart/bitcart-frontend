@@ -18,7 +18,8 @@ import type {
   PublicProduct,
 } from "../../../schemas/generated"
 
-export const getProductsCategoriesResponseMock = (): string[] =>
+export const getProductsCategoriesResponseMock = (overrideResponse?: string[]): string[] =>
+  overrideResponse ??
   Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, () => faker.word.sample())
 
 export const getProductsGetMaxProductPriceResponseMock = (): Money =>

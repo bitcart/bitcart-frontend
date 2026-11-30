@@ -29,6 +29,7 @@ import { BitcartApiConfig } from "../../../config"
 import {
   DisplayTemplate,
   OffsetPaginationDisplayTemplate,
+  TemplateTestResult,
   TemplatesBatchAction200,
   TemplatesGetCount200,
 } from "../../../schemas/generated"
@@ -39,6 +40,8 @@ import type {
   HTTPValidationError,
   OffsetPaginationDisplayTemplateOutput,
   OptionalUpdateTemplate,
+  TemplateTestRequest,
+  TemplateTestResultOutput,
   TemplatesBatchAction200Output,
   TemplatesGetCount200Output,
   TemplatesGetTemplateListParams,
@@ -47,7 +50,10 @@ import type {
 import { createApiFailureError } from "../utils"
 
 const getHeaders = (
-  ...sources: (RequestInit["headers"] | Record<string, string | undefined>)[]
+  ...sources: (
+    | RequestInit["headers"]
+    | Record<string, string | number | boolean | bigint | readonly string[] | undefined>
+  )[]
 ) => {
   const seen = new Set<string>()
   const layers: [string, string | readonly string[]][][] = []
@@ -61,10 +67,13 @@ const getHeaders = (
               source as Iterable<Iterable<string>>,
               (entry) => Array.from(entry) as [string, string],
             )
-          : Object.entries<string | readonly string[] | undefined>(source)
+          : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(
+              source,
+            )
     const layer: [string, string | readonly string[]][] = []
     for (const [name, value] of entries) {
-      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, value])
+      if (value !== undefined && !seen.has(name.toLowerCase()))
+        layer.push([name, typeof value === "object" ? value : String(value)])
     }
     for (const [name] of layer) seen.add(name.toLowerCase())
     layers.push(layer)
@@ -362,6 +371,111 @@ export function useTemplatesGetTemplateListSuspense<
   return withQueryKey(query, queryOptions.queryKey)
 }
 
+export const getTemplatesTestTemplateUrl = (modelId: string) => {
+  return `${BitcartApiConfig.baseUrl}/templates/${modelId}/test`
+}
+
+/**
+ * @summary Test Template
+ */
+export const templatesTestTemplate = async (
+  modelId: string,
+  templateTestRequest: TemplateTestRequest,
+  options?: RequestInit,
+  fetchFn?: typeof globalThis.fetch,
+): Promise<TemplateTestResultOutput> => {
+  const res = await (fetchFn ?? fetch)(getTemplatesTestTemplateUrl(modelId), {
+    ...options,
+    method: "POST",
+    headers: getHeaders({ "Content-Type": "application/json" }, options?.headers),
+    body: JSON.stringify(templateTestRequest),
+  })
+
+  const contentType = (res.headers.get("content-type") ?? "").toLowerCase()
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text()
+  if (!res.ok) throw createApiFailureError(res, body)
+  const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
+  const data = contentType.includes("json") ? TemplateTestResult.parse(parsedBody) : parsedBody
+  return data
+}
+
+export const getTemplatesTestTemplateMutationKey = () => ["templatesTestTemplate"] as const
+
+export const getTemplatesTestTemplateMutationOptions = <
+  TError = globalThis.Error & { info?: HTTPValidationError; status?: number },
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof templatesTestTemplate>>,
+    TError,
+    TemplatesTestTemplateMutationVariables,
+    TContext
+  >
+  fetch?: RequestInit
+  fetcher?: typeof globalThis.fetch
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof templatesTestTemplate>>,
+  TError,
+  TemplatesTestTemplateMutationVariables,
+  TContext
+> => {
+  const mutationKey = getTemplatesTestTemplateMutationKey()
+  const {
+    mutation: mutationOptions,
+    fetch: fetchOptions,
+    fetcher: fetcherFn,
+  } = options
+    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, fetch: undefined }
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof templatesTestTemplate>>,
+    TemplatesTestTemplateMutationVariables
+  > = (props) => {
+    const { modelId, data } = props ?? {}
+
+    return templatesTestTemplate(modelId, data, fetchOptions, fetcherFn)
+  }
+
+  return { mutationFn, ...mutationOptions }
+}
+
+export type TemplatesTestTemplateMutationResult = NonNullable<
+  Awaited<ReturnType<typeof templatesTestTemplate>>
+>
+export type TemplatesTestTemplateMutationBody = TemplateTestRequest
+export type TemplatesTestTemplateMutationError = globalThis.Error & {
+  info?: HTTPValidationError
+  status?: number
+}
+export type TemplatesTestTemplateMutationVariables = { modelId: string; data: TemplateTestRequest }
+
+/** @summary Test Template */
+export const useTemplatesTestTemplate = <
+  TError = globalThis.Error & { info?: HTTPValidationError; status?: number },
+  TContext = unknown,
+>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof templatesTestTemplate>>,
+      TError,
+      TemplatesTestTemplateMutationVariables,
+      TContext
+    >
+    fetch?: RequestInit
+    fetcher?: typeof globalThis.fetch
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof templatesTestTemplate>>,
+  TError,
+  TemplatesTestTemplateMutationVariables,
+  TContext
+> => {
+  return useMutation(getTemplatesTestTemplateMutationOptions(options), queryClient)
+}
 export const getTemplatesListItemsUrl = (params?: TemplatesListItemsParams) => {
   const normalizedParams = new URLSearchParams()
 

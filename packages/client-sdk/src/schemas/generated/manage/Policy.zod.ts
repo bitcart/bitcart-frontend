@@ -17,7 +17,6 @@ export const policyAllowAnonymousConfiguratorDefault = true
 export const policyCaptchaSitekeyDefault = ``
 export const policyAdminThemeUrlDefault = ``
 export const policyCaptchaTypeDefault = `none`
-export const policyUseHtmlTemplatesDefault = false
 export const policyGlobalTemplatesDefault = {}
 export const policyExplorerUrlsDefault = {}
 export const policyRpcUrlsDefault = {}
@@ -40,7 +39,6 @@ export const Policy = zod.object({
   captcha_type: zod
     .enum(["cloudflare_turnstile", "hcaptcha", "none"])
     .default(policyCaptchaTypeDefault),
-  use_html_templates: zod.boolean().default(policyUseHtmlTemplatesDefault),
   global_templates: zod.record(zod.string(), zod.string()).default(policyGlobalTemplatesDefault),
   explorer_urls: zod.record(zod.string(), zod.string()).default(policyExplorerUrlsDefault),
   rpc_urls: zod.record(zod.string(), zod.string()).default(policyRpcUrlsDefault),

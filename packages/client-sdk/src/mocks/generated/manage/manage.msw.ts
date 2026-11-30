@@ -32,7 +32,6 @@ export const getManageGetPoliciesResponseMock = (): PolicyResponse | PublicPolic
       captcha_sitekey: faker.string.alpha({ length: { min: 10, max: 20 } }),
       admin_theme_url: faker.string.alpha({ length: { min: 10, max: 20 } }),
       captcha_type: faker.string.alpha({ length: { min: 10, max: 20 } }),
-      use_html_templates: faker.datatype.boolean(),
       global_templates: {
         [faker.string.alphanumeric(5)]: faker.string.alpha({ length: { min: 10, max: 20 } }),
       },
@@ -69,7 +68,6 @@ export const getManageGetPoliciesResponseMock = (): PolicyResponse | PublicPolic
       captcha_sitekey: faker.string.alpha({ length: { min: 10, max: 20 } }),
       admin_theme_url: faker.string.alpha({ length: { min: 10, max: 20 } }),
       captcha_type: faker.string.alpha({ length: { min: 10, max: 20 } }),
-      use_html_templates: faker.datatype.boolean(),
       global_templates: {
         [faker.string.alphanumeric(5)]: faker.string.alpha({ length: { min: 10, max: 20 } }),
       },
@@ -101,7 +99,6 @@ export const getManageSetPoliciesResponseMock = (
   captcha_sitekey: faker.string.alpha({ length: { min: 10, max: 20 } }),
   admin_theme_url: faker.string.alpha({ length: { min: 10, max: 20 } }),
   captcha_type: faker.helpers.arrayElement(["cloudflare_turnstile", "hcaptcha", "none"] as const),
-  use_html_templates: faker.datatype.boolean(),
   global_templates: {
     [faker.string.alphanumeric(5)]: faker.string.alpha({ length: { min: 10, max: 20 } }),
   },
@@ -178,7 +175,10 @@ export const getManageGetJobStatusResponseMock = (
   ...overrideResponse,
 })
 
-export const getManageGetRatesinfoResponseMock = (): RateSourceInfo[] =>
+export const getManageGetRatesinfoResponseMock = (
+  overrideResponse?: RateSourceInfo[],
+): RateSourceInfo[] =>
+  overrideResponse ??
   Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     name: faker.string.alpha({ length: { min: 10, max: 20 } }),
     fetched_at: faker.helpers.arrayElement([

@@ -4,6 +4,10 @@
  */
 import * as zod from "zod"
 
+import { TemplateFormat } from "./TemplateFormat.zod"
+
+export const displayTemplateFormatDefault = "text"
+
 export const DisplayTemplate = zod.object({
   created: zod.iso.datetime({ offset: true }).describe("Creation timestamp of the object."),
   updated: zod
@@ -15,6 +19,7 @@ export const DisplayTemplate = zod.object({
     .describe("Metadata associated with the object."),
   name: zod.string(),
   text: zod.string(),
+  format: TemplateFormat.default(displayTemplateFormatDefault),
   id: zod.string(),
   user_id: zod.string(),
 })

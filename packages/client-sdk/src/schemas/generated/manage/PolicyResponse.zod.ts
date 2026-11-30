@@ -17,7 +17,6 @@ export const policyResponseAllowAnonymousConfiguratorDefault = true
 export const policyResponseCaptchaSitekeyDefault = ``
 export const policyResponseAdminThemeUrlDefault = ``
 export const policyResponseCaptchaTypeDefault = `none`
-export const policyResponseUseHtmlTemplatesDefault = false
 export const policyResponseGlobalTemplatesDefault = {}
 export const policyResponseExplorerUrlsDefault = {}
 export const policyResponseRpcUrlsDefault = {}
@@ -40,7 +39,6 @@ export const PolicyResponse = zod.looseObject({
   captcha_sitekey: zod.string().default(policyResponseCaptchaSitekeyDefault),
   admin_theme_url: zod.string().default(policyResponseAdminThemeUrlDefault),
   captcha_type: zod.string().default(policyResponseCaptchaTypeDefault),
-  use_html_templates: zod.boolean().default(policyResponseUseHtmlTemplatesDefault),
   global_templates: zod
     .record(zod.string(), zod.string())
     .default(policyResponseGlobalTemplatesDefault),

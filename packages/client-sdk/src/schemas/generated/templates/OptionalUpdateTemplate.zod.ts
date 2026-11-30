@@ -4,6 +4,10 @@
  */
 import * as zod from "zod"
 
+import { TemplateFormat } from "./TemplateFormat.zod"
+
+export const optionalUpdateTemplateFormatDefault = "text"
+
 export const OptionalUpdateTemplate = zod.object({
   metadata: zod
     .record(zod.string(), zod.unknown())
@@ -11,6 +15,7 @@ export const OptionalUpdateTemplate = zod.object({
     .describe("Metadata associated with the object."),
   name: zod.union([zod.string(), zod.null()]).optional(),
   text: zod.union([zod.string(), zod.null()]).optional(),
+  format: TemplateFormat.default(optionalUpdateTemplateFormatDefault),
 })
 
 export type OptionalUpdateTemplate = zod.input<typeof OptionalUpdateTemplate>

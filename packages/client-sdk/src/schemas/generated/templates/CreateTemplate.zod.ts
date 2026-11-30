@@ -4,6 +4,10 @@
  */
 import * as zod from "zod"
 
+import { TemplateFormat } from "./TemplateFormat.zod"
+
+export const createTemplateFormatDefault = "text"
+
 export const CreateTemplate = zod.object({
   metadata: zod
     .record(zod.string(), zod.unknown())
@@ -11,6 +15,7 @@ export const CreateTemplate = zod.object({
     .describe("Metadata associated with the object."),
   name: zod.string(),
   text: zod.string(),
+  format: TemplateFormat.default(createTemplateFormatDefault),
 })
 
 export type CreateTemplate = zod.input<typeof CreateTemplate>

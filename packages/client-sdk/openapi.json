@@ -4,7 +4,7 @@
     "title": "Bitcart",
     "summary": "Bitcart Merchants API",
     "description": "Read the docs at https://docs.bitcart.ai",
-    "version": "0.11.0.1",
+    "version": "0.11.1.0",
     "x-bitcart-surface": "public",
     "x-bitcart-plugins": []
   },
@@ -2373,6 +2373,65 @@
               "application/json": {
                 "schema": {
                   "title": "Response Templates Get Template List"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/templates/{model_id}/test": {
+      "post": {
+        "tags": [
+          "templates"
+        ],
+        "summary": "Test Template",
+        "operationId": "templates_test_template",
+        "security": [
+          {
+            "Bearer": [
+              "template_management"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateTestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateTestResult"
                 }
               }
             }
@@ -9744,7 +9803,6 @@
               "recommended_fee_target_blocks": 1,
               "show_recommended_fee": true,
               "use_dark_mode": false,
-              "use_html_templates": false,
               "email_required": true,
               "ask_address": false,
               "randomize_wallet_selection": false,
@@ -9831,6 +9889,10 @@
           "text": {
             "type": "string",
             "title": "Text"
+          },
+          "format": {
+            "$ref": "#/components/schemas/TemplateFormat",
+            "default": "text"
           }
         },
         "type": "object",
@@ -10917,7 +10979,6 @@
               "recommended_fee_target_blocks": 1,
               "show_recommended_fee": true,
               "use_dark_mode": false,
-              "use_html_templates": false,
               "email_required": true,
               "ask_address": false,
               "randomize_wallet_selection": false,
@@ -11043,6 +11104,10 @@
           "text": {
             "type": "string",
             "title": "Text"
+          },
+          "format": {
+            "$ref": "#/components/schemas/TemplateFormat",
+            "default": "text"
           },
           "id": {
             "type": "string",
@@ -12659,7 +12724,6 @@
               "recommended_fee_target_blocks": 1,
               "show_recommended_fee": true,
               "use_dark_mode": false,
-              "use_html_templates": false,
               "email_required": true,
               "ask_address": false,
               "randomize_wallet_selection": false,
@@ -12763,6 +12827,10 @@
               }
             ],
             "title": "Text"
+          },
+          "format": {
+            "$ref": "#/components/schemas/TemplateFormat",
+            "default": "text"
           }
         },
         "type": "object",
@@ -13042,11 +13110,6 @@
             "title": "Captcha Type",
             "default": "none"
           },
-          "use_html_templates": {
-            "type": "boolean",
-            "title": "Use Html Templates",
-            "default": false
-          },
           "global_templates": {
             "additionalProperties": {
               "type": "string"
@@ -13162,11 +13225,6 @@
             "type": "string",
             "title": "Captcha Type",
             "default": "none"
-          },
-          "use_html_templates": {
-            "type": "boolean",
-            "title": "Use Html Templates",
-            "default": false
           },
           "global_templates": {
             "additionalProperties": {
@@ -13296,11 +13354,6 @@
             "type": "string",
             "title": "Captcha Type",
             "default": "none"
-          },
-          "use_html_templates": {
-            "type": "boolean",
-            "title": "Use Html Templates",
-            "default": false
           },
           "global_templates": {
             "additionalProperties": {
@@ -13512,7 +13565,6 @@
               "recommended_fee_target_blocks": 1,
               "show_recommended_fee": true,
               "use_dark_mode": false,
-              "use_html_templates": false,
               "email_required": true,
               "ask_address": false,
               "randomize_wallet_selection": false,
@@ -13795,11 +13847,6 @@
             "title": "Use Dark Mode",
             "default": false
           },
-          "use_html_templates": {
-            "type": "boolean",
-            "title": "Use Html Templates",
-            "default": false
-          },
           "email_required": {
             "type": "boolean",
             "title": "Email Required",
@@ -13944,6 +13991,98 @@
           "token"
         ],
         "title": "TOTPAuth"
+      },
+      "TemplateFormat": {
+        "type": "string",
+        "enum": [
+          "text",
+          "html"
+        ],
+        "title": "TemplateFormat"
+      },
+      "TemplateTestRequest": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "owner_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Id"
+          }
+        },
+        "type": "object",
+        "title": "TemplateTestRequest"
+      },
+      "TemplateTestResult": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "default": ""
+          },
+          "is_html": {
+            "type": "boolean",
+            "title": "Is Html",
+            "default": false
+          },
+          "line": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line"
+          },
+          "source_line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Line"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "title": "TemplateTestResult"
       },
       "Token": {
         "properties": {

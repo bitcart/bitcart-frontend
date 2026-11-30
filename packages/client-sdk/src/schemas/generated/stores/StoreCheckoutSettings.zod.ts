@@ -14,7 +14,6 @@ export const storeCheckoutSettingsCustomLogoLinkDefault = ``
 export const storeCheckoutSettingsRecommendedFeeTargetBlocksDefault = 1
 export const storeCheckoutSettingsShowRecommendedFeeDefault = true
 export const storeCheckoutSettingsUseDarkModeDefault = false
-export const storeCheckoutSettingsUseHtmlTemplatesDefault = false
 export const storeCheckoutSettingsEmailRequiredDefault = true
 export const storeCheckoutSettingsAskAddressDefault = false
 export const storeCheckoutSettingsRandomizeWalletSelectionDefault = false
@@ -37,7 +36,6 @@ export const StoreCheckoutSettings = zod.object({
     .default(storeCheckoutSettingsRecommendedFeeTargetBlocksDefault),
   show_recommended_fee: zod.boolean().default(storeCheckoutSettingsShowRecommendedFeeDefault),
   use_dark_mode: zod.boolean().default(storeCheckoutSettingsUseDarkModeDefault),
-  use_html_templates: zod.boolean().default(storeCheckoutSettingsUseHtmlTemplatesDefault),
   email_required: zod.boolean().default(storeCheckoutSettingsEmailRequiredDefault),
   ask_address: zod.boolean().default(storeCheckoutSettingsAskAddressDefault),
   randomize_wallet_selection: zod

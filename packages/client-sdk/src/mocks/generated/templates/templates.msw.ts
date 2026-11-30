@@ -12,9 +12,26 @@ import type {
   DisplayTemplate,
   OffsetPaginationDisplayTemplate,
   OptionalUpdateTemplate,
+  TemplateTestRequest,
+  TemplateTestResult,
   TemplatesBatchAction200,
   TemplatesGetCount200,
 } from "../../../schemas/generated"
+
+export const getTemplatesTestTemplateResponseMock = (
+  overrideResponse: Partial<Extract<TemplateTestResult, object>> = {},
+): TemplateTestResult => ({
+  ok: faker.datatype.boolean(),
+  text: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  is_html: faker.datatype.boolean(),
+  line: faker.helpers.arrayElement([faker.number.int(), null]),
+  source_line: faker.helpers.arrayElement([
+    faker.string.alpha({ length: { min: 10, max: 20 } }),
+    null,
+  ]),
+  error: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
+  ...overrideResponse,
+})
 
 export const getTemplatesListItemsResponseMock = (
   overrideResponse: Partial<Extract<OffsetPaginationDisplayTemplate, object>> = {},
@@ -29,6 +46,7 @@ export const getTemplatesListItemsResponseMock = (
       metadata: faker.helpers.arrayElement([{}, undefined]),
       name: faker.string.alpha({ length: { min: 10, max: 20 } }),
       text: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      format: faker.helpers.arrayElement(["text", "html"] as const),
       id: faker.string.alpha({ length: { min: 10, max: 20 } }),
       user_id: faker.string.alpha({ length: { min: 10, max: 20 } }),
     }),
@@ -50,6 +68,7 @@ export const getTemplatesCreateItemResponseMock = (
   metadata: faker.helpers.arrayElement([{}, undefined]),
   name: faker.string.alpha({ length: { min: 10, max: 20 } }),
   text: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  format: faker.helpers.arrayElement(["text", "html"] as const),
   id: faker.string.alpha({ length: { min: 10, max: 20 } }),
   user_id: faker.string.alpha({ length: { min: 10, max: 20 } }),
   ...overrideResponse,
@@ -65,6 +84,7 @@ export const getTemplatesGetItemResponseMock = (
   metadata: faker.helpers.arrayElement([{}, undefined]),
   name: faker.string.alpha({ length: { min: 10, max: 20 } }),
   text: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  format: faker.helpers.arrayElement(["text", "html"] as const),
   id: faker.string.alpha({ length: { min: 10, max: 20 } }),
   user_id: faker.string.alpha({ length: { min: 10, max: 20 } }),
   ...overrideResponse,
@@ -78,6 +98,7 @@ export const getTemplatesUpdateItemResponseMock = (
   metadata: faker.helpers.arrayElement([{}, undefined]),
   name: faker.string.alpha({ length: { min: 10, max: 20 } }),
   text: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  format: faker.helpers.arrayElement(["text", "html"] as const),
   id: faker.string.alpha({ length: { min: 10, max: 20 } }),
   user_id: faker.string.alpha({ length: { min: 10, max: 20 } }),
   ...overrideResponse,
@@ -91,6 +112,7 @@ export const getTemplatesDeleteItemResponseMock = (
   metadata: faker.helpers.arrayElement([{}, undefined]),
   name: faker.string.alpha({ length: { min: 10, max: 20 } }),
   text: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  format: faker.helpers.arrayElement(["text", "html"] as const),
   id: faker.string.alpha({ length: { min: 10, max: 20 } }),
   user_id: faker.string.alpha({ length: { min: 10, max: 20 } }),
   ...overrideResponse,
@@ -113,6 +135,30 @@ export const getTemplatesGetTemplateListMockHandler = (
       }
 
       return new HttpResponse(null, { status: 200 })
+    },
+    options,
+  )
+}
+
+export const getTemplatesTestTemplateMockHandler = (
+  overrideResponse?:
+    | TemplateTestResult
+    | ((
+        info: Parameters<HttpResponseResolver<{ modelId: string }, TemplateTestRequest>>[0],
+      ) => Promise<TemplateTestResult> | TemplateTestResult),
+  options?: RequestHandlerOptions,
+) => {
+  return http.post<{ modelId: string }, TemplateTestRequest>(
+    "*/templates/:modelId/test",
+    async (info: Parameters<HttpResponseResolver<{ modelId: string }, TemplateTestRequest>>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getTemplatesTestTemplateResponseMock(),
+        { status: 200 },
+      )
     },
     options,
   )
@@ -289,6 +335,7 @@ export const getTemplatesBatchActionMockHandler = (
 }
 export const getTemplatesMock = () => [
   getTemplatesGetTemplateListMockHandler(),
+  getTemplatesTestTemplateMockHandler(),
   getTemplatesListItemsMockHandler(),
   getTemplatesCreateItemMockHandler(),
   getTemplatesGetCountMockHandler(),
