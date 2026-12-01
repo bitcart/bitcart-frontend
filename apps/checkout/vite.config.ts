@@ -20,6 +20,9 @@ export default defineConfig({
   },
 
   preview: {
+    //! The prerender fetches this server at `localhost`, which glibc can resolve to ::1 for listening
+    //! but to 127.0.0.1 for connecting in containers without IPv6 (TanStack/router#6275).
+    host: "127.0.0.1",
     port: DEV_ENV_PORT,
     strictPort: true,
   },
