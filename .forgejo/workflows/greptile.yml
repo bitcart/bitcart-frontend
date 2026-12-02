@@ -1,11 +1,15 @@
 name: Greptile
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
+    inputs:
+      pull-request:
+        description: "Number of the pull request to review"
+        type: string
+        required: true
 
 concurrency:
-  group: ${{ github.workflow_ref }}-${{ github.event.pull_request.number || github.sha }}
+  group: ${{ github.workflow_ref }}-${{ inputs.pull-request }}
   cancel-in-progress: true
 
 permissions:
@@ -17,5 +21,6 @@ jobs:
     uses: bitcart/bitcart-actions/.forgejo/workflows/greptile-review.yml@master
     with:
       forgejo-audience: ${{ vars.GREPTILE_FORGEJO_AUDIENCE }}
+      pull-request: ${{ inputs.pull-request }}
     secrets:
       greptile-api-key: ${{ secrets.GREPTILE_API_KEY }}

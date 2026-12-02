@@ -1,14 +1,19 @@
 name: Greptile Mention
 
 on:
-  #* Runs from the default branch only. The review action checks out nothing until it has
-  #* confirmed, through the API alone, that the commenter can write to the repository and that the
-  #* pull request isn't from a fork.
-  issue_comment: # zizmor: ignore[dangerous-triggers]
-    types: [created]
+  workflow_dispatch:
+    inputs:
+      pull-request:
+        description: "Number of the pull request to review"
+        type: string
+        required: true
+      comment-id:
+        description: "ID of the comment that requested the review"
+        type: string
+        required: true
 
 concurrency:
-  group: ${{ github.workflow_ref }}-${{ github.event.issue.number }}
+  group: ${{ github.workflow_ref }}-${{ inputs.pull-request }}
   cancel-in-progress: false
 
 permissions:
@@ -20,5 +25,7 @@ jobs:
     uses: bitcart/bitcart-actions/.forgejo/workflows/greptile-review.yml@master
     with:
       forgejo-audience: ${{ vars.GREPTILE_FORGEJO_AUDIENCE }}
+      pull-request: ${{ inputs.pull-request }}
+      comment-id: ${{ inputs.comment-id }}
     secrets:
       greptile-api-key: ${{ secrets.GREPTILE_API_KEY }}
