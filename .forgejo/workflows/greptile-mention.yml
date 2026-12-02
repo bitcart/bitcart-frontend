@@ -8,7 +8,7 @@ on:
     types: [created]
 
 concurrency:
-  group: ${{ github.workflow_ref }}
+  group: ${{ github.workflow_ref }}-${{ github.event.issue.number }}
   cancel-in-progress: false
 
 permissions:
