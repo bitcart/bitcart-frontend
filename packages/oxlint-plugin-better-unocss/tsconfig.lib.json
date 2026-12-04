@@ -1,0 +1,18 @@
+{
+  "extends": [
+    "@bitcart/configs/by-package-type/lib-ts",
+    "@bitcart/configs/by-target-platform/nodejs-ts"
+  ],
+
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "isolatedDeclarations": true,
+
+    "paths": {
+      "#/*": ["./src/*"]
+    }
+  },
+
+  "include": ["src"]
+}

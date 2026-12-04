@@ -15,17 +15,15 @@ const AutocompleteClear: React.FC<AutocompleteClearProps> = ({ className, ...pro
     <AutocompletePrimitive.Clear
       className={cn(
         `
-          end-0.5 size-8 rounded-md
-          pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11
-          sm:size-7
-          [&_svg:not-[class*='size-']]:size-4.5
-          sm:[&_svg:not-[class*='size-']]:size-4
-          absolute top-1/2 inline-flex shrink-0 -translate-y-1/2 cursor-pointer items-center
-          justify-center border border-transparent opacity-80
-          transition-[color,background-color,box-shadow,opacity] outline-none
+          outline-none border border-transparent rounded-md opacity-80 inline-flex shrink-0 size-8
+          cursor-pointer transition-[color,background-color,box-shadow,opacity] items-center end-0.5
+          top-1/2 justify-center absolute -translate-y-1/2
           hover:opacity-100
-          pointer-coarse:after:absolute
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
+          [&_svg]:shrink-0 [&_svg]:pointer-events-none
+          [&_svg:not-[class*='size-']]:size-4.5
+          sm:size-7
+          sm:[&_svg:not-[class*='size-']]:size-4
+          pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:absolute
         `,
 
         className,
@@ -62,20 +60,19 @@ export const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
 
   return (
     <AutocompletePrimitive.InputGroup
-      className="text-foreground relative w-full not-has-[>*.w-full]:w-fit has-disabled:opacity-64"
+      className="text-foreground w-full relative has-disabled:opacity-64 not-has-[>*.w-full]:w-fit"
       data-slot="autocomplete-input-group"
     >
       {startAddon && (
         <div
           aria-hidden="true"
           className={cn(`
-            inset-y-0
-            [&_svg:not-[class*='size-']]:size-4.5
-            sm:[&_svg:not-[class*='size-']]:size-4
-            [&_svg]:-mx-0.5
-            pointer-events-none absolute start-px z-10 flex items-center
-            ps-[calc(var(--spacing)*3-1px)] opacity-80
+            ps-[calc(var(--spacing)*3-1px)] opacity-80 flex pointer-events-none items-center
+            start-px inset-y-0 absolute z-10
             has-[+[data-size=sm]]:ps-[calc(var(--spacing)*2.5-1px)]
+            [&_svg:not-[class*='size-']]:size-4.5
+            [&_svg]:-mx-0.5
+            sm:[&_svg:not-[class*='size-']]:size-4
           `)}
           data-slot="autocomplete-start-addon"
         >
@@ -85,22 +82,21 @@ export const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
 
       <AutocompletePrimitive.Input
         className={cn(
-          startAddon &&
-            `
-              sm:[&>[data-slot=autocomplete-input]]:data-[size=sm]:ps-[calc(var(--spacing)*7-1px)]
-              sm:*:data-[slot=autocomplete-input]:ps-[calc(var(--spacing)*8-1px)]
-              *:data-[slot=autocomplete-input]:ps-[calc(var(--spacing)*8.5-1px)]
-              [&>[data-slot=autocomplete-input]]:data-[size=sm]:ps-[calc(var(--spacing)*7.5-1px)]
-            `,
-
           {
             [`
-              [&>[data-slot=autocomplete-input]]:has-[+[data-slot=autocomplete-trigger],+[data-slot=autocomplete-clear]]:pe-6.5
-            `]: sizeValue === "sm",
+              [&>[data-slot=autocomplete-input]]:data-[size=sm]:ps-[calc(var(--spacing)*7.5-1px)]
+              *:data-[slot=autocomplete-input]:ps-[calc(var(--spacing)*8.5-1px)]
+              sm:[&>[data-slot=autocomplete-input]]:data-[size=sm]:ps-[calc(var(--spacing)*7-1px)]
+              sm:*:data-[slot=autocomplete-input]:ps-[calc(var(--spacing)*8-1px)]
+            `]: startAddon,
+          },
 
-            [`
-              [&>[data-slot=autocomplete-input]]:has-[+[data-slot=autocomplete-trigger],+[data-slot=autocomplete-clear]]:pe-7
-            `]: sizeValue !== "sm",
+          {
+            [`[&>[data-slot=autocomplete-input]]:has-[+[data-slot=autocomplete-trigger],+[data-slot=autocomplete-clear]]:pe-6.5`]:
+              sizeValue === "sm",
+
+            [`[&>[data-slot=autocomplete-input]]:has-[+[data-slot=autocomplete-trigger],+[data-slot=autocomplete-clear]]:pe-7`]:
+              sizeValue !== "sm",
           },
           className,
         )}
@@ -113,17 +109,17 @@ export const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
         <AutocompleteTrigger
           className={cn(
             `
-              size-8 rounded-md
-              pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11
-              sm:size-7
-              [&_svg:not-[class*='size-']]:size-4.5
-              sm:[&_svg:not-[class*='size-']]:size-4
-              absolute top-1/2 inline-flex shrink-0 -translate-y-1/2 cursor-pointer items-center
-              justify-center border border-transparent opacity-80 transition-colors outline-none
+              outline-none border border-transparent rounded-md opacity-80 inline-flex shrink-0
+              size-8 cursor-pointer transition-colors items-center top-1/2 justify-center absolute
+              -translate-y-1/2
               hover:opacity-100
+              [&_svg]:shrink-0 [&_svg]:pointer-events-none
+              [&_svg:not-[class*='size-']]:size-4.5
+              sm:size-7
               has-[+[data-slot=autocomplete-clear]]:hidden
+              sm:[&_svg:not-[class*='size-']]:size-4
+              pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11
               pointer-coarse:after:absolute
-              [&_svg]:pointer-events-none [&_svg]:shrink-0
             `,
 
             {
@@ -143,17 +139,17 @@ export const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
         <AutocompleteClear
           className={cn(
             `
-              size-8 rounded-md
-              pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11
-              sm:size-7
-              [&_svg:not-[class*='size-']]:size-4.5
-              sm:[&_svg:not-[class*='size-']]:size-4
-              absolute top-1/2 inline-flex shrink-0 -translate-y-1/2 cursor-pointer items-center
-              justify-center border border-transparent opacity-80 transition-colors outline-none
+              outline-none border border-transparent rounded-md opacity-80 inline-flex shrink-0
+              size-8 cursor-pointer transition-colors items-center top-1/2 justify-center absolute
+              -translate-y-1/2
               hover:opacity-100
+              [&_svg]:shrink-0 [&_svg]:pointer-events-none
+              [&_svg:not-[class*='size-']]:size-4.5
+              sm:size-7
               has-[+[data-slot=autocomplete-clear]]:hidden
+              sm:[&_svg:not-[class*='size-']]:size-4
+              pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11
               pointer-coarse:after:absolute
-              [&_svg]:pointer-events-none [&_svg]:shrink-0
             `,
 
             {

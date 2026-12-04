@@ -20,14 +20,14 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({
   const { t } = useLingui()
 
   return (
-    <div className={cn("gap-6 flex w-full flex-col", className)}>
+    <div className={cn("flex flex-col gap-6 w-full", className)}>
       {category !== "all" && (
-        <div className="gap-2 flex flex-wrap items-center">
-          <span className="text-muted-foreground text-sm font-medium pr-3">
+        <div className="flex flex-wrap gap-2 items-center">
+          <span className="text-sm text-muted-foreground font-medium pr-3">
             {t`Active filters:`}
           </span>
 
-          <div className="gap-3 flex">
+          <div className="flex gap-3">
             <Badge variant="default">
               <span className="capitalize">{category}</span>
 
@@ -35,7 +35,7 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({
                 onClick={filterControls.handleCategoryReset}
                 size="icon-sm"
                 variant="ghost"
-                className="p-1 size-a hover:bg-primary-foreground/20 rounded-full"
+                className="p-1 rounded-full size-a hover:bg-primary-foreground/20"
               >
                 <X />
               </Button>
@@ -49,7 +49,7 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({
                   onClick={filterControls.handleSubcategoryReset}
                   size="icon-sm"
                   variant="ghost"
-                  className="p-0.25 size-a hover:bg-secondary-foreground/20 rounded-full"
+                  className="p-0.25 rounded-full size-a hover:bg-secondary-foreground/20"
                 >
                   <X />
                 </Button>
@@ -65,13 +65,12 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({
 
       {filteredEntries.length === 0 ? (
         <div
-          className="
-            py-12 h-70
+          className={cn(`
+            py-12 text-center flex flex-col gap-2 h-70 items-center justify-center
             md:h-110
-            gap-2 flex flex-col items-center justify-center text-center
-          "
+          `)}
         >
-          <p className="text-muted-foreground text-lg">
+          <p className="text-lg text-muted-foreground">
             {t`No entries found matching your criteria.`}
           </p>
 
@@ -98,7 +97,7 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({
             </span>
           </div>
 
-          <div className="md:grid-cols-2 lg:grid-cols-3 gap-6 grid grid-cols-1">
+          <div className="gap-6 grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2">
             {filteredEntries.map((entry) => (
               <CatalogEntryCard key={entry.id} data={entry} />
             ))}

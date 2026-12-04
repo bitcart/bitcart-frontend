@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import {
   Button,
   Collapsible,
@@ -12,11 +13,11 @@ import { defineStory } from "@/common/ui/story-factory"
 
 const DEFAULT_PROPS = {
   defaultOpen: false,
-  className: "gap-2 w-80 flex flex-col",
+  className: "flex flex-col gap-2 w-80" satisfies ClassName,
 
   children: (
     <>
-      <div className="px-4 gap-4 flex items-center justify-between">
+      <div className="px-4 flex gap-4 items-center justify-between">
         <h4 className="text-sm font-semibold">Connected wallets (3)</h4>
 
         <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
@@ -25,16 +26,16 @@ const DEFAULT_PROPS = {
         </CollapsibleTrigger>
       </div>
 
-      <div className="border-border rounded-md px-4 py-2 font-mono text-sm border">
+      <div className="text-sm font-mono px-4 py-2 border border-border rounded-md">
         bc1qxy2k…0wlh
       </div>
 
-      <CollapsibleContent className="gap-2 flex flex-col">
-        <div className="border-border rounded-md px-4 py-2 font-mono text-sm border">
+      <CollapsibleContent className="flex flex-col gap-2">
+        <div className="text-sm font-mono px-4 py-2 border border-border rounded-md">
           bc1q9d3e…7klm
         </div>
 
-        <div className="border-border rounded-md px-4 py-2 font-mono text-sm border">
+        <div className="text-sm font-mono px-4 py-2 border border-border rounded-md">
           bc1p5cyx…4fnr
         </div>
       </CollapsibleContent>

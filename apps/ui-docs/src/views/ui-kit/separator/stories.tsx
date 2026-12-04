@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { Separator, type SeparatorProps } from "@bitcart/ui-kit/components"
 import { values } from "remeda"
 
@@ -6,7 +7,7 @@ import { defineStory } from "@/common/ui/story-factory"
 
 const DEFAULT_PROPS = {
   orientation: "horizontal",
-  className: "w-64",
+  className: "w-64" satisfies ClassName,
 } satisfies SeparatorProps
 
 export const VARIANT_PRESET_MAP: StoryComponentVariantPresetMap<typeof Separator> = {
@@ -19,7 +20,7 @@ export const VARIANT_PRESET_MAP: StoryComponentVariantPresetMap<typeof Separator
   vertical: {
     variant: "Vertical",
     description: "Stretches to the height of its flex container, for inline groups",
-    initial: { ...DEFAULT_PROPS, orientation: "vertical", className: "h-16" },
+    initial: { ...DEFAULT_PROPS, orientation: "vertical", className: "h-16" satisfies ClassName },
   },
 }
 

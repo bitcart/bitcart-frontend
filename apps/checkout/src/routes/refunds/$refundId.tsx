@@ -55,10 +55,10 @@ function RefundUnavailable() {
       <CheckoutHeader />
 
       <div className="px-8 py-12 text-center">
-        <AlertCircleIcon className="mb-4 size-12 text-muted-foreground mx-auto" />
+        <AlertCircleIcon className="text-muted-foreground mx-auto mb-4 size-12" />
         <p className="text-lg font-semibold">{t`Refund unavailable`}</p>
 
-        <p className="mt-1 text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground mt-1">
           {t`This refund is no longer available. Contact the store that issued it.`}
         </p>
       </div>

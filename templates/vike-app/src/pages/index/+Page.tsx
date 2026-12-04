@@ -7,12 +7,11 @@ export default function Page() {
   return (
     <div
       className={cn(`
-        px-4 py-16
+        px-4 py-16 flex items-center justify-center min-h-dvh
         md:min-h-[calc(100dvh-4rem)]
-        flex min-h-dvh items-center justify-center
       `)}
     >
-      <h1 className="text-4xl font-bold sm:text-6xl text-center">{t`Hello, World!`}</h1>
+      <h1 className="text-4xl font-bold text-center sm:text-6xl">{t`Hello, World!`}</h1>
     </div>
   )
 }

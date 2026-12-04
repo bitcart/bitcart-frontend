@@ -26,19 +26,18 @@ export const ToggleGroup: React.FC<ToggleGroupProps> = ({
   children,
   ...props
 }) => {
+  const layoutClassName =
+    variant === "outline"
+      ? buttonGroupVariants({ orientation })
+      : cn("flex gap-0.5 w-fit", { "flex-col": orientation === "vertical" })
+
   return (
     <ToggleGroupPrimitive
       data-slot="toggle-group"
       data-variant={variant}
       data-size={size}
       orientation={orientation}
-      className={cn(
-        variant === "outline"
-          ? buttonGroupVariants({ orientation })
-          : ["gap-0.5 flex w-fit", orientation === "vertical" && "flex-col"],
-
-        className,
-      )}
+      className={cn(layoutClassName, className)}
       {...props}
     >
       <ToggleGroupContext value={{ variant, size, orientation }}>{children}</ToggleGroupContext>

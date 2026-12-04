@@ -50,13 +50,13 @@ export const CatalogFilterControls: React.FC<CatalogFilterControlsProps> = ({
   )
 
   return (
-    <div className={cn("gap-8 flex flex-col", className)}>
-      <div className="gap-4 flex flex-col">
-        <h3 className="text-muted-foreground text-sm font-medium tracking-wide px-3 uppercase">
+    <div className={cn("flex flex-col gap-8", className)}>
+      <div className="flex flex-col gap-4">
+        <h3 className="text-sm text-muted-foreground tracking-wide font-medium px-3 uppercase">
           {t`Categories`}
         </h3>
 
-        <div className="gap-2 flex flex-col">
+        <div className="flex flex-col gap-2">
           <CatalogFilterOption
             isActive={filterState.category === "all"}
             icon={<CatalogEntryCategoryIcon category="all" />}
@@ -84,12 +84,12 @@ export const CatalogFilterControls: React.FC<CatalogFilterControlsProps> = ({
 
       {/* Subcategories for merchants */}
       {filterState.category === "merchant" && (
-        <div className="gap-4 flex flex-col">
-          <h3 className="text-muted-foreground text-sm font-medium tracking-wide px-3 uppercase">
+        <div className="flex flex-col gap-4">
+          <h3 className="text-sm text-muted-foreground tracking-wide font-medium px-3 uppercase">
             {t`Merchant Types`}
           </h3>
 
-          <div className="gap-2 flex flex-col">
+          <div className="flex flex-col gap-2">
             <CatalogFilterOption
               isActive={filterState.subcategory === undefined}
               icon={<CatalogEntrySubcategoryIcon subcategoryId="all" />}

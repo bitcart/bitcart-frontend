@@ -16,11 +16,11 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ className, ...props }) => 
       data-slot="code-block"
       className={cn(
         `
-          group/code-block rounded-lg bg-muted/50 text-sm text-foreground
+          group/code-block text-sm text-foreground border rounded-lg bg-muted/50 flex flex-col
+          min-w-0 w-full relative overflow-hidden
           has-[>[data-slot=code-block-content]:focus-visible]:border-ring
+          has-[>[data-slot=code-block-content]:focus-visible]:ring-3
           has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50
-          min-w-0
-          relative flex w-full flex-col overflow-hidden border has-[>[data-slot=code-block-content]:focus-visible]:ring-3
         `,
 
         className,
@@ -37,7 +37,7 @@ export const CodeBlockHeader: React.FC<CodeBlockHeaderProps> = ({ className, ...
     <div
       data-slot="code-block-header"
       className={cn(
-        "gap-2 px-4 py-1.5 text-muted-foreground min-w-0 flex shrink-0 items-center border-b",
+        "text-muted-foreground px-4 py-1.5 border-b flex shrink-0 gap-2 min-w-0 items-center",
         className,
       )}
       {...props}
@@ -63,7 +63,7 @@ export const CodeBlockActions: React.FC<CodeBlockActionsProps> = ({ className, .
   return (
     <div
       data-slot="code-block-actions"
-      className={cn("-my-1 -me-2 gap-1 ms-auto flex shrink-0 items-center", className)}
+      className={cn("ms-auto flex shrink-0 gap-1 items-center -my-1 -me-2", className)}
       {...props}
     />
   )
@@ -121,10 +121,9 @@ export const CodeBlockContent: React.FC<CodeBlockContentProps> = ({ className, .
       tabIndex={0}
       className={cn(
         `
-          p-4 font-mono leading-relaxed
-          min-h-0
-          min-w-0
-          overflow-auto text-start outline-none [&_span]:text-[color:var(--shiki-light)] dark:[&_span]:text-[color:var(--shiki-dark)]
+          leading-relaxed font-mono p-4 text-start outline-none min-h-0 min-w-0 overflow-auto
+          [&_span]:text-[color:var(--shiki-light)]
+          dark:[&_span]:text-[color:var(--shiki-dark)]
         `,
 
         className,

@@ -24,13 +24,13 @@ const SocketConnectionStatusBannerContent: React.FC<SocketConnectionStatusBanner
     <div
       role="status"
       className={cn(`
-        gap-3 px-5 py-3 border-border bg-muted/40 text-muted-foreground text-xs flex flex-wrap
-        items-center justify-between border-b
+        text-xs text-muted-foreground px-5 py-3 border-b border-border bg-muted/40 flex flex-wrap
+        gap-3 items-center justify-between
       `)}
     >
-      <div className="gap-4 flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col gap-4">
         {(Array.isArray(message) ? message : [message]).map((line, index) => (
-          <div key={index} className="gap-2 flex items-start">
+          <div key={index} className="flex gap-2 items-start">
             {index === 0 && icon}
             <span>{line}</span>
           </div>
@@ -67,7 +67,7 @@ export const SocketConnectionStatusBanner: React.FC<SocketConnectionStatusBanner
   } else if (isReconnecting) {
     return (
       <SocketConnectionStatusBannerContent
-        icon={<Loader2Icon className="size-3.5 animate-spin shrink-0" />}
+        icon={<Loader2Icon className="shrink-0 size-3.5 animate-spin" />}
         message={t`Connection lost, reconnecting...`}
       />
     )
@@ -79,7 +79,7 @@ export const SocketConnectionStatusBanner: React.FC<SocketConnectionStatusBanner
 
     return (
       <SocketConnectionStatusBannerContent
-        icon={<WifiOffIcon className="size-3.5 shrink-0" />}
+        icon={<WifiOffIcon className="shrink-0 size-3.5" />}
         message={bannerMessage}
         onRetry={reconnect}
       />
@@ -92,7 +92,7 @@ export const SocketConnectionStatusBanner: React.FC<SocketConnectionStatusBanner
 
     return (
       <SocketConnectionStatusBannerContent
-        icon={<WifiOffIcon className="size-3.5 shrink-0" />}
+        icon={<WifiOffIcon className="shrink-0 size-3.5" />}
         message={bannerMessage}
         onRetry={reconnect}
       />

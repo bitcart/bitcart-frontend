@@ -21,6 +21,8 @@ export type TrailingParams<TParams extends unknown[]> = TParams extends [unknown
 
 export type AccountHandle = `@${string}`
 
+export type ClassName = string
+
 /**
  * Connection state and controls for a socket subscription.
  */

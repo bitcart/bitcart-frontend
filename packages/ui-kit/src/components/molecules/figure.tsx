@@ -15,7 +15,7 @@ export type FigureProps = React.ComponentProps<"figure"> & {}
 export const Figure: React.FC<FigureProps> = ({ className, ...props }) => {
   return (
     <FigureZoom>
-      <figure data-slot="figure" className={cn("my-8 not-prose", className)} {...props} />
+      <figure data-slot="figure" className={cn("not-prose my-8", className)} {...props} />
     </FigureZoom>
   )
 }
@@ -29,15 +29,18 @@ export const FigureImage: React.FC<FigureImageProps> = ({ className, alt, ...pro
   return (
     <div
       data-slot="figure-image"
-      className="relative mx-auto w-fit max-w-full in-[[data-slot=figure-gallery]]:w-full"
+      className="mx-auto max-w-full w-fit relative in-[[data-slot=figure-gallery]]:w-full"
     >
       <img
         alt={alt}
         loading="lazy"
         className={cn(
           FIGURE_FRAME_CLASS_NAME,
-          "block h-auto max-w-full",
-          "in-[[data-slot=figure-gallery]]:aspect-[4/3] in-[[data-slot=figure-gallery]]:w-full in-[[data-slot=figure-gallery]]:object-cover in-[[data-slot=figure-gallery]]:object-top",
+          "h-auto max-w-full block",
+          `
+            in-[[data-slot=figure-gallery]]:w-full in-[[data-slot=figure-gallery]]:aspect-[4/3]
+            in-[[data-slot=figure-gallery]]:object-cover in-[[data-slot=figure-gallery]]:object-top
+          `,
           className,
         )}
         {...props}
@@ -50,9 +53,8 @@ export const FigureImage: React.FC<FigureImageProps> = ({ className, alt, ...pro
           payload={id}
           aria-label={alt ? t`Enlarge image: ${alt}` : t`Enlarge image`}
           className={cn(`
-            inset-0 rounded-xl focus-visible:outline-ring
-            absolute cursor-zoom-in outline-offset-2
-            focus-visible:outline-3
+            outline-offset-2 rounded-xl cursor-zoom-in inset-0 absolute
+            focus-visible:outline-3 focus-visible:outline-ring
           `)}
         />
       )}
@@ -82,7 +84,7 @@ export const FigureVideoEmbed: React.FC<FigureVideoEmbedProps> = ({
       data-slot="figure-video-embed"
       className={cn(
         FIGURE_FRAME_CLASS_NAME,
-        "bg-muted aspect-video relative w-full overflow-hidden",
+        "bg-muted w-full aspect-video relative overflow-hidden",
         className,
       )}
     >
@@ -92,7 +94,7 @@ export const FigureVideoEmbed: React.FC<FigureVideoEmbedProps> = ({
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
-          className="inset-0 absolute size-full"
+          className="size-full inset-0 absolute"
         />
       ) : (
         <button
@@ -100,24 +102,22 @@ export const FigureVideoEmbed: React.FC<FigureVideoEmbedProps> = ({
           aria-label={t`Play video: ${title}`}
           onClick={() => setIsPlayerLoaded(true)}
           className={cn(`
-            group inset-0 focus-visible:outline-ring
-            absolute
-            size-full cursor-pointer outline-offset-[-4px]
-            focus-visible:outline-3
+            group outline-offset-[-4px] size-full cursor-pointer inset-0 absolute
+            focus-visible:outline-3 focus-visible:outline-ring
           `)}
         >
           <img src={poster} alt="" loading="lazy" className="size-full object-cover" />
 
           <span
             className={cn(`
-              size-16 bg-primary text-primary-foreground shadow-lg
-              absolute
-              top-1/2 left-1/2 flex -translate-1/2 items-center justify-center rounded-full transition-transform
+              text-primary-foreground rounded-full bg-primary flex size-16 shadow-lg
+              transition-transform items-center left-1/2 top-1/2 justify-center absolute
+              -translate-1/2
               group-hover:scale-110
               motion-reduce:transition-none
             `)}
           >
-            <Play aria-hidden className="size-7 ml-1 fill-current" />
+            <Play aria-hidden className="ml-1 size-7 fill-current" />
           </span>
         </button>
       )}

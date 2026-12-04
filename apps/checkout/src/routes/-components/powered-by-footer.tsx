@@ -12,10 +12,10 @@ export const PoweredByFooter = () => {
     return null
   } else
     return (
-      <div className="py-4 gap-2 flex items-center justify-center">
-        <span className="text-muted-foreground text-sm">{t`Powered by`}</span>
+      <div className="py-4 flex gap-2 items-center justify-center">
+        <span className="text-sm text-muted-foreground">{t`Powered by`}</span>
 
-        <ExternalLink href="https://bitcart.ai" className="gap-1.5 flex items-center">
+        <ExternalLink href="https://bitcart.ai" className="flex gap-1.5 items-center">
           <BitcartWordmarkIcon className="h-5 w-auto" />
         </ExternalLink>
       </div>

@@ -1,4 +1,5 @@
 import { Button, ScrollArea } from "@bitcart/ui-kit/components"
+import { cn } from "@bitcart/ui-kit/utils"
 import { Plural, useLingui } from "@lingui/react/macro"
 import { RssIcon } from "lucide-react"
 import { useMemo } from "react"
@@ -54,11 +55,15 @@ export const ListPage: React.FC<ListPageProps> = ({ posts, filter }) => {
   const [featuredPost, ...otherPosts] = filteredPosts
 
   return (
-    <div className="max-w-7xl px-4 md:px-6 lg:px-8 pt-4 md:pt-8 pb-10 md:pb-14 mx-auto">
-      <div className="gap-4 lg:flex-row lg:items-center flex flex-col justify-between">
+    <div className="mx-auto px-4 pb-10 pt-4 max-w-7xl lg:px-8 md:px-6 md:pb-14 md:pt-8">
+      <div className="flex flex-col gap-4 justify-between lg:flex-row lg:items-center">
         <div className="min-w-0">
-          <div className="gap-2 lg:justify-start flex items-center justify-between">
-            <h1 className="text-sm font-medium text-muted-foreground gap-2 min-w-0 flex items-center">
+          <div className="flex gap-2 items-center justify-between lg:justify-start">
+            <h1
+              className={cn(`
+                text-sm text-muted-foreground font-medium flex gap-2 min-w-0 items-center
+              `)}
+            >
               {author && <AuthorAvatar author={author} className="size-5" />}
 
               <span className="text-foreground truncate">{title}</span>
@@ -74,30 +79,34 @@ export const ListPage: React.FC<ListPageProps> = ({ posts, filter }) => {
               role="link"
               nativeButton={false}
               render={<a href={RSS_FEED_PATH} aria-label={t`RSS feed`} title={t`RSS feed`} />}
-              className="-my-1.5 shrink-0"
+              className="shrink-0 -my-1.5"
             >
               <RssIcon aria-hidden />
             </Button>
           </div>
 
-          <p className="mt-0.5 text-sm text-muted-foreground lg:truncate">{description}</p>
+          <p className="text-sm text-muted-foreground mt-0.5 lg:truncate">{description}</p>
         </div>
 
         {/* Below `lg`, the row runs to the screen edges, so a cut-off pill shows that it scrolls. */}
         <ScrollArea
           scrollFade
-          className="max-lg:-mx-4 max-lg:w-[calc(100%+2rem)] md:max-lg:-mx-6 md:max-lg:w-[calc(100%+3rem)] lg:w-auto lg:shrink-0"
+          className={cn(`
+            lg:shrink-0 lg:w-auto
+            max-lg:w-[calc(100%+2rem)] max-lg:-mx-4
+            md:max-lg:w-[calc(100%+3rem)] md:max-lg:-mx-6
+          `)}
         >
-          <div className="max-lg:px-4 md:max-lg:px-6 w-max">
+          <div className="w-max max-lg:px-4 md:max-lg:px-6">
             <FilterNav posts={posts} categories={categories} filter={filter} />
           </div>
         </ScrollArea>
       </div>
 
-      <div className="mt-8 gap-12 flex min-h-[60vh] flex-col">
+      <div className="mt-8 flex flex-col gap-12 min-h-[60vh]">
         {featuredPost && <FeaturedPost post={featuredPost} label={t`Latest`} />}
 
-        <div className="gap-6 sm:grid-cols-2 lg:grid-cols-3 grid content-start">
+        <div className="gap-6 grid content-start lg:grid-cols-3 sm:grid-cols-2">
           {otherPosts.map((post, index) => (
             <PostCard key={post.slug} post={post} isAboveFold={index < FIRST_ROW_CARD_COUNT} />
           ))}

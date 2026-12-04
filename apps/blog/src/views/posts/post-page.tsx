@@ -22,11 +22,11 @@ export const PostPage: React.FC<PostPageProps> = ({ post, newer, older, children
   const isBeforeRename = post.date < BRAND_RENAME_DATE
 
   return (
-    <article className="max-w-7xl px-4 md:px-6 lg:px-8 pt-6 md:pt-10 pb-12 md:pb-16 mx-auto">
-      <header className="gap-6 md:gap-10 md:grid-cols-[2fr_3fr] grid items-center">
-        <div className="gap-4 flex flex-col items-start">
+    <article className="mx-auto px-4 pb-12 pt-6 max-w-7xl lg:px-8 md:px-6 md:pb-16 md:pt-10">
+      <header className="gap-6 grid items-center md:gap-10 md:grid-cols-[2fr_3fr]">
+        <div className="flex flex-col gap-4 items-start">
           <CategoryBadge category={post.category} />
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-balance">
+          <h1 className="text-3xl tracking-tight font-bold text-balance md:text-4xl">
             {post.title}
           </h1>
           <p className="text-lg text-muted-foreground">{post.description}</p>
@@ -37,15 +37,15 @@ export const PostPage: React.FC<PostPageProps> = ({ post, newer, older, children
           post={post}
           layout="feature"
           loadPriority="high"
-          className="max-md:-order-1 rounded-xl shadow-sm border"
+          className="border rounded-xl shadow-sm max-md:-order-1"
         />
       </header>
 
-      {isBeforeRename && <RenameNote className="mt-10 md:mt-14 max-w-3xl mx-auto" />}
+      {isBeforeRename && <RenameNote className="mx-auto mt-10 max-w-3xl md:mt-14" />}
 
       <div
         className={cn(
-          "max-w-3xl prose prose-lg mx-auto",
+          "mx-auto max-w-3xl prose prose-lg",
           isBeforeRename ? "mt-8" : "mt-10 md:mt-14",
         )}
       >
@@ -55,7 +55,7 @@ export const PostPage: React.FC<PostPageProps> = ({ post, newer, older, children
       {(newer ?? older) && (
         <nav
           aria-label={t`More posts`}
-          className="mt-14 max-w-3xl gap-4 sm:grid-cols-2 mx-auto grid"
+          className="mx-auto mt-14 gap-4 grid max-w-3xl sm:grid-cols-2"
         >
           {older && <NeighbourCard post={older} direction="older" />}
           {newer && <NeighbourCard post={newer} direction="newer" />}

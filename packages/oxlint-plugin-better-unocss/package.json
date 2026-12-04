@@ -1,0 +1,51 @@
+{
+  "name": "@bitcart/oxlint-plugin-better-unocss",
+  "version": "0.1.0",
+  "description": "Oxlint plugin formatting UnoCSS class strings and reporting conflicting, restricted or dynamic classes",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*",
+    "#tests/*": "./tests/*"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "depcruise:deps": "depcruise dist --output-type err-long",
+    "generate:dist-graphviz": "depcruise dist --output-type dot | dot -T svg -o dist-graphviz.svg",
+    "generate:graphviz": "depcruise src --output-type dot | ../../scripts/generate-graphviz.ts graphviz.svg",
+    "lint": "oxlint . --fix",
+    "lint:check": "oxlint .",
+    "typecheck": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p tsconfig.lib.json"
+  },
+  "dependencies": {
+    "@oxlint/plugins": "catalog:devDependencies",
+    "@unocss/config": "catalog:devDependencies",
+    "oxc-parser": "catalog:devDependencies",
+    "synckit": "catalog:devDependencies"
+  },
+  "devDependencies": {
+    "@bitcart/configs": "workspace:*",
+    "@stylistic/eslint-plugin": "catalog:devDependencies",
+    "@types/node": "catalog:devDependencies",
+    "dependency-cruiser": "catalog:devDependencies",
+    "oxfmt": "catalog:devDependencies",
+    "oxlint": "catalog:devDependencies",
+    "tsdown": "catalog:devDependencies",
+    "tsrs": "catalog:devDependencies",
+    "unocss": "catalog:devDependencies",
+    "vitest": "catalog:devDependencies"
+  },
+  "peerDependencies": {
+    "oxfmt": "catalog:devDependencies",
+    "oxlint": "catalog:devDependencies",
+    "unocss": "catalog:devDependencies"
+  }
+}

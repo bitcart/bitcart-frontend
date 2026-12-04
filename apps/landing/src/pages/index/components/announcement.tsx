@@ -15,36 +15,34 @@ export const Announcement: React.FC<AnnouncementProps> = ({ className }) => {
     <div className={className}>
       <div
         className={cn(`
-          gap-3 from-primary/80 to-primary text-primary-foreground px-4
+          text-primary-foreground mb-4 px-4 py-2 rounded-full inline-flex gap-3 cursor-default
+          elevation-3 transform transition-transform duration-200 items-center from-primary/80
+          to-primary bg-linear-to-r
           md:px-6
-          py-2 elevation-3 mb-4 inline-flex transform cursor-default items-center rounded-full
-          bg-linear-to-r transition-transform duration-200
           hover:scale-105
         `)}
       >
-        <div className="gap-2 flex items-center">
+        <div className="flex gap-2 items-center">
           <span className="text-base md:text-xl">🎉</span>
 
-          <span className="font-bold text-sm md:text-base">{t`ETH Payments Plugin Released!`}</span>
+          <span className="text-sm font-bold md:text-base">{t`ETH Payments Plugin Released!`}</span>
 
-          {/* oxlint-disable better-tailwindcss/no-restricted-classes -- text on a `primary-foreground` fill */}
+          {/* oxlint-disable better-unocss/no-restricted-classes -- text on a `primary-foreground` fill */}
           <span
             className={cn(`
-              px-1.5
+              text-xs text-primary font-bold px-1.5 py-0.5 rounded-full bg-primary-foreground
               md:px-2
-              py-0.5 bg-primary-foreground text-primary text-xs font-bold
               motion-safe:animate-pulse
-              rounded-full
             `)}
           >
             {t`NEW`}
           </span>
-          {/* oxlint-enable better-tailwindcss/no-restricted-classes */}
+          {/* oxlint-enable better-unocss/no-restricted-classes */}
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto">
-        <p className="text-sm md:text-base mb-3 md:mb-4 leading-relaxed text-muted-foreground">
+      <div className="mx-auto max-w-3xl">
+        <p className="text-sm text-muted-foreground leading-relaxed mb-3 md:text-base md:mb-4">
           <Trans>
             <span>Accept payments in </span>
             <strong className="text-primary-text">ETH, TRX, BNB, MATIC</strong>
@@ -54,12 +52,12 @@ export const Announcement: React.FC<AnnouncementProps> = ({ className }) => {
           </Trans>
         </p>
 
-        <div className="md:flex-row gap-2 md:gap-3 flex flex-col items-center justify-center">
-          <span className="text-xs md:text-sm text-primary-text font-medium">
+        <div className="flex flex-col gap-2 items-center justify-center md:flex-row md:gap-3">
+          <span className="text-xs text-primary-text font-medium md:text-sm">
             {t`Available in Admin Panel → Plugins`}
           </span>
 
-          <div className="gap-2.5 flex">
+          <div className="flex gap-2.5">
             {[
               {
                 label: t`User Guide`,

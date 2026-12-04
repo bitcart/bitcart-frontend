@@ -55,23 +55,20 @@ export const WebsiteLayout = <TSupportedLocaleId extends LocaleId | PseudoLocale
     <LayoutContextProvider isHydrated={isHydrated} layoutConfig={config} {...props}>
       <ThemeProvider>
         <LayoutContainer
-          className={cn("bg-background flex min-h-screen flex-col", classNames?.root)}
+          className={cn("bg-background flex flex-col min-h-screen", classNames?.root)}
         >
           <LinkButton
             id="main-content-link"
             href="#main-content"
             size="xl"
             className={cn(`
-              focus:bottom-3
-              md:focus:top-3
-              focus:left-4
-              md:focus:left-6 md:focus:h-10
-              lg:focus:left-8
-              important:px-6 important:py-3
-              focus:important:fixed
               transition-scale sr-only
-              focus:z-50
-              focus-visible:not-sr-only focus-visible:ring-3
+              important:px-6 important:py-3
+              focus-visible:ring-3 focus-visible:not-sr-only
+              focus:bottom-3 focus:left-4 focus:z-50
+              md:focus:h-10 md:focus:left-6 md:focus:top-3
+              lg:focus:left-8
+              focus:important:fixed
             `)}
           >
             {t`Skip to main content`}
@@ -82,16 +79,16 @@ export const WebsiteLayout = <TSupportedLocaleId extends LocaleId | PseudoLocale
             triggerRender={<FloatingActionButton />}
             classNames={{
               trigger: `
-                md:hidden fixed z-40 bottom-[calc(env(safe-area-inset-bottom,0px)+var(--spacing)*4)]
-                right-4
+                bottom-[calc(env(safe-area-inset-bottom,0px)+var(--spacing)*4)] right-4 fixed z-40
                 [:root[data-soft-keyboard]_&]:hidden
+                md:hidden
               `,
             }}
           />
 
           <WebsiteHeader className="max-md:hidden">
             <WebsiteNavigationMenu
-              className="md:flex hidden"
+              className="hidden md:flex"
               inert={isClient && currentBreakpoint === "sm"}
             />
 
@@ -107,7 +104,7 @@ export const WebsiteLayout = <TSupportedLocaleId extends LocaleId | PseudoLocale
             />
           </WebsiteHeader>
 
-          <main id="main-content" className="md:pt-16 flex-1 focus:outline-none" tabIndex={-1}>
+          <main id="main-content" className="flex-1 md:pt-16 focus:outline-none" tabIndex={-1}>
             {children}
           </main>
 

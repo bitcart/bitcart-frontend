@@ -15,12 +15,12 @@ export const Byline: React.FC<BylineProps> = ({ post }) => {
   const author = AUTHORS[post.author]
 
   return (
-    <div className="gap-x-2 gap-y-1 text-sm text-muted-foreground flex flex-wrap items-center">
+    <div className="text-sm text-muted-foreground flex flex-wrap gap-x-2 gap-y-1 items-center">
       <AuthorAvatar author={author} />
 
       <Link
         href={getAuthorHref(post.author)}
-        className="font-medium text-foreground relative z-10 hover:underline"
+        className="text-foreground font-medium relative z-10 hover:underline"
       >
         {author.name}
       </Link>

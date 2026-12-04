@@ -36,7 +36,7 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({ className, childre
     () =>
       logoLabelTextFragments.length > 1 ? (
         <>
-          <span className="text-lg font-bold gap-1 max-lg:flex hidden flex-col leading-none">
+          <span className="text-lg leading-none font-bold flex-col gap-1 hidden max-lg:flex">
             {logoLabelTextFragments.map((textFragment) => (
               <span key={textFragment}>{textFragment}</span>
             ))}
@@ -54,7 +54,10 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({ className, childre
   return (
     <header
       className={cn(
-        `inset-x-0 h-16 top-0 @document/scroll-top:glassy @document/scroll-top:shadow-lg fixed z-40`,
+        `
+          h-16 inset-x-0 top-0 fixed z-40
+          @document/scroll-top:glassy @document/scroll-top:shadow-lg
+        `,
 
         //* JS fallback for the browsers that don't ship `scroll-state` container queries yet.
         {
@@ -65,30 +68,26 @@ export const WebsiteHeader: React.FC<WebsiteHeaderProps> = ({ className, childre
         className,
       )}
     >
-      <div className="max-w-8xl px-4 md:px-6 lg:px-8 mx-auto">
-        <div className="h-16 flex items-center justify-between">
+      <div className="mx-auto px-4 max-w-8xl lg:px-8 md:px-6">
+        <div className="flex h-16 items-center justify-between">
           <Link
             href={rootRoutePathname}
             className={cn(`
-              rounded-lg p-1 px-2 text-foreground
-              hover:text-primary-text
-              focus-visible:text-primary-text
-              transition-scale gap-3
-              focus-visible:outline-ring/90
-              flex items-center duration-200
-              hover:scale-105
-              focus-visible:outline-3
+              text-foreground p-1 px-2 rounded-lg flex gap-3 transition-scale duration-200
+              items-center
+              focus-visible:text-primary-text focus-visible:outline-3 focus-visible:outline-ring/90
+              hover:text-primary-text hover:scale-105
               [#root:has(#main-content-link:focus)_&]:opacity-0
             `)}
           >
-            <div className="size-10 flex items-center justify-center">
+            <div className="flex size-10 items-center justify-center">
               <img alt="" src={project?.logoImageSrc ?? brand.logoImageSrc} className="size-10" />
             </div>
 
             {logoLabel}
           </Link>
 
-          <div className="gap-4 h-9 flex items-center">{children}</div>
+          <div className="flex gap-4 h-9 items-center">{children}</div>
         </div>
       </div>
     </header>

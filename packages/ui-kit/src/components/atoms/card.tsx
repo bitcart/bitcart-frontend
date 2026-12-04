@@ -9,7 +9,7 @@ export const Card: React.FC<CardProps> = ({ className, ...props }) => {
     <div
       data-slot="card"
       className={cn(
-        "gap-6 rounded-lg py-6 elevation-1 bg-card text-card-foreground flex flex-col border",
+        "text-card-foreground py-6 border rounded-lg bg-card flex flex-col gap-6 elevation-1",
         className,
       )}
       {...props}
@@ -25,9 +25,8 @@ export const CardHeader: React.FC<CardHeaderProps> = ({ className, ...props }) =
       data-slot="card-header"
       className={cn(
         `
-          gap-2 px-6
           [.border-b]:pb-6
-          @container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start
+          @container/card-header px-6 gap-2 grid auto-rows-min grid-rows-[auto_auto] items-start
           has-data-[slot=card-action]:grid-cols-[1fr_auto]
         `,
 
@@ -44,7 +43,7 @@ export const CardTitle: React.FC<CardTitleProps> = ({ className, ...props }) => 
   return (
     <div
       data-slot="card-title"
-      className={cn("font-semibold leading-none", className)}
+      className={cn("leading-none font-semibold", className)}
       {...props}
     />
   )
@@ -56,7 +55,7 @@ export const CardDescription: React.FC<CardDescriptionProps> = ({ className, ...
   return (
     <div
       data-slot="card-description"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
   )
@@ -68,7 +67,7 @@ export const CardAction: React.FC<CardActionProps> = ({ className, ...props }) =
   return (
     <div
       data-slot="card-action"
-      className={cn("col-start-2 row-span-2 row-start-1 self-start justify-self-end", className)}
+      className={cn("row-span-2 col-start-2 row-start-1 self-start justify-self-end", className)}
       {...props}
     />
   )
@@ -86,7 +85,7 @@ export const CardFooter: React.FC<CardFooterProps> = ({ className, ...props }) =
   return (
     <div
       data-slot="card-footer"
-      className={cn("px-6 [.border-t]:pt-6 flex items-center", className)}
+      className={cn("[.border-t]:pt-6 px-6 flex items-center", className)}
       {...props}
     />
   )

@@ -26,7 +26,7 @@ export const Toaster: React.FC<ToasterProps> = (props) => {
   return (
     <Sonner
       theme={themeMode}
-      className="toaster group"
+      className="group toaster"
       icons={{
         success: <CircleCheckIcon className="size-4" />,
         info: <InfoIcon className="size-4" />,

@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { CHECKOUT_REFUND_TESTID } from "@bitcart/qa"
 import {
   Alert,
@@ -28,11 +29,14 @@ import { MarkedValue } from "../parts/copyable-value"
 import { useRefundForm } from "./form"
 import { isConvertedRefund, type CheckoutRefundPage } from "./page"
 
-const STATUS_ICONS: Record<CheckoutReceiptRefundStatus, { Icon: IconComponent; color: string }> = {
-  unclaimed: { Icon: RotateCcwIcon, color: "text-warning" },
-  pending: { Icon: ClockIcon, color: "text-muted-foreground" },
-  sent: { Icon: CheckIcon, color: "text-success" },
-  failed: { Icon: XIcon, color: "text-destructive-foreground" },
+const STATUS_ICONS: Record<
+  CheckoutReceiptRefundStatus,
+  { Component: IconComponent; className: ClassName }
+> = {
+  unclaimed: { Component: RotateCcwIcon, className: "text-warning" },
+  pending: { Component: ClockIcon, className: "text-muted-foreground" },
+  sent: { Component: CheckIcon, className: "text-success" },
+  failed: { Component: XIcon, className: "text-destructive-foreground" },
 }
 
 const Address = ({ value, className }: { value: string; className?: string }) => (
@@ -68,7 +72,7 @@ const RefundForm = ({ page }: { page: CheckoutRefundPage }) => {
     <form ref={containerRef} onSubmit={handleSubmit} noValidate>
       {step === "address" ? (
         <>
-          <p className="mt-2 text-sm text-muted-foreground text-balance">
+          <p className="text-sm text-muted-foreground mt-2 text-balance">
             {t`${store.name} issued you a refund. Enter your address to receive it.`}
           </p>
 
@@ -87,7 +91,7 @@ const RefundForm = ({ page }: { page: CheckoutRefundPage }) => {
         <p
           data-review-heading
           tabIndex={-1}
-          className="mt-2 text-sm text-muted-foreground text-balance outline-none"
+          className="text-sm text-muted-foreground mt-2 outline-none text-balance"
         >
           {coin
             ? t`Refunds can't be reversed. Make sure this is your own ${coin} address.`
@@ -117,17 +121,17 @@ const RefundForm = ({ page }: { page: CheckoutRefundPage }) => {
         </div>
       ) : (
         <>
-          <div className="mt-5 p-4 rounded-xl bg-muted text-left">
+          <div className="mt-5 p-4 text-left rounded-xl bg-muted">
             <p className="text-xs text-muted-foreground">
               {coin ? t`Your ${coin} address` : t`Your address`}
             </p>
 
             <form.Subscribe selector={(state) => state.values.destination}>
-              {(destination) => <Address value={destination.trim()} className="mt-1 text-base" />}
+              {(destination) => <Address value={destination.trim()} className="text-base mt-1" />}
             </form.Subscribe>
           </div>
 
-          {rateNote && <p className="mt-3 text-xs text-muted-foreground">{rateNote}</p>}
+          {rateNote && <p className="text-xs text-muted-foreground mt-3">{rateNote}</p>}
 
           <div className="mt-5 gap-3 grid grid-cols-2">
             <Button type="button" variant="outline" size="lg" onClick={editAddress}>
@@ -169,21 +173,21 @@ const SubmittedRefund = ({
 
   return (
     <>
-      <p className="mt-2 text-sm text-muted-foreground text-balance">{explanation}</p>
+      <p className="text-sm text-muted-foreground mt-2 text-balance">{explanation}</p>
 
       {status === "pending" && destination && (
-        <Address value={destination} className="mt-4 text-xs" />
+        <Address value={destination} className="text-xs mt-4" />
       )}
 
       {status === "sent" && refund.transaction && (
-        <div className="mt-4 text-xs">
+        <div className="text-xs mt-4">
           <p className="text-muted-foreground">{t`Transaction`}</p>
 
           <p className="font-mono break-all">
             {refund.transaction.explorerUrl ? (
               <ExternalLink
                 href={refund.transaction.explorerUrl}
-                linkClassName="hover:text-primary-text underline underline-offset-2"
+                linkClassName="underline underline-offset-2 hover:text-primary-text"
               >
                 {refund.transaction.hash}
               </ExternalLink>
@@ -210,7 +214,7 @@ export const CheckoutRefundScreen = ({ page }: { page: CheckoutRefundPage }) => 
   const { refund } = page
   const amount = formatRefundAmount(format, refund, invoice.currency)
 
-  const { Icon, color } = STATUS_ICONS[refund.status]
+  const statusIcon = STATUS_ICONS[refund.status]
 
   const title = {
     unclaimed: t`Refund from ${store.name}`,
@@ -227,11 +231,15 @@ export const CheckoutRefundScreen = ({ page }: { page: CheckoutRefundPage }) => 
         </div>
 
         <div className="px-8 pb-8 pt-6 text-center">
-          <Icon className={cn("size-14 mx-auto", color)} strokeWidth={1.5} />
-          <h1 className="mt-5 text-xl font-semibold">{title}</h1>
-          <p className="mt-1 text-2xl font-semibold tabular-nums">{amount}</p>
+          <statusIcon.Component
+            className={cn("mx-auto size-14", statusIcon.className)}
+            strokeWidth={1.5}
+          />
 
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h1 className="text-xl font-semibold mt-5">{title}</h1>
+          <p className="text-2xl font-semibold mt-1 tabular-nums">{amount}</p>
+
+          <p className="text-sm text-muted-foreground mt-1">
             {t`Invoice`} #{invoice.id}
           </p>
 

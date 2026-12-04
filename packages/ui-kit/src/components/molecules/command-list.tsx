@@ -9,7 +9,7 @@ export type CommandListProps = AutocompleteListProps & {}
 export const CommandList: React.FC<CommandListProps> = ({ className, ...props }) => {
   return (
     <AutocompleteList
-      className={cn("not-empty:scroll-py-2 not-empty:p-2", className)}
+      className={cn("not-empty:p-2 not-empty:scroll-py-2", className)}
       data-slot="command-list"
       {...props}
     />

@@ -57,7 +57,7 @@ export const LocaleSelector = <TSupportedLocaleId extends LocaleId | PseudoLocal
           {getLocaleDisplayName(activeLocaleId)}
         </span>
         {abbreviateOnSmallScreens && (
-          <span className="text-sm font-medium sm:hidden uppercase">{activeLocaleId}</span>
+          <span className="text-sm font-medium uppercase sm:hidden">{activeLocaleId}</span>
         )}
       </DropdownMenuTrigger>
 
@@ -77,7 +77,7 @@ export const LocaleSelector = <TSupportedLocaleId extends LocaleId | PseudoLocal
                 />
               }
             >
-              <span className="w-full text-left capitalize">{getLocaleDisplayName(localeId)}</span>
+              <span className="text-left w-full capitalize">{getLocaleDisplayName(localeId)}</span>
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>

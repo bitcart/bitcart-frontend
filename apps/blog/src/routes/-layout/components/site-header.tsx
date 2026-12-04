@@ -23,7 +23,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ posts }) => {
   return (
     <WebsiteHeader>
       <WebsiteNavigationMenu
-        className="md:flex hidden"
+        className="hidden md:flex"
         inert={isClient && currentBreakpoint === "sm"}
       />
 

@@ -9,7 +9,7 @@ export const DestructiveAlertExample: React.FC = () => (
     <AlertDescription>
       <p>The transaction was rejected by the network. Please verify:</p>
 
-      <ul className="text-sm list-inside list-disc">
+      <ul className="text-sm list-disc list-inside">
         <li>Your wallet has sufficient funds</li>
         <li>The destination address is correct</li>
       </ul>

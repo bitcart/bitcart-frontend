@@ -7,8 +7,8 @@ import {
 import { ChevronsUpDownIcon } from "lucide-react"
 
 export const DefaultCollapsibleExample: React.FC = () => (
-  <Collapsible className="gap-2 w-80 flex flex-col">
-    <div className="px-4 gap-4 flex items-center justify-between">
+  <Collapsible className="flex flex-col gap-2 w-80">
+    <div className="px-4 flex gap-4 items-center justify-between">
       <h4 className="text-sm font-semibold">Connected wallets (3)</h4>
 
       <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
@@ -17,14 +17,14 @@ export const DefaultCollapsibleExample: React.FC = () => (
       </CollapsibleTrigger>
     </div>
 
-    <div className="border-border rounded-md px-4 py-2 font-mono text-sm border">bc1qxy2k…0wlh</div>
+    <div className="text-sm font-mono px-4 py-2 border border-border rounded-md">bc1qxy2k…0wlh</div>
 
-    <CollapsibleContent className="gap-2 flex flex-col">
-      <div className="border-border rounded-md px-4 py-2 font-mono text-sm border">
+    <CollapsibleContent className="flex flex-col gap-2">
+      <div className="text-sm font-mono px-4 py-2 border border-border rounded-md">
         bc1q9d3e…7klm
       </div>
 
-      <div className="border-border rounded-md px-4 py-2 font-mono text-sm border">
+      <div className="text-sm font-mono px-4 py-2 border border-border rounded-md">
         bc1p5cyx…4fnr
       </div>
     </CollapsibleContent>

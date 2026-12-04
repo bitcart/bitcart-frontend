@@ -56,8 +56,8 @@ export const LinkButton: React.FC<LinkButtonProps> = ({
 
         {
           //* Anchors can't be `:disabled`, so the CVA `disabled:*` styles never match
-          "sm:hover:scale-105 hover:scale-102": expandOnHover && !disabled,
-          "pointer-events-none cursor-not-allowed opacity-50": disabled,
+          "hover:scale-102 sm:hover:scale-105": expandOnHover && !disabled,
+          "opacity-50 cursor-not-allowed pointer-events-none": disabled,
         },
 
         className,

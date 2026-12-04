@@ -24,17 +24,11 @@ export const DialogContent: React.FC<DialogContentProps> = ({
         data-slot="dialog-content"
         className={cn(
           `
-            bg-background
-            data-closed:fade-out-0
-            data-open:fade-in-0
-            data-closed:zoom-out-95
-            data-open:zoom-in-95
-            gap-4 rounded-lg p-6 shadow-lg
+            p-6 outline-none border rounded-lg bg-background gap-4 grid max-w-[calc(100%-2rem)]
+            w-full shadow-lg translate-[-50%] duration-200 left-[50%] top-[50%] fixed z-50
             sm:max-w-lg
-            data-open:animate-in
-            data-closed:animate-out
-            fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-[-50%]
-            border duration-200 outline-none
+            data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95
+            data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95
           `,
 
           className,
@@ -47,15 +41,13 @@ export const DialogContent: React.FC<DialogContentProps> = ({
           <DialogPrimitive.Close
             data-slot="dialog-close"
             className={cn(`
-              ring-offset-background top-4 right-4 rounded-xs
-              focus:ring-ring
-              data-open:bg-accent data-open:text-muted-foreground
-              [&_svg:not-[class*='size-']]:size-4
-              absolute opacity-70 transition-opacity
+              rounded-xs opacity-70 ring-offset-background transition-opacity right-4 top-4 absolute
+              data-open:text-muted-foreground data-open:bg-accent
+              focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2
               hover:opacity-100
-              focus:ring-2 focus:ring-offset-2 focus:outline-hidden
+              [&_svg]:shrink-0 [&_svg]:pointer-events-none
+              [&_svg:not-[class*='size-']]:size-4
               disabled:pointer-events-none
-              [&_svg]:pointer-events-none [&_svg]:shrink-0
             `)}
           >
             <XIcon />

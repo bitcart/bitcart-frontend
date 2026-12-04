@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { Textarea, type TextareaProps } from "@bitcart/ui-kit/components"
 import { values } from "remeda"
 
@@ -7,7 +8,7 @@ import { defineStory } from "@/common/ui/story-factory"
 const DEFAULT_PROPS = {
   disabled: false,
   placeholder: "Describe the refund reason…",
-  className: "max-w-sm",
+  className: "max-w-sm" satisfies ClassName,
 } satisfies TextareaProps
 
 export const VARIANT_PRESET_MAP: StoryComponentVariantPresetMap<typeof Textarea> = {

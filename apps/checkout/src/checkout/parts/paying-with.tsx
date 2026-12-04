@@ -23,7 +23,7 @@ const TokenContract = ({ contract, copy }: { contract: string; copy: CheckoutCop
             variant="ghost"
             size="icon-sm"
             aria-label={t`Token contract`}
-            className="size-6 p-1 text-muted-foreground relative z-10"
+            className="text-muted-foreground p-1 size-6 relative z-10"
           />
         }
       >
@@ -81,16 +81,16 @@ export const PayingWith = ({ copy, className }: { copy?: CheckoutCopy; className
   return (
     <div
       className={cn(
-        "gap-3 px-5 py-3 text-sm flex items-center justify-between",
-        changeMethod && "hover:bg-muted/50 relative transition-colors",
+        "text-sm px-5 py-3 flex gap-3 items-center justify-between",
+        { "transition-colors relative hover:bg-muted/50": changeMethod },
         className,
       )}
     >
-      <span className="gap-1 min-w-0 text-muted-foreground flex items-center">
-        <span className="gap-2 min-w-0 flex items-center">
+      <span className="text-muted-foreground flex gap-1 min-w-0 items-center">
+        <span className="flex gap-2 min-w-0 items-center">
           <MethodIcon method={method} size={24} />
 
-          <span className="gap-1.5 min-w-0 flex items-center">
+          <span className="flex gap-1.5 min-w-0 items-center">
             <span className="shrink-0 whitespace-nowrap">{t`Paying with`}</span>
             <MethodTitle method={method} className="text-foreground font-semibold" />
           </span>
@@ -107,11 +107,10 @@ export const PayingWith = ({ copy, className }: { copy?: CheckoutCopy; className
           aria-label={t`Change payment method`}
           onClick={changeMethod}
           className={cn(`
-            text-primary-text font-medium after:inset-0 after:ring-ring shrink-0
-            cursor-pointer whitespace-nowrap
-            after:absolute
-            after:ring-inset hover:underline
+            text-primary-text font-medium shrink-0 cursor-pointer whitespace-nowrap
             focus-visible:outline-none
+            hover:underline
+            after:ring-ring after:ring-inset after:inset-0 after:absolute
             focus-visible:after:ring-2
           `)}
         >

@@ -26,7 +26,7 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
       <DropdownMenuBackdrop />
 
       <MenuPrimitive.Positioner
-        className="isolate z-50 outline-none"
+        className="outline-none z-50 isolate"
         align={align}
         alignOffset={alignOffset}
         side={side}
@@ -36,20 +36,15 @@ export const DropdownMenuContent: React.FC<DropdownMenuContentProps> = ({
           data-slot="dropdown-menu-content"
           className={cn(
             `
-              bg-popover text-popover-foreground
-              data-closed:fade-out-0
-              data-open:fade-in-0
-              data-closed:zoom-out-95
-              data-open:zoom-in-95
+              text-popover-foreground p-2 border rounded-md bg-popover max-h-[--available-height]
+              min-w-[8rem] shadow-md origin-[--transform-origin] z-50 overflow-x-hidden
+              overflow-y-auto
+              data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95
+              data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95
               data-[side=bottom]:slide-in-from-top-2
               data-[side=left]:slide-in-from-right-2
               data-[side=right]:slide-in-from-left-2
               data-[side=top]:slide-in-from-bottom-2
-              rounded-md p-2 shadow-md
-              data-open:animate-in
-              data-closed:animate-out
-              z-50 max-h-[--available-height] min-w-[8rem] origin-[--transform-origin]
-              overflow-x-hidden overflow-y-auto border
             `,
 
             className,
@@ -74,12 +69,12 @@ export const DropdownMenuCheckboxItem: React.FC<DropdownMenuCheckboxItemProps> =
       data-slot="dropdown-menu-checkbox-item"
       className={cn(
         `
-          focus:bg-accent focus:text-accent-foreground
-          gap-2 rounded-sm py-1.5 pr-2 pl-8 text-sm
+          text-sm py-1.5 pl-8 pr-2 outline-hidden rounded-sm flex gap-2 cursor-default select-none
+          items-center relative
+          focus:text-accent-foreground focus:bg-accent
+          data-disabled:opacity-50 data-disabled:pointer-events-none
+          [&_svg]:shrink-0 [&_svg]:pointer-events-none
           [&_svg:not-[class*='size-']]:size-4
-          relative flex cursor-default items-center outline-hidden select-none
-          data-disabled:pointer-events-none data-disabled:opacity-50
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
         `,
 
         className,
@@ -88,7 +83,7 @@ export const DropdownMenuCheckboxItem: React.FC<DropdownMenuCheckboxItemProps> =
       {...props}
     >
       <span
-        className={"left-2 size-3.5 pointer-events-none absolute flex items-center justify-center"}
+        className={"flex size-3.5 pointer-events-none items-center left-2 justify-center absolute"}
       >
         <MenuPrimitive.CheckboxItemIndicator>
           <CheckIcon className="size-4" />
@@ -112,12 +107,12 @@ export const DropdownMenuRadioItem: React.FC<DropdownMenuRadioItemProps> = ({
       data-slot="dropdown-menu-radio-item"
       className={cn(
         `
-          focus:bg-accent focus:text-accent-foreground
-          gap-2 rounded-sm py-1.5 pr-2 pl-8 text-sm
+          text-sm py-1.5 pl-8 pr-2 outline-hidden rounded-sm flex gap-2 cursor-default select-none
+          items-center relative
+          focus:text-accent-foreground focus:bg-accent
+          data-disabled:opacity-50 data-disabled:pointer-events-none
+          [&_svg]:shrink-0 [&_svg]:pointer-events-none
           [&_svg:not-[class*='size-']]:size-4
-          relative flex cursor-default items-center outline-hidden select-none
-          data-disabled:pointer-events-none data-disabled:opacity-50
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
         `,
 
         className,
@@ -125,7 +120,7 @@ export const DropdownMenuRadioItem: React.FC<DropdownMenuRadioItemProps> = ({
       {...props}
     >
       <span
-        className={"left-2 size-3.5 pointer-events-none absolute flex items-center justify-center"}
+        className={"flex size-3.5 pointer-events-none items-center left-2 justify-center absolute"}
       >
         <MenuPrimitive.RadioItemIndicator>
           <CheckIcon className="size-4" />
@@ -153,16 +148,16 @@ export const DropdownMenuSubTrigger: React.FC<DropdownMenuSubTriggerProps> = ({
       data-inset={inset}
       className={cn(
         `
+          text-sm px-2 py-1.5 outline-hidden rounded-sm flex gap-2 cursor-default select-none
+          items-center
+          [&_svg:not-[class*='text-']]:text-muted-foreground
+          data-open:text-accent-foreground data-open:bg-accent
+          data-popup-open:text-accent-foreground data-popup-open:bg-accent
+          data-[inset]:pl-8
           focus:bg-accent
           hover:bg-accent
-          data-popup-open:bg-accent data-popup-open:text-accent-foreground
-          data-open:bg-accent data-open:text-accent-foreground
-          [&_svg:not-[class*='text-']]:text-muted-foreground
-          gap-2 rounded-sm px-2 py-1.5 text-sm
-          data-[inset]:pl-8
+          [&_svg]:shrink-0 [&_svg]:pointer-events-none
           [&_svg:not-[class*='size-']]:size-4
-          flex cursor-default items-center outline-hidden select-none
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
         `,
 
         className,
@@ -170,7 +165,7 @@ export const DropdownMenuSubTrigger: React.FC<DropdownMenuSubTriggerProps> = ({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="size-4 ml-auto" />
+      <ChevronRightIcon className="ml-auto size-4" />
     </MenuPrimitive.SubmenuTrigger>
   )
 }
@@ -190,8 +185,8 @@ export const DropdownMenuSubContent: React.FC<DropdownMenuSubContentProps> = ({
       data-slot="dropdown-menu-sub-content"
       className={cn(
         `
-          rounded-md bg-popover p-1 text-popover-foreground shadow-lg ring-foreground/10 w-auto
-          min-w-[96px] ring-1
+          text-popover-foreground p-1 rounded-md bg-popover min-w-[96px] w-auto ring-1
+          ring-foreground/10 shadow-lg
         `,
         className,
       )}

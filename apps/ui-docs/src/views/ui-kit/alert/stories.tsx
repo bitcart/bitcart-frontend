@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { Alert, AlertDescription, AlertTitle } from "@bitcart/ui-kit/components"
 import { CircleCheckIcon } from "lucide-react"
 import { values } from "remeda"
@@ -6,7 +7,7 @@ import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } fro
 import { defineStory } from "@/common/ui/story-factory"
 
 const DEFAULT_PROPS = {
-  className: "max-w-md",
+  className: "max-w-md" satisfies ClassName,
 
   children: (
     <>

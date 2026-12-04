@@ -13,7 +13,7 @@ export const CopyStatusIcon = ({
   const { t } = useLingui()
 
   if (outcome === "copied") {
-    return <CheckIcon aria-hidden className={cn("size-4 text-success shrink-0", className)} />
+    return <CheckIcon aria-hidden className={cn("text-success shrink-0 size-4", className)} />
   } else if (outcome === "failed") {
     return (
       <span className="text-xs text-destructive font-medium shrink-0 whitespace-nowrap">
@@ -22,7 +22,7 @@ export const CopyStatusIcon = ({
     )
   } else
     return (
-      <CopyIcon aria-hidden className={cn("size-4 text-muted-foreground shrink-0", className)} />
+      <CopyIcon aria-hidden className={cn("text-muted-foreground shrink-0 size-4", className)} />
     )
 }
 

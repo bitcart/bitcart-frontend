@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "@bitcart/configs": "workspace:*",
+    "@bitcart/oxlint-plugin-better-unocss": "workspace:*",
     "@bitcart/qa": "workspace:*",
     "@bitcart/unocss-kit": "workspace:*",
     "@lingui/cli": "catalog:devDependencies",
@@ -60,7 +61,6 @@
     "@unocss/cli": "catalog:devDependencies",
     "@vitejs/plugin-react": "catalog:devDependencies",
     "dependency-cruiser": "catalog:devDependencies",
-    "eslint-plugin-better-tailwindcss": "catalog:devDependencies",
     "next-validate-link": "catalog:devDependencies",
     "nitro": "catalog:devDependencies",
     "oxc-transform-react": "catalog:devDependencies",

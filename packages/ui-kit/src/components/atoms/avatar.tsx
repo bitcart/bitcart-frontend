@@ -15,13 +15,12 @@ export const Avatar: React.FC<AvatarProps> = ({ className, size = "default", ...
       data-size={size}
       className={cn(
         `
-          group/avatar size-8
-          after:inset-0 after:border-border data-[size=lg]:size-10
+          group/avatar rounded-full flex shrink-0 size-8 select-none relative
+          after:border after:border-border after:rounded-full after:inset-0 after:absolute
+          after:mix-blend-darken
+          data-[size=lg]:size-10
           data-[size=sm]:size-6
-          relative
-          flex
-          shrink-0 rounded-full select-none after:absolute after:rounded-full
-          after:border after:mix-blend-darken dark:after:mix-blend-lighten
+          dark:after:mix-blend-lighten
         `,
 
         className,
@@ -37,7 +36,7 @@ export const AvatarImage: React.FC<AvatarImageProps> = ({ className, ...props })
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
-      className={cn("aspect-square size-full rounded-full object-cover", className)}
+      className={cn("rounded-full size-full aspect-square object-cover", className)}
       {...props}
     />
   )
@@ -55,7 +54,7 @@ export const AvatarStaticImage: React.FC<AvatarStaticImageProps> = ({
     <img
       data-slot="avatar-image"
       alt={alt}
-      className={cn("aspect-square size-full rounded-full object-cover", className)}
+      className={cn("rounded-full size-full aspect-square object-cover", className)}
       {...props}
     />
   )
@@ -69,9 +68,9 @@ export const AvatarFallback: React.FC<AvatarFallbackProps> = ({ className, ...pr
       data-slot="avatar-fallback"
       className={cn(
         `
-          bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs
-          flex
-          size-full items-center justify-center rounded-full
+          text-sm text-muted-foreground rounded-full bg-muted flex size-full items-center
+          justify-center
+          group-data-[size=sm]/avatar:text-xs
         `,
 
         className,

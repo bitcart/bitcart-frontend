@@ -17,7 +17,7 @@ export const FieldSet: React.FC<FieldSetProps> = ({ className, ...props }) => {
     <fieldset
       data-slot="field-set"
       className={cn(
-        "gap-6 flex flex-col",
+        "flex flex-col gap-6",
         "has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
         className,
       )}
@@ -40,7 +40,7 @@ export const FieldLegend: React.FC<FieldLegendProps> = ({
       data-slot="field-legend"
       data-variant={variant}
       className={cn(
-        "mb-3 font-medium",
+        "font-medium mb-3",
         "data-[variant=legend]:text-base",
         "data-[variant=label]:text-sm",
         className,
@@ -58,10 +58,9 @@ export const FieldGroup: React.FC<FieldGroupProps> = ({ className, ...props }) =
       data-slot="field-group"
       className={cn(
         `
-          group/field-group gap-7
-          data-[slot=checkbox-group]:gap-3
+          group/field-group @container/field-group flex flex-col gap-7 w-full
           [&>[data-slot=field-group]]:gap-4
-          @container/field-group flex w-full flex-col
+          data-[slot=checkbox-group]:gap-3
         `,
 
         className,
@@ -91,7 +90,7 @@ export const FieldContent: React.FC<FieldContentProps> = ({ className, ...props 
   return (
     <div
       data-slot="field-content"
-      className={cn("group/field-content gap-1.5 leading-snug flex flex-1 flex-col", className)}
+      className={cn("group/field-content leading-snug flex flex-1 flex-col gap-1.5", className)}
       {...props}
     />
   )
@@ -114,26 +113,25 @@ export const FieldLabel: React.FC<FieldLabelProps> = ({
       data-slot="field-label"
       className={cn(
         `
-          group/field-label peer/field-label gap-2 leading-snug flex w-fit
+          group/field-label peer/field-label leading-snug flex gap-2 w-fit
           group-data-[disabled=true]/field:opacity-50
         `,
 
         `
-          has-[>[data-slot=field]]:rounded-md
+          has-[>[data-slot=field]]:border has-[>[data-slot=field]]:rounded-md
+          has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:w-full
           [&>*]:data-[slot=field]:p-4
-          has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col
-          has-[>[data-slot=field]]:border
         `,
 
         `
-          has-data-[state=checked]:bg-primary/5 has-data-[state=checked]:border-primary
+          has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary/5
           dark:has-data-[state=checked]:bg-primary/10
         `,
 
         {
           [`
-            after:text-destructive-foreground after:font-medium after:top--0.5 after:left--1.5
-            after:relative after:leading-none after:content-['*']
+            after:text-destructive-foreground after:leading-none after:font-medium
+            after:content-['*'] after:left--1.5 after:top--0.5 after:relative
           `]: hasRedAsterisk,
         },
 
@@ -155,7 +153,7 @@ export const FieldTitle: React.FC<FieldTitleProps> = ({ className, ...props }) =
       data-slot="field-label"
       className={cn(
         `
-          gap-2 text-sm leading-snug font-medium flex w-fit items-center
+          text-sm leading-snug font-medium flex gap-2 w-fit items-center
           group-data-[disabled=true]/field:opacity-50
         `,
 
@@ -174,11 +172,11 @@ export const FieldDescription: React.FC<FieldDescriptionProps> = ({ className, .
       data-slot="field-description"
       className={cn(
         `
-          text-muted-foreground text-sm leading-normal font-normal
           group-has-data-[orientation=horizontal]/field:text-balance
+          text-sm text-muted-foreground leading-normal font-normal
         `,
 
-        "last:mt-0 nth-last-2:-mt-1 [[data-variant=legend]+&]:-mt-1.5",
+        "last:mt-0 [[data-variant=legend]+&]:-mt-1.5 nth-last-2:-mt-1",
         "[&>a:hover]:text-primary-text [&>a]:underline [&>a]:underline-offset-4",
         className,
       )}
@@ -201,16 +199,16 @@ export const FieldSeparator: React.FC<FieldSeparatorProps> = ({
       data-slot="field-separator"
       data-content={!!children}
       className={cn(
-        "-my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2 relative",
+        "text-sm h-5 relative -my-2 group-data-[variant=outline]/field-group:-mb-2",
         className,
       )}
       {...props}
     >
-      <Separator className="inset-0 absolute top-1/2" />
+      <Separator className="inset-0 top-1/2 absolute" />
 
       {children && (
         <span
-          className="bg-background text-muted-foreground px-2 relative mx-auto block w-fit"
+          className="text-muted-foreground mx-auto px-2 bg-background w-fit block relative"
           data-slot="field-separator-content"
         >
           {children}
@@ -246,7 +244,7 @@ export const FieldError: React.FC<FieldErrorProps> = ({
     }
 
     return (
-      <ul className="ml-4 gap-1 flex list-disc flex-col">
+      <ul className="ml-4 list-disc flex flex-col gap-1">
         {uniqueErrors.map((error, index) => error?.message && <li key={index}>{error.message}</li>)}
       </ul>
     )
@@ -259,7 +257,7 @@ export const FieldError: React.FC<FieldErrorProps> = ({
   return (
     <div
       data-slot="field-error"
-      className={cn("text-destructive-foreground text-sm font-normal", className)}
+      className={cn("text-sm text-destructive-foreground font-normal", className)}
       {...props}
     >
       {content}

@@ -55,6 +55,8 @@ Packages under `packages/*` are compiled packages: tsdown builds each one into `
 
 During development, the `watch-packages` target of the root `@bitcart/workspace` project rebuilds changed packages and their dependents. Every app's `dev` target depends on it, and Nx runs a single instance of it however many apps are started, including from separate terminals. Source-based resolution and per-package watch modes (`tsc --watch`, `vite build --watch`) were both tried before and dropped.
 
+The root `postinstall` script builds the `better-unocss` Oxlint plugin and the UnoCSS Kit with their dependencies, which makes the plugin usable in editors right after `pnpm i`: the plugin loads each project's `uno.config.ts`, and those configs import the built UnoCSS Kit.
+
 A package build never empties `dist` before it starts: a dev server or another build may be reading it. Once the build finishes, files not emitted by it are deleted (`staleOutputRemovalHooks` in `packages/configs/src/by-package-type/lib-tsdown.ts`). Each tsdown config sets `clean: false` and registers these hooks.
 
 ### Routing
@@ -181,7 +183,7 @@ const syncOptions = {
 
 ### Theme-aware colors
 
-Don't hardcode color values (e.g. `bg-white`, `text-purple-700`, `border-gray-200`, raw hex/rgb/oklch) in application and shared UI components. Use semantic tokens from the active theme instead. The preset declares their default values in [packages/unocss-kit/src/preset/brand-theme.ts](packages/unocss-kit/src/preset/brand-theme.ts). To change them for an app, pass `themeOverrides` to `presetBitcart` in `apps/<app>/uno.config.ts`.
+Don't hardcode color values (e.g. `bg-orange`, `text-purple-700`, `border-gray-200`, raw hex/rgb/oklch) in application and shared UI components. Use semantic tokens from the active theme instead. The preset declares their default values in [packages/unocss-kit/src/preset/brand-theme.ts](packages/unocss-kit/src/preset/brand-theme.ts). To change them for an app, pass `themeOverrides` to `presetBitcart` in `apps/<app>/uno.config.ts`.
 
 Typical semantic classes:
 
@@ -193,7 +195,7 @@ Typical semantic classes:
 
 ```tsx
 // ❌ avoid — these break when the app theme or dark mode changes
-<span className="bg-white text-purple-700">{t`NEW`}</span>
+<span className="bg-orange text-purple-700">{t`NEW`}</span>
 
 // ✅ correct — tracks the active theme in both light and dark modes
 <span className="bg-primary-foreground text-primary">{t`NEW`}</span>
@@ -201,7 +203,7 @@ Typical semantic classes:
 
 The only time hardcoded colors are justified is when a one-off component is _designed_ to look the same regardless of the current app theme (e.g. a branded badge reproduced from an external asset, a print-only section, a marketing ribbon that must match a specific partner palette). In those cases, add a short comment explaining why the color is pinned.
 
-Lint enforces this rule and flags raw colors such as `bg-purple-500`, `text-white` or `text-[#F59E0B]`. For a justified exception, disable `better-tailwindcss/no-restricted-classes` around those classes and give the reason in the disable comment.
+Lint enforces this rule for palette shades and arbitrary color values, such as `bg-purple-500` or `text-[#F59E0B]`, and for `black` and `white` text, such as `text-white`. Other `black` and `white` utilities pass: a backdrop like `bg-black/50` or a white surface behind a QR code looks the same in every theme, while the surface under text changes. For a justified exception, disable `better-unocss/no-restricted-classes` around those classes and give the reason in the disable comment.
 
 ### Utility classes in non-UnoCSS packages
 
@@ -227,7 +229,7 @@ Build UI from `@bitcart/ui-kit`. The UI Kit is meant to provide nearly every com
 
 When the UI Kit lacks what you need, flag it to the user first, naming what is missing and where you need it. Once agreed, add or export it in `packages/ui-kit`, with an example in `apps/ui-docs`. App code then stays free of one-off component copies, each of which the UI Kit would otherwise have to absorb later.
 
-Place each part of a component in the atomic-design tier the UI Kit README's [Component classification](packages/ui-kit/README.md#component-classification) defines, and check its tier again whenever a part gains a feature: composing other atoms into new behaviour moves it up a tier.
+Place each part of a component in the atomic-design tier the UI Kit README's [Component classification](packages/ui-kit/README.md#component-classification) defines, and check its tier again whenever a part gains a feature: composing other atoms into new behavior moves it up a tier.
 
 UI Kit components are ported from [shadcn/ui](https://github.com/shadcn-ui/ui) or [coss ui](https://github.com/cosscom/ui), so consult both upstreams before building or fixing one:
 

@@ -40,7 +40,6 @@
     "@stylistic/eslint-plugin": "catalog:devDependencies",
     "@types/node": "catalog:devDependencies",
     "dependency-cruiser": "catalog:devDependencies",
-    "eslint-plugin-better-tailwindcss": "catalog:devDependencies",
     "knip": "catalog:devDependencies",
     "oxc-transform-react": "catalog:devDependencies",
     "oxlint": "catalog:devDependencies",

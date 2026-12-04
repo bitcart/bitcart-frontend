@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { Input, type InputProps } from "@bitcart/ui-kit/components"
 import { values } from "remeda"
 
@@ -9,7 +10,7 @@ const DEFAULT_PROPS = {
   disabled: false,
   type: "text",
   placeholder: "Store name",
-  className: "max-w-xs",
+  className: "max-w-xs" satisfies ClassName,
 } satisfies InputProps
 
 export const VARIANT_PRESET_MAP: StoryComponentVariantPresetMap<typeof Input> = {

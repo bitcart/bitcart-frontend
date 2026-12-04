@@ -28,9 +28,9 @@ export const CatalogSubmissionForm: React.FC = () => {
   )
 
   return (
-    <form onSubmit={handleSubmit} className="gap-6 flex flex-col">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <FieldGroup>
-        <div className="md:grid-cols-2 gap-6 grid grid-cols-1">
+        <div className="gap-6 grid grid-cols-1 md:grid-cols-2">
           <form.AppField name="name">
             {(field) => (
               <field.TextField
@@ -54,7 +54,7 @@ export const CatalogSubmissionForm: React.FC = () => {
           </form.AppField>
         </div>
 
-        <div className="md:grid-cols-2 gap-6 grid grid-cols-1">
+        <div className="gap-6 grid grid-cols-1 md:grid-cols-2">
           <form.AppField name="twitter">
             {(field) => (
               <field.TextField
@@ -84,7 +84,7 @@ export const CatalogSubmissionForm: React.FC = () => {
           </form.AppField>
         </div>
 
-        <div className="md:grid-cols-2 gap-6 grid grid-cols-1">
+        <div className="gap-6 grid grid-cols-1 md:grid-cols-2">
           <form.AppField name="type.category">
             {(field) => (
               <field.SelectField
@@ -139,7 +139,7 @@ export const CatalogSubmissionForm: React.FC = () => {
         </form.AppField>
       </FieldGroup>
 
-      <div className="md:flex-row-reverse gap-3 pt-2 md:justify-center flex flex-col">
+      <div className="pt-2 flex flex-col gap-3 md:flex-row-reverse md:justify-center">
         <form.AppForm>
           <form.SubmitButton
             icon={<ExternalLink className="size-4" />}

@@ -21,14 +21,14 @@ const CoinCatalogEntryIconFallback: React.FC<CoinCatalogEntryIconFallbackProps> 
 }) => (
   <div
     className={cn(`
-      from-muted-foreground/20 to-muted-foreground/30 px-2
+      px-2 rounded-full flex w-fit items-center justify-center from-muted-foreground/20
+      to-muted-foreground/30 bg-linear-to-r
       dark:from-muted-foreground/40 dark:to-muted-foreground/25
-      flex w-fit items-center justify-center rounded-full bg-linear-to-r
     `)}
     style={{ height: size }}
     aria-hidden="true"
   >
-    <span className="text-foreground font-bold text-xs">{name.toUpperCase()}</span>
+    <span className="text-xs text-foreground font-bold">{name.toUpperCase()}</span>
   </div>
 )
 

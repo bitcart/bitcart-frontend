@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { Badge } from "@bitcart/ui-kit/components"
 import { cn } from "@bitcart/ui-kit/utils"
 import { useLingui } from "@lingui/react"
@@ -6,12 +7,12 @@ import { useCheckout } from "../hooks"
 import type { CheckoutFinalStatus } from "../model"
 import { getReceiptStatusLabel } from "../receipt-status"
 
-const STATUS_CLASS_NAMES: Record<CheckoutFinalStatus, string> = {
-  complete: "bg-success/10 text-success",
-  refunded: "bg-warning/10 text-warning",
-  expired: "bg-muted text-muted-foreground",
-  invalid: "bg-destructive/10 text-destructive-foreground",
-  unknown: "bg-muted text-muted-foreground",
+const STATUS_CLASS_NAMES: Record<CheckoutFinalStatus, ClassName> = {
+  complete: "text-success bg-success/10",
+  refunded: "text-warning bg-warning/10",
+  expired: "text-muted-foreground bg-muted",
+  invalid: "text-destructive-foreground bg-destructive/10",
+  unknown: "text-muted-foreground bg-muted",
 }
 
 export const ReceiptStatusBadge = () => {

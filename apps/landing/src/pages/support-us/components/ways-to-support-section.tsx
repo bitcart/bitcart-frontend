@@ -11,40 +11,38 @@ export type WaysToSupportSectionProps = {
 
 export const WaysToSupportSection: React.FC<WaysToSupportSectionProps> = ({ data }) => {
   return (
-    <section aria-labelledby="ways-to-support-heading" className="py-12 sm:py-20 bg-background">
-      <div className="max-w-7xl px-4 md:px-6 lg:px-8 mx-auto">
-        <div className="mb-12 sm:mb-16 text-center">
-          <h2 id="ways-to-support-heading" className="text-3xl sm:text-4xl font-bold mb-4">
+    <section aria-labelledby="ways-to-support-heading" className="py-12 bg-background sm:py-20">
+      <div className="mx-auto px-4 max-w-7xl lg:px-8 md:px-6">
+        <div className="mb-12 text-center sm:mb-16">
+          <h2 id="ways-to-support-heading" className="text-3xl font-bold mb-4 sm:text-4xl">
             <Trans>Ways to Support</Trans>
           </h2>
 
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base text-muted-foreground mx-auto max-w-2xl sm:text-lg">
             <Trans>
               There are multiple ways your company can support Bitcart development and growth.
             </Trans>
           </p>
         </div>
 
-        <div className="md:grid-cols-2 gap-6 sm:gap-8 grid grid-cols-1">
+        <div className="gap-6 grid grid-cols-1 sm:gap-8 md:grid-cols-2">
           {data.map((type, index) => (
             <div
               key={index}
               className={cn(`
-                bg-card rounded-lg p-6
+                p-6 border rounded-lg bg-card elevation-3 transition-shadow duration-200
                 sm:p-8
-                elevation-3
                 dark:bg-secondary
-                border transition-shadow duration-200
               `)}
             >
-              <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">{type.title}</h3>
+              <h3 className="text-lg font-bold mb-3 sm:text-xl sm:mb-4">{type.title}</h3>
 
-              <p className="text-muted-foreground mb-4 sm:mb-6 text-sm sm:text-base">
+              <p className="text-sm text-muted-foreground mb-4 sm:text-base sm:mb-6">
                 {type.description}
               </p>
 
               <div className="space-y-2">
-                <h4 className="font-semibold mb-2 sm:mb-3 text-sm sm:text-base">
+                <h4 className="text-sm font-semibold mb-2 sm:text-base sm:mb-3">
                   <Trans>Examples:</Trans>
                 </h4>
 
@@ -52,9 +50,9 @@ export const WaysToSupportSection: React.FC<WaysToSupportSectionProps> = ({ data
                   {type.examples.map((example, exampleIndex) => (
                     <li
                       key={exampleIndex}
-                      className="text-muted-foreground text-sm sm:text-base flex items-center"
+                      className="text-sm text-muted-foreground flex items-center sm:text-base"
                     >
-                      <div className="size-2 bg-primary mr-3 shrink-0 rounded-full" />
+                      <div className="mr-3 rounded-full bg-primary shrink-0 size-2" />
 
                       {example}
                     </li>

@@ -16,13 +16,13 @@ export const WalletSentNotice = ({ hash, className }: { hash: string; className?
       role="status"
       data-testid={CHECKOUT_WALLET_SENT_TESTID}
       className={cn(
-        "gap-3 rounded-xl border-border p-3 text-sm flex items-start border",
+        "text-sm p-3 border border-border rounded-xl flex gap-3 items-start",
         className,
       )}
     >
-      <Spinner aria-hidden className="mt-0.5 size-4 text-muted-foreground shrink-0" />
+      <Spinner aria-hidden className="text-muted-foreground mt-0.5 shrink-0 size-4" />
 
-      <div className="min-w-0 gap-0.5 flex flex-col">
+      <div className="flex flex-col gap-0.5 min-w-0">
         <p className="font-medium">{t`Payment sent`}</p>
         <p className="text-muted-foreground">{t`Waiting for the network to pick it up…`}</p>
 

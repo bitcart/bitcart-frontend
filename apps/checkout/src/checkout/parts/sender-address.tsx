@@ -11,17 +11,17 @@ export const SenderAddress = ({ className }: { className?: string }) => {
 
   return (
     payment.senderAddress !== null && (
-      <div className={cn("rounded-xl bg-muted px-3 py-2.5", className)}>
+      <div className={cn("px-3 py-2.5 rounded-xl bg-muted", className)}>
         <p className="text-xs text-muted-foreground">{t`Send from`}</p>
 
         <p
           data-testid={CHECKOUT_SENDER_ADDRESS_TESTID}
-          className="mt-0.5 text-sm font-mono text-balance break-all"
+          className="text-sm font-mono mt-0.5 break-all text-balance"
         >
           <MarkedValue value={payment.senderAddress} isMarked />
         </p>
 
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground mt-1">
           {t`Payments from other addresses won't be credited.`}
         </p>
       </div>

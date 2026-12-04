@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { Calendar, type CalendarProps } from "@bitcart/ui-kit/components"
 import { values } from "remeda"
 
@@ -5,7 +6,7 @@ import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } fro
 import { defineStory } from "@/common/ui/story-factory"
 
 const DEFAULT_PROPS = {
-  className: "rounded-lg border shadow-sm",
+  className: "border rounded-lg shadow-sm" satisfies ClassName,
 } satisfies CalendarProps
 
 export const VARIANT_PRESET_MAP: StoryComponentVariantPresetMap<typeof Calendar> = {

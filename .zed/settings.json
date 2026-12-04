@@ -26,7 +26,9 @@
         "!eslint",
         "!tailwindcss-language-server",
         "..."
-      ]
+      ],
+
+      "inlay_hints": { "enabled": false }
     },
 
     "TypeScript": {
@@ -43,7 +45,9 @@
         "!eslint",
         "!tailwindcss-language-server",
         "..."
-      ]
+      ],
+
+      "inlay_hints": { "enabled": false }
     },
 
     "TSX": {
@@ -60,7 +64,9 @@
         "!eslint",
         "!tailwindcss-language-server",
         "..."
-      ]
+      ],
+
+      "inlay_hints": { "enabled": false }
     },
 
     "JSON": { "formatter": { "language_server": { "name": "oxfmt" } } },

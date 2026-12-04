@@ -54,10 +54,10 @@ const LoadingFallback: React.FC = () => {
   return (
     <div className="bg-background flex min-h-screen items-center justify-center">
       <div className="px-4 text-center">
-        <Loader className="size-12 text-primary-text animate-spin mb-4 mx-auto" />
-        <h2 className="text-xl sm:text-2xl font-semibold mb-2">{t`Loading Supported Coins`}</h2>
+        <Loader className="text-primary-text mx-auto mb-4 size-12 animate-spin" />
+        <h2 className="text-xl font-semibold mb-2 sm:text-2xl">{t`Loading Supported Coins`}</h2>
 
-        <p className="text-muted-foreground text-sm sm:text-base">
+        <p className="text-sm text-muted-foreground sm:text-base">
           {t`Fetching the latest cryptocurrency and token information...`}
         </p>
       </div>
@@ -70,10 +70,10 @@ const ErrorFallback: React.FC<PageErrorFallbackProps> = ({ retry, error }) => {
 
   return (
     <div className="bg-background flex min-h-screen items-center justify-center">
-      <div className="max-w-md px-4 text-center">
-        <AlertCircle className="size-12 text-destructive-foreground mb-4 mx-auto" />
-        <h2 className="text-xl sm:text-2xl font-semibold mb-2">{t`Error Loading Data`}</h2>
-        <p className="text-muted-foreground mb-4 text-sm sm:text-base">{error.message}</p>
+      <div className="px-4 text-center max-w-md">
+        <AlertCircle className="text-destructive-foreground mx-auto mb-4 size-12" />
+        <h2 className="text-xl font-semibold mb-2 sm:text-2xl">{t`Error Loading Data`}</h2>
+        <p className="text-sm text-muted-foreground mb-4 sm:text-base">{error.message}</p>
         <Button size="lg" onClick={retry}>{t`Try Again`}</Button>
       </div>
     </div>

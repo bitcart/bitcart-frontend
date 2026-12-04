@@ -13,8 +13,8 @@ import { PaymentDeadline } from "./payment-deadline"
 import { StoreBrand } from "./store-brand"
 
 export const StoreBrandRow = ({ className }: { className?: string }) => (
-  <div className={cn("gap-3 flex items-center", className)}>
-    <div className="min-w-0 flex flex-1">
+  <div className={cn("flex gap-3 items-center", className)}>
+    <div className="flex flex-1 min-w-0">
       <StoreBrand />
     </div>
 
@@ -30,7 +30,7 @@ const PayLine = ({ className }: { className?: string }) => {
   return (
     <div className={cn("text-sm text-muted-foreground wrap-break-word", className)}>
       <Trans>
-        Pay <span className="font-medium text-foreground">{storeName}</span>
+        Pay <span className="text-foreground font-medium">{storeName}</span>
       </Trans>
     </div>
   )
@@ -61,15 +61,19 @@ export const CheckoutHeader = ({ className }: { className?: string }) => {
   const hasPayLine = !branding.brand.showsName
 
   return (
-    <div className={cn("px-5 pt-4 pb-5", className)}>
+    <div className={cn("px-5 pb-5 pt-4", className)}>
       <StoreBrandRow />
 
-      <div className="mt-4 gap-4 flex items-center">
-        <div className="min-w-0 flex-1">
+      <div className="mt-4 flex gap-4 items-center">
+        <div className="flex-1 min-w-0">
           {hasPayLine && <PayLine />}
 
-          <FittedText steps={CHECKOUT_FIT_STEPS.price} className={cn(hasPayLine && "mt-0.5")}>
-            <InvoicePrice className="text-3xl font-bold tracking-tight block whitespace-nowrap tabular-nums" />
+          <FittedText steps={CHECKOUT_FIT_STEPS.price} className={cn({ "mt-0.5": hasPayLine })}>
+            <InvoicePrice
+              className={cn(`
+                text-3xl tracking-tight font-bold block whitespace-nowrap tabular-nums
+              `)}
+            />
           </FittedText>
 
           <AmountLeftLine />

@@ -17,13 +17,13 @@ export const PostCard: React.FC<PostCardProps> = ({ post, isAboveFold = false })
   <Card className="group py-0 gap-0 relative overflow-hidden">
     <CoverImage post={post} layout="card" loadPriority={isAboveFold ? "eager" : "lazy"} />
 
-    <div className="p-5 gap-3 flex flex-1 flex-col items-start">
+    <div className="p-5 flex flex-1 flex-col gap-3 items-start">
       <CategoryBadge category={post.category} />
 
-      <h2 className="text-lg font-semibold leading-snug">
+      <h2 className="text-lg leading-snug font-semibold">
         <Link
           href={getPostHref(post.slug)}
-          className="after:inset-0 group-hover:text-primary-text after:absolute"
+          className="group-hover:text-primary-text after:inset-0 after:absolute"
         >
           {post.title}
         </Link>
@@ -31,7 +31,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post, isAboveFold = false })
 
       <p className="text-sm text-muted-foreground line-clamp-3">{post.description}</p>
 
-      <p className="text-xs text-muted-foreground gap-1.5 mt-auto flex">
+      <p className="text-xs text-muted-foreground mt-auto flex gap-1.5">
         <PostMeta post={post} />
       </p>
     </div>

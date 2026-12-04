@@ -26,8 +26,8 @@ const COMMAND_ENTRIES: CommandEntry[] = [
 
 export const DefaultCommandExample: React.FC = () => (
   <Command items={COMMAND_ENTRIES}>
-    <div className="bg-popover rounded-lg max-h-80 max-w-md flex w-full flex-col border">
-      <CommandPanel className="min-h-0 flex flex-1 flex-col">
+    <div className="border rounded-lg bg-popover flex flex-col max-h-80 max-w-md w-full">
+      <CommandPanel className="flex flex-1 flex-col min-h-0">
         <CommandInput placeholder="Search for apps and commands…" />
         <CommandEmpty>No results found.</CommandEmpty>
 

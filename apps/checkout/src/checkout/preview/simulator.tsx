@@ -24,8 +24,8 @@ export const PreviewSimulator = ({
   <section
     aria-label="Simulate"
     className={cn(`
-      gap-2 max-w-3xl p-2 rounded-xl border-border bg-card flex w-full flex-wrap items-center
-      justify-center border
+      p-2 border border-border rounded-xl bg-card flex flex-wrap gap-2 max-w-3xl w-full items-center
+      justify-center
     `)}
   >
     <ButtonGroupText>Simulate</ButtonGroupText>

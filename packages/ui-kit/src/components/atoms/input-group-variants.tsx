@@ -2,11 +2,11 @@ import { cva } from "class-variance-authority"
 
 export const inputGroupAddonVariants = cva(
   `
-    text-muted-foreground gap-2 py-1.5 text-sm font-medium
-    [&>svg:not-[class*='size-']]:size-4
-    flex h-auto cursor-text items-center justify-center select-none
-    group-data-[disabled=true]/input-group:opacity-50
+    text-sm text-muted-foreground font-medium py-1.5 flex gap-2 h-auto cursor-text select-none
+    items-center justify-center
     [&>kbd]:rounded-[calc(var(--radius)-5px)]
+    group-data-[disabled=true]/input-group:opacity-50
+    [&>svg:not-[class*='size-']]:size-4
   `,
 
   {
@@ -16,17 +16,15 @@ export const inputGroupAddonVariants = cva(
         "inline-end": "pr-3 order-last has-[>button]:mr-[-0.45rem] has-[>kbd]:mr-[-0.35rem]",
 
         "block-start": `
-          px-3 pt-3
           [.border-b]:pb-3
+          px-3 pt-3 w-full justify-start order-first
           group-has-[>input]/input-group:pt-2.5
-          order-first w-full justify-start
         `,
 
         "block-end": `
-          px-3 pb-3
           [.border-t]:pt-3
+          px-3 pb-3 w-full justify-start order-last
           group-has-[>input]/input-group:pb-2.5
-          order-last w-full justify-start
         `,
       },
     },
@@ -37,19 +35,18 @@ export const inputGroupAddonVariants = cva(
   },
 )
 
-export const inputGroupButtonVariants = cva("text-sm gap-2 flex items-center shadow-none", {
+export const inputGroupButtonVariants = cva("text-sm flex gap-2 shadow-none items-center", {
   variants: {
     size: {
       xs: `
-        h-6 gap-1 px-2
-        [&>svg:not-[class*='size-']]:size-3.5
+        px-2 rounded-[calc(var(--radius)-5px)] gap-1 h-6
         has-[>svg]:px-2
-        rounded-[calc(var(--radius)-5px)]
+        [&>svg:not-[class*='size-']]:size-3.5
       `,
 
-      sm: "h-8 px-2.5 gap-1.5 rounded-md has-[>svg]:px-2.5",
-      "icon-xs": "size-6 p-0 has-[>svg]:p-0 rounded-[calc(var(--radius)-5px)]",
-      "icon-sm": "size-8 p-0 has-[>svg]:p-0",
+      sm: "px-2.5 rounded-md gap-1.5 h-8 has-[>svg]:px-2.5",
+      "icon-xs": "p-0 rounded-[calc(var(--radius)-5px)] size-6 has-[>svg]:p-0",
+      "icon-sm": "p-0 size-8 has-[>svg]:p-0",
     },
   },
 

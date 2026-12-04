@@ -77,7 +77,7 @@ export const WebsiteMobileMenu: React.FC<WebsiteMobileMenuProps> = ({
     if (isClient) {
       return customTriggerIcon ?? <Menu />
     } else {
-      return <Loader className="animate-spin text-foreground" />
+      return <Loader className="text-foreground animate-spin" />
     }
   }, [customTriggerIcon, isClient])
 
@@ -106,15 +106,12 @@ export const WebsiteMobileMenu: React.FC<WebsiteMobileMenuProps> = ({
             href={rootRoutePathname}
             onClick={close}
             className={cn(`
-              focus-visible:outline-ring/90
-              gap-3 rounded-lg p-1 px-2
-              focus-visible:text-primary-text
+              p-1 px-2 rounded-lg flex gap-3 w-fit items-center
+              focus-visible:text-primary-text focus-visible:outline-3 focus-visible:outline-ring/90
               hover:text-primary-text
-              flex w-fit items-center
-              focus-visible:outline-3
             `)}
           >
-            <div className="size-10 flex items-center justify-center">
+            <div className="flex size-10 items-center justify-center">
               <img alt="" src={project?.logoImageSrc ?? brand.logoImageSrc} className="size-10" />
             </div>
 
@@ -125,7 +122,7 @@ export const WebsiteMobileMenu: React.FC<WebsiteMobileMenuProps> = ({
         <DrawerPanel scrollFade={false} data-testid={MOBILE_MENU_CONTENT_TESTID}>
           <nav
             ref={labeledNavRef}
-            className="gap-2 flex w-full flex-col"
+            className="flex flex-col gap-2 w-full"
             aria-label={t`Navigation`}
           >
             {labeledLinks.map((link) => {
@@ -136,8 +133,8 @@ export const WebsiteMobileMenu: React.FC<WebsiteMobileMenuProps> = ({
                   key={link.label + link.href}
                   onClick={close}
                   variant="ghost"
-                  className={cn("w-full justify-start text-left", {
-                    "bg-accent text-accent-foreground": isActive,
+                  className={cn("text-left w-full justify-start", {
+                    "text-accent-foreground bg-accent": isActive,
                   })}
                   aria-current={isActive ? "page" : undefined}
                   aria-label={link.hint ?? link.label}
@@ -153,7 +150,7 @@ export const WebsiteMobileMenu: React.FC<WebsiteMobileMenuProps> = ({
         <DrawerFooter className="bg-transparent">
           <div
             className={cn(
-              "gap-4 flex w-full items-center",
+              "flex gap-4 w-full items-center",
 
               {
                 "justify-end": isEmptyish(iconLinks),
@@ -162,7 +159,7 @@ export const WebsiteMobileMenu: React.FC<WebsiteMobileMenuProps> = ({
             )}
           >
             {!isEmptyish(iconLinks) && (
-              <nav ref={iconNavRef} className="gap-4 flex" aria-label={t`Other links`}>
+              <nav ref={iconNavRef} className="flex gap-4" aria-label={t`Other links`}>
                 {iconLinks?.map(({ icon: Icon, ...link }) => {
                   return (
                     <LinkButton
@@ -171,7 +168,7 @@ export const WebsiteMobileMenu: React.FC<WebsiteMobileMenuProps> = ({
                       title={link.hint}
                       size="icon-lg"
                       variant="ghost"
-                      className="hover:text-primary-text bg-muted/25 dark:hover:bg-accent/30"
+                      className="bg-muted/25 hover:text-primary-text dark:hover:bg-accent/30"
                       aria-label={link.hint}
                       href={link.href}
                     >
@@ -186,7 +183,7 @@ export const WebsiteMobileMenu: React.FC<WebsiteMobileMenuProps> = ({
 
             <ThemeToggle
               testId={UI_THEME_MOBILE_TOGGLE_TESTID}
-              className={cn(`size-10 hover:text-primary-text bg-muted/25 dark:hover:bg-accent/30`)}
+              className="bg-muted/25 size-10 hover:text-primary-text dark:hover:bg-accent/30"
             />
           </div>
         </DrawerFooter>

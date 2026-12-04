@@ -40,9 +40,9 @@ export const CoinCatalogOverview: React.FC<CoinCatalogOverviewProps> = ({
   return (
     <section
       aria-labelledby="coin-catalog-heading"
-      className="py-12 bg-secondary sm:py-20 dark:bg-background dark:border-y"
+      className="py-12 bg-secondary sm:py-20 dark:border-y dark:bg-background"
     >
-      <div className="px-4 max-w-7xl lg:px-8 md:px-6 mx-auto">
+      <div className="mx-auto px-4 max-w-7xl lg:px-8 md:px-6">
         <h2 id="coin-catalog-heading" className="sr-only">{t`Supported Blockchains`}</h2>
 
         <span className="sr-only" aria-live="polite" aria-atomic="true">
@@ -52,8 +52,8 @@ export const CoinCatalogOverview: React.FC<CoinCatalogOverviewProps> = ({
         </span>
 
         {searchCounts.blockchains === 0 ? (
-          <div className="sm:py-12 sm:h-77 text-center">
-            <Search className="text-muted-foreground mb-4 size-12 mx-auto" />
+          <div className="text-center sm:py-12 sm:h-77">
+            <Search className="text-muted-foreground mx-auto mb-4 size-12" />
             <h3 className="text-lg font-semibold mb-2 sm:text-xl">{t`No results found`}</h3>
 
             <p className="text-sm text-muted-foreground sm:text-base">
@@ -66,7 +66,7 @@ export const CoinCatalogOverview: React.FC<CoinCatalogOverviewProps> = ({
             multiple
             value={expandedEntries}
             onValueChange={setExpandedEntries}
-            className="gap-4 sm:gap-6 lg:columns-2 space-y-4 sm:space-y-6 columns-1"
+            className="gap-4 columns-1 space-y-4 sm:gap-6 lg:columns-2 sm:space-y-6"
             aria-labelledby="coin-catalog-heading"
           >
             {filteredEntries.map(({ blockchain, tokens }) => {
@@ -81,32 +81,32 @@ export const CoinCatalogOverview: React.FC<CoinCatalogOverviewProps> = ({
                   <AccordionTrigger
                     chevronElement={
                       <span
-                        className={cn(`flex h-full flex-col items-center justify-center`, {
+                        className={cn("flex flex-col h-full items-center justify-center", {
                           hidden: tokens.entries.length === 0,
                         })}
                       >
                         <span className="p-1 sm:p-2">
                           <ChevronDownIcon
                             className={cn(`
-                              chevron text-muted-foreground size-4
+                              chevron text-muted-foreground shrink-0 size-4 pointer-events-none
+                              transition-transform duration-200
                               sm:size-5
-                              pointer-events-none shrink-0 transition-transform duration-200
                             `)}
                           />
                         </span>
                       </span>
                     }
                     className={cn("p-4 sm:p-6", {
-                      "hover:bg-secondary/50 cursor-pointer": tokens.entries.length > 0,
+                      "cursor-pointer hover:bg-secondary/50": tokens.entries.length > 0,
                     })}
                   >
                     <div className="flex w-full items-center justify-between">
-                      <div className="min-w-0 space-x-3 sm:space-x-4 flex flex-1 items-center">
+                      <div className="flex flex-1 min-w-0 items-center space-x-3 sm:space-x-4">
                         <div
                           className={cn(`
-                            bg-secondary h-12 w-12
+                            rounded-full bg-secondary flex shrink-0 h-12 w-12 items-center
+                            justify-center
                             sm:h-14 sm:w-14
-                            flex shrink-0 items-center justify-center rounded-full
                           `)}
                         >
                           <CoinCatalogEntryIcon
@@ -115,8 +115,8 @@ export const CoinCatalogOverview: React.FC<CoinCatalogOverviewProps> = ({
                           />
                         </div>
 
-                        <div className="min-w-0 flex-1">
-                          <p className="text-lg font-bold sm:text-xl truncate">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-lg font-bold truncate sm:text-xl">
                             {blockchain.metadata.displayName}
                           </p>
 
@@ -126,7 +126,7 @@ export const CoinCatalogOverview: React.FC<CoinCatalogOverviewProps> = ({
                         </div>
                       </div>
 
-                      <div className="space-x-2 sm:space-x-4 flex shrink-0 items-center">
+                      <div className="flex shrink-0 items-center space-x-2 sm:space-x-4">
                         {tokens.entries.length > 0 && (
                           <div className="text-right">
                             <div className="text-xs text-muted-foreground sm:text-sm">{t`Tokens`}</div>
@@ -141,7 +141,7 @@ export const CoinCatalogOverview: React.FC<CoinCatalogOverviewProps> = ({
                   </AccordionTrigger>
 
                   {tokens.entries.length > 0 && (
-                    <AccordionContent className="p-4 sm:p-6 border-t">
+                    <AccordionContent className="p-4 border-t sm:p-6">
                       <h4 className="text-base font-semibold mb-2 sm:text-lg">
                         {isSearchResult
                           ? t`Matching Tokens on ${blockchain.metadata.displayName} (${
@@ -157,30 +157,27 @@ export const CoinCatalogOverview: React.FC<CoinCatalogOverviewProps> = ({
                         </Trans>
                       </p>
 
-                      <div className="gap-3 md:grid-cols-5 sm:grid-cols-4 grid grid-cols-3">
+                      <div className="gap-3 grid grid-cols-3 md:grid-cols-5 sm:grid-cols-4">
                         {tokens.entries.map((tokenSymbol) => {
                           return (
                             <div
                               key={tokenSymbol}
                               className={cn(
                                 `
-                                  rounded-md p-2 group gap-1.5 flex flex-col items-center
-                                  text-center transition-colors
+                                  group p-2 text-center rounded-md flex flex-col gap-1.5
+                                  transition-colors items-center
                                 `,
 
                                 {
-                                  [`
-                                    border-ring bg-accent
-                                    hover:border-primary
-                                    border-2
-                                  `]: isSearchResult,
+                                  [`border-2 border-ring bg-accent hover:border-primary`]:
+                                    isSearchResult,
 
-                                  "bg-secondary hover:bg-accent dark:hover:border-ring border":
+                                  "border bg-secondary hover:bg-accent dark:hover:border-ring":
                                     !isSearchResult,
                                 },
                               )}
                             >
-                              <div className="size-8 flex items-center justify-center">
+                              <div className="flex size-8 items-center justify-center">
                                 <CoinCatalogEntryIcon
                                   symbol={tokenSymbol}
                                   size={24}
@@ -190,13 +187,13 @@ export const CoinCatalogOverview: React.FC<CoinCatalogOverviewProps> = ({
 
                               <span
                                 className={cn(
-                                  "text-xs font-medium leading-tight break-all",
+                                  "text-xs leading-tight font-medium break-all",
 
                                   {
-                                    [`font-semibold text-primary-text group-hover:text-foreground`]:
+                                    [`text-primary-text font-semibold group-hover:text-foreground`]:
                                       isSearchResult,
 
-                                    "group-hover:text-accent-foreground text-muted-foreground":
+                                    "text-muted-foreground group-hover:text-accent-foreground":
                                       !isSearchResult,
                                   },
                                 )}

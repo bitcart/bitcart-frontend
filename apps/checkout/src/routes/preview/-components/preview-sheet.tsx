@@ -41,7 +41,7 @@ export const SheetFrameContent = ({ children }: { children: React.ReactNode }) =
   }, [])
 
   return (
-    <div ref={ref} className="flex w-full flex-col items-center">
+    <div ref={ref} className="flex flex-col w-full items-center">
       {children}
     </div>
   )
@@ -83,13 +83,13 @@ const SheetFrameView = ({
   }, [])
 
   return (
-    <figure className="gap-1 m-0 flex shrink-0 flex-col">
+    <figure className="m-0 flex shrink-0 flex-col gap-1">
       <figcaption className="text-xs">
         <Link
           to="/preview/$templateId"
           params={{ templateId }}
           search={{ ...search, sheet: undefined }}
-          className="text-muted-foreground hover:text-foreground underline underline-offset-2"
+          className="text-muted-foreground underline underline-offset-2 hover:text-foreground"
         >
           {label}
         </Link>
@@ -101,7 +101,7 @@ const SheetFrameView = ({
         src={frameHref}
         loading="lazy"
         style={{ width, height: height ?? 640 }}
-        className="rounded-xl border-border bg-background border"
+        className="border border-border rounded-xl bg-background"
       />
     </figure>
   )
@@ -117,7 +117,7 @@ export const PreviewSheet = ({
   templateId: string
   search: SheetSearch
 }) => (
-  <div className="gap-4 pb-4 flex w-full flex-wrap items-start justify-center overflow-x-auto">
+  <div className="pb-4 flex flex-wrap gap-4 w-full items-start justify-center overflow-x-auto">
     {getSheetFrames(axis, search).map((frame) => (
       <SheetFrameView
         key={`${frame.label}:${JSON.stringify(frame.search)}`}

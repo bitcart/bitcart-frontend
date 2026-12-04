@@ -1,4 +1,6 @@
+import type { ClassName } from "@bitcart/core/types"
 import { BitcartWordmarkIcon } from "@bitcart/ui-kit/icons"
+import type { BasicThemeMode } from "@bitcart/ui-kit/types"
 import { cn } from "@bitcart/ui-kit/utils"
 
 import { useCheckout } from "../hooks"
@@ -6,12 +8,11 @@ import type { CheckoutLogo } from "../model"
 
 //! Backdrop colors ignore the theme and the merchant palette: each one reproduces the neutral
 //! background of the image's original mode.
-// oxlint-disable better-tailwindcss/no-restricted-classes -- see above
-const BACKDROP_CLASS_NAMES = {
+const BACKDROP_CLASS_NAMES: Record<BasicThemeMode, ClassName> = {
   light: "bg-white",
+  // oxlint-disable-next-line better-unocss/no-restricted-classes -- see above
   dark: "bg-neutral-900",
 }
-// oxlint-enable better-tailwindcss/no-restricted-classes
 
 export const StoreImage = ({
   image,
@@ -26,12 +27,12 @@ export const StoreImage = ({
     <span
       data-logo-backdrop={image.backdrop}
       className={cn(
-        "rounded-md px-2 py-1 inline-flex justify-center",
+        "px-2 py-1 rounded-md inline-flex justify-center",
         BACKDROP_CLASS_NAMES[image.backdrop],
         className,
       )}
     >
-      <img src={image.url} alt={alt} className="min-w-0 h-full w-auto max-w-full object-contain" />
+      <img src={image.url} alt={alt} className="h-full max-w-full min-w-0 w-auto object-contain" />
     </span>
   ) : (
     <img src={image.url} alt={alt} className={cn("object-contain", className)} />
@@ -40,18 +41,18 @@ export const StoreImage = ({
 const BRAND_SIZES = {
   default: {
     image: "h-8",
-    icon: "size-8 rounded-lg",
+    icon: "rounded-lg size-8",
     gap: "gap-2.5",
-    name: "font-bold tracking-tight leading-snug text-[15px] wrap-break-word",
+    name: "text-[15px] leading-snug tracking-tight font-bold wrap-break-word",
   },
 
   sm: {
     image: "h-6",
-    icon: "size-6 rounded-md",
+    icon: "rounded-md size-6",
     gap: "gap-2",
     name: "text-sm font-medium truncate",
   },
-}
+} satisfies Record<string, Record<string, ClassName>>
 
 export const StoreBrand = ({
   size = "default",
@@ -66,11 +67,11 @@ export const StoreBrand = ({
 
   if (brand.kind === "icon") {
     return (
-      <div className={cn("min-w-0 flex items-center", sizes.gap, className)}>
+      <div className={cn("flex min-w-0 items-center", sizes.gap, className)}>
         <StoreImage
           image={brand.icon}
           alt=""
-          className={cn("shrink-0", sizes.icon, brand.icon.backdrop && "p-1")}
+          className={cn("shrink-0", sizes.icon, { "p-1": brand.icon.backdrop })}
         />
 
         <span className={cn("min-w-0", sizes.name)}>{store.name}</span>
@@ -81,8 +82,8 @@ export const StoreBrand = ({
       <StoreImage
         image={brand.logo}
         alt={store.name}
-        className={cn("min-w-0 w-auto max-w-full", sizes.image, className)}
+        className={cn("max-w-full min-w-0 w-auto", sizes.image, className)}
       />
     )
-  } else return <BitcartWordmarkIcon className={cn("w-auto shrink", sizes.image, className)} />
+  } else return <BitcartWordmarkIcon className={cn("shrink w-auto", sizes.image, className)} />
 }

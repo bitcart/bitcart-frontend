@@ -45,7 +45,7 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({ classNames }) => {
           <Link
             key={link.hint + link.href}
             title={link.hint}
-            className="text-muted-foreground hover:text-primary-text transition-colors"
+            className="text-muted-foreground transition-colors hover:text-primary-text"
             aria-label={link.hint}
             {...a11yAwareProps}
           >
@@ -58,11 +58,11 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({ classNames }) => {
   )
 
   return (
-    <footer className={cn("border-muted dark:border-border border-t", classNames?.root)}>
-      <div className="max-w-7xl px-4 md:px-6 lg:px-8 py-12 mx-auto">
-        <div className="gap-15 lg:gap-8 lg:flex-row flex flex-col">
-          <div className="max-w-md flex w-full flex-col">
-            <Link href={navigation.rootRoutePathname} className="space-x-3 mb-4 flex items-center">
+    <footer className={cn("border-t border-muted dark:border-border", classNames?.root)}>
+      <div className="mx-auto px-4 py-12 max-w-7xl lg:px-8 md:px-6">
+        <div className="flex flex-col gap-15 lg:flex-row lg:gap-8">
+          <div className="flex flex-col max-w-md w-full">
+            <Link href={navigation.rootRoutePathname} className="mb-4 flex items-center space-x-3">
               <img alt="" src={project?.logoImageSrc ?? brand.logoImageSrc} className="size-8" />
 
               <span className="text-xl font-bold">{project?.canonicalName ?? brand.name}</span>
@@ -74,17 +74,17 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({ classNames }) => {
               </p>
             )}
 
-            <div className="gap-4 flex">{iconLinks}</div>
+            <div className="flex gap-4">{iconLinks}</div>
           </div>
 
-          <div className="gap-20 lg:gap-8 lg:justify-around flex w-full flex-wrap justify-start">
+          <div className="flex flex-wrap gap-20 w-full justify-start lg:gap-8 lg:justify-around">
             {navDirectory.labeledLinks.map((group, idx) => (
-              <div key={idx + group.groupTitle} className="gap-4 flex flex-col">
-                <h2 className="text-sm font-semibold tracking-wider uppercase">
+              <div key={idx + group.groupTitle} className="flex flex-col gap-4">
+                <h2 className="text-sm tracking-wider font-semibold uppercase">
                   {group.groupTitle}
                 </h2>
 
-                <ul className="gap-3 flex flex-col">
+                <ul className="flex flex-col gap-3">
                   {sortBy(group.items, (link) =>
                     "globalPriority" in link ? link.globalPriority : Number.POSITIVE_INFINITY,
                   ).map((link) => {
@@ -95,7 +95,10 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({ classNames }) => {
                     return (
                       <li key={link.label + link.href}>
                         <Link
-                          className="text-muted-foreground hover:text-primary-text transition-colors"
+                          className={cn(`
+                            text-muted-foreground transition-colors
+                            hover:text-primary-text
+                          `)}
                           aria-label={link.hint ?? link.label}
                           {...a11yAwareProps}
                         >
@@ -110,8 +113,8 @@ export const WebsiteFooter: React.FC<WebsiteFooterProps> = ({ classNames }) => {
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-border border-t">
-          <p className="text-muted-foreground text-sm text-center">{copyrightText}</p>
+        <div className="mt-8 pt-8 border-t border-border">
+          <p className="text-sm text-muted-foreground text-center">{copyrightText}</p>
         </div>
       </div>
     </footer>

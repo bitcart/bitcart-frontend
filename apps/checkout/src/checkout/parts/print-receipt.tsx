@@ -53,12 +53,12 @@ export const PrintReceiptFailure = ({ printer: { state }, className }: PrintRece
     const { title, action, showDiagnostic } = PRINT_ERROR_COPY[state.code]
 
     return (
-      <div role="alert" className={cn("mt-4 text-xs", className)}>
-        <p className="font-medium text-destructive-foreground">{t(title)}</p>
-        <p className="mt-1 text-muted-foreground">{t(action)}</p>
+      <div role="alert" className={cn("text-xs mt-4", className)}>
+        <p className="text-destructive-foreground font-medium">{t(title)}</p>
+        <p className="text-muted-foreground mt-1">{t(action)}</p>
 
         {showDiagnostic && state.diagnostic && (
-          <p className="mt-1 font-mono text-muted-foreground">{state.diagnostic}</p>
+          <p className="text-muted-foreground font-mono mt-1">{state.diagnostic}</p>
         )}
       </div>
     )

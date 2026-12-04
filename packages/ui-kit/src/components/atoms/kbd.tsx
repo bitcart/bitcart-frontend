@@ -9,10 +9,9 @@ export const Kbd: React.FC<KbdProps> = ({ className, ...props }) => {
     <kbd
       className={cn(
         `
-          h-5 min-w-5 gap-1 rounded-sm bg-muted px-1 font-medium font-sans text-muted-foreground
-          text-xs
+          text-xs text-muted-foreground font-medium font-sans px-1 rounded-sm bg-muted inline-flex
+          gap-1 h-5 min-w-5 pointer-events-none select-none items-center justify-center
           [&_svg:not-[class*='size-']]:size-3
-          pointer-events-none inline-flex items-center justify-center select-none
         `,
 
         className,
@@ -28,7 +27,7 @@ export type KbdGroupProps = React.ComponentProps<"kbd"> & {}
 export const KbdGroup: React.FC<KbdGroupProps> = ({ className, ...props }) => {
   return (
     <kbd
-      className={cn("gap-1 inline-flex items-center", className)}
+      className={cn("inline-flex gap-1 items-center", className)}
       data-slot="kbd-group"
       {...props}
     />

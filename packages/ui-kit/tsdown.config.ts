@@ -11,7 +11,6 @@ export default defineConfig({
   entry: {
     "components/index": "src/components/index.ts",
     constants: "src/constants.ts",
-    fonts: "src/fonts.ts",
     "hooks/index": "src/hooks/index.ts",
     "i18n/index": "src/i18n/index.ts",
     icons: "src/icons/index.ts",

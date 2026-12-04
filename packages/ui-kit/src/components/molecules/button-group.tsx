@@ -38,9 +38,9 @@ export const ButtonGroupText: React.FC<ButtonGroupTextProps> = ({
       {
         className: cn(
           `
-            bg-muted gap-2 rounded-md px-4 text-sm font-medium shadow-xs border-input
+            text-sm font-medium px-4 border-2 border-input rounded-md bg-muted flex gap-2
+            whitespace-nowrap shadow-xs items-center
             [&_svg:not-[class*='size-']]:size-4
-            flex items-center border-2 whitespace-nowrap
             [&_svg]:pointer-events-none
           `,
 
@@ -70,7 +70,7 @@ export const ButtonGroupSeparator: React.FC<ButtonGroupSeparatorProps> = ({
       data-slot="button-group-separator"
       orientation={orientation}
       className={cn(
-        "bg-input m-0! relative self-stretch data-[orientation=vertical]:h-auto",
+        "bg-input self-stretch relative m-0! data-[orientation=vertical]:h-auto",
         className,
       )}
       {...props}

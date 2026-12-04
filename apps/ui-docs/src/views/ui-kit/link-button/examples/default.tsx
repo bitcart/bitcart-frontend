@@ -1,7 +1,7 @@
 import { LinkButton } from "@bitcart/ui-kit/components"
 
 export const DefaultLinkButtonExample: React.FC = () => (
-  <div className="gap-4 flex flex-wrap items-center justify-center">
+  <div className="flex flex-wrap gap-4 items-center justify-center">
     <LinkButton href="/ui-kit" variant="default" size="sm">
       Default sm
     </LinkButton>

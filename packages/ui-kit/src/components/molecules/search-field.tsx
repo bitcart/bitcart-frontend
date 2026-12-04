@@ -36,7 +36,7 @@ export const SearchField: React.FC<SearchFieldProps> = ({
   return (
     <InputGroup className={className}>
       <InputGroupAddon>
-        <SearchIcon className="size-4.5 text-muted-foreground/80" />
+        <SearchIcon className="text-muted-foreground/80 size-4.5" />
       </InputGroupAddon>
 
       <InputGroupInput

@@ -27,7 +27,7 @@ export const docPageLoader = browserCollections.docs.createClientLoader({
       <DocsTitle>{frontmatter.title}</DocsTitle>
       <DocsDescription>{frontmatter.description}</DocsDescription>
 
-      <div className="-mt-4 gap-2 pb-6 flex flex-row items-center border-b">
+      <div className="pb-6 border-b flex flex-row gap-2 items-center -mt-4">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
 
         <ViewOptionsPopover

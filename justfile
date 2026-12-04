@@ -86,7 +86,8 @@ build-packages *nx-args:
 ## DEPENDENCY MANAGEMENT
 
 [doc("
-Add external dependency to the workspace root.
+Add dependency to the workspace root: an external package through the `dependencies` catalog,
+a workspace package as `workspace:*`.
 
 Example: `just root-add @t3-oss/env-core`
 ")]
@@ -95,7 +96,8 @@ root-add package-specifier:
     .just/add-nodejs-dependency.sh dependencies root -PEw '{{ package-specifier }}'
 
 [doc("
-Add external dev dependency to the workspace root.
+Add dev dependency to the workspace root: an external package through the `devDependencies`
+catalog, a workspace package as `workspace:*`.
 
 Example: `just root-add-dev @effect/language-service`
 ")]
@@ -104,7 +106,8 @@ root-add-dev package-specifier:
     .just/add-nodejs-dependency.sh devDependencies root -DEw '{{ package-specifier }}'
 
 [doc("
-Add external dependency to a specific workspace member package.
+Add dependency to a specific workspace member package: an external package through the
+`dependencies` catalog, a workspace package as `workspace:*`.
 
 Example: `just add ui-kit @phosphor-icons/react`
 ")]
@@ -113,7 +116,8 @@ add ws-member-name package-specifier:
     .just/add-nodejs-dependency.sh dependencies '{{ ws-member-name }}' -PE '{{ package-specifier }}'
 
 [doc("
-Add external dev dependency to a specific workspace member package.
+Add dev dependency to a specific workspace member package: an external package through the
+`devDependencies` catalog, a workspace package as `workspace:*`.
 
 Example: `just add-dev ui-kit @unocss/cli`
 ")]
@@ -230,11 +234,22 @@ Run linters with autofix.
 lint *nx-args:
     @pnpm nx run-many --outputStyle=stream --target=lint $(just _nx-args {{ nx-args }})
 
+#* `oxlint --fix` applies fixes in one pass and defers a fix overlapping another, such as one under
+#* the `cn` import fix of `better-unocss/class-format`. The deferred fix fails the first round and
+#* makes Nx skip the lint of dependent projects. The second round applies it. Formatting comes last
+#* because lint fixes can leave layout oxfmt changes, such as two rules each adding a blank line in
+#* the same place, and `lint-check` then reports errors left for manual fixes.
+# TODO: Drop the second round once `oxlint --fix` reapplies fixes until none are left
+# (https://github.com/oxc-project/oxc/issues/16118).
 [doc("
-Format and lint, fixing all issues.
+Lint and format, fixing all issues.
 ")]
 [group("Code quality")]
-fix: format lint
+fix:
+    -@just lint
+    -@just lint
+    @just format
+    @just lint-check
 
 [doc("
 Verify formatting with oxfmt.

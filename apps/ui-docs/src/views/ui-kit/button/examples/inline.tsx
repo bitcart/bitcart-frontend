@@ -7,7 +7,7 @@ export const InlineButtonExample: React.FC = () => {
   }, [])
 
   return (
-    <div className="gap-4 flex flex-col items-center">
+    <div className="flex flex-col gap-4 items-center">
       <span className="text-lg">
         These aren't the droids you're looking for. Please{" "}
         <Button onClick={retry} variant="accent" size="inline">

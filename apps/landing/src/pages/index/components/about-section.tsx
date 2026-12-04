@@ -70,7 +70,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ className }) => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className={cn("gap-6 flex flex-col", className)}
+      className={cn("flex flex-col gap-6", className)}
     >
       <h2 id="about-heading" className="text-4xl font-bold">
         <Trans>
@@ -78,7 +78,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ className }) => {
         </Trans>
       </h2>
 
-      <div className="gap-4 text-muted-foreground leading-relaxed flex flex-col">
+      <div className="text-muted-foreground leading-relaxed flex flex-col gap-4">
         <p>
           <Trans>
             Bitcart is a self-hosted, open-source cryptocurrency all-in-one solution. It&apos;s
@@ -103,7 +103,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ className }) => {
         </p>
       </div>
 
-      <div className="sm:flex-row gap-4 pt-4 sm:flex-wrap flex flex-col">
+      <div className="pt-4 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
         <LinkButton href="https://admin.bitcart.ai" size="lg">
           {t`Live Demo`}
         </LinkButton>

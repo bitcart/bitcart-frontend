@@ -26,8 +26,8 @@ export const PartialPaymentProgress = ({
 
     return (
       <div className={className}>
-        <div className="gap-2.5 text-sm flex items-center">
-          <CircleCheckIcon aria-hidden className="size-4 text-success shrink-0" />
+        <div className="text-sm flex gap-2.5 items-center">
+          <CircleCheckIcon aria-hidden className="text-success shrink-0 size-4" />
 
           <span className="text-muted-foreground flex-1">
             {transfers > 1 ? (
@@ -37,7 +37,7 @@ export const PartialPaymentProgress = ({
             )}
           </span>
 
-          <span className="font-mono text-muted-foreground">
+          <span className="text-muted-foreground font-mono">
             {format.crypto(payment.partial.paid, payment.symbol)}
           </span>
         </div>
@@ -46,19 +46,19 @@ export const PartialPaymentProgress = ({
           <>
             <div
               aria-hidden
-              className="h-4 border-muted-foreground/40 ml-[7.5px] border-l border-dashed"
+              className="ml-[7.5px] border-l border-muted-foreground/40 border-dashed h-4"
             />
 
-            <div className="gap-2.5 flex items-center">
-              <CircleDashedIcon aria-hidden className="size-4 text-primary-text shrink-0" />
+            <div className="flex gap-2.5 items-center">
+              <CircleDashedIcon aria-hidden className="text-primary-text shrink-0 size-4" />
               <span className="text-sm font-medium whitespace-nowrap">{t`Send now`}</span>
 
               <FittedText steps={CHECKOUT_FIT_STEPS.amount} className="flex-1">
                 <div
-                  className="text-2xl font-bold tracking-tight text-right whitespace-nowrap"
+                  className="text-2xl tracking-tight font-bold text-right whitespace-nowrap"
                   data-testid={CHECKOUT_AMOUNT_TESTID}
                 >
-                  <PaymentAmount unitClassName="text-muted-foreground text-sm font-medium" />
+                  <PaymentAmount unitClassName="text-sm text-muted-foreground font-medium" />
                 </div>
               </FittedText>
             </div>

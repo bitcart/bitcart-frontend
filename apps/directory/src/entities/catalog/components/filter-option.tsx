@@ -22,7 +22,7 @@ export const CatalogFilterOption: React.FC<CatalogFilterOptionProps> = ({
     aria-pressed={isActive}
     aria-label={`${label} (${badgeLabel})`}
     className={cn(
-      `important:px-3 w-full justify-between transition-none focus-visible:ring-transparent`,
+      "w-full transition-none justify-between important:px-3 focus-visible:ring-transparent",
 
       {
         "text-foreground": isActive,
@@ -31,17 +31,19 @@ export const CatalogFilterOption: React.FC<CatalogFilterOptionProps> = ({
   >
     {icon}
 
-    <span className="flex-1 text-left" aria-hidden="true">
+    <span className="text-left flex-1" aria-hidden="true">
       {label}
     </span>
 
     {isActive ? (
-      <Badge className="min-w-6 ml-auto tabular-nums" aria-hidden="true">
+      <Badge className="ml-auto min-w-6 tabular-nums" aria-hidden="true">
         {badgeLabel}
       </Badge>
     ) : (
       <span
-        className="px-2 text-sm font-medium text-muted-foreground min-w-6 ml-auto text-center tabular-nums"
+        className={cn(`
+          text-sm text-muted-foreground font-medium ml-auto px-2 text-center min-w-6 tabular-nums
+        `)}
         aria-hidden="true"
       >
         {badgeLabel}

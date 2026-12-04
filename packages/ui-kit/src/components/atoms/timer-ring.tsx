@@ -26,12 +26,12 @@ export const TimerRing: React.FC<TimerRingProps> = ({
     <div
       data-slot="timer-ring"
       className={cn(
-        "size-16 text-primary-text relative grid shrink-0 place-items-center",
+        "text-primary-text shrink-0 grid size-16 place-items-center relative",
         className,
       )}
       {...props}
     >
-      <svg viewBox="0 0 56 56" className="inset-0 absolute size-full -rotate-90" aria-hidden>
+      <svg viewBox="0 0 56 56" className="size-full inset-0 absolute -rotate-90" aria-hidden>
         <circle cx="28" cy="28" r={RADIUS} fill="none" className="stroke-muted" strokeWidth={4} />
 
         <circle

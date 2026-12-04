@@ -42,14 +42,15 @@ export const libDependencyCruiserConfig = {
       severity: "error",
 
       comment:
-        "Cross-scope implementation detail access is prohibited. An `_internal` subdirectory serves only its own entrypoint, which may reshape it at any time. Importing from another entrypoint's `_internal` couples the consumer to a detail with no stability guarantee. Depend on the owning entrypoint's public surface, or promote the abstraction into a module shared by both entrypoints.",
+        "Cross-scope implementation detail access is prohibited. An `_internal` subdirectory serves only its own entrypoint, which may reshape it at any time, except for the top-level `_internal`, which serves the whole package. Importing from another entrypoint's `_internal` couples the consumer to a detail with no stability guarantee. Depend on the owning entrypoint's public surface, or promote the abstraction into a module shared by both entrypoints.",
 
       //* Any module, capturing the top-level directory under `src`/`dist` as its scope.
       from: { path: "^(?:src|dist)/([^/]+)" },
 
-      //* Any module inside an `_internal` at any depth, outside the captured scope.
+      //* Any module inside an `_internal` nested at any depth in a top-level directory, outside the
+      //* captured scope. The top-level `_internal` serves every scope.
       to: {
-        path: "^(?:src|dist)/(?:_internal/|.*/_internal/)",
+        path: "^(?:src|dist)/[^/]+/(?:_internal/|.*/_internal/)",
         pathNot: "^(?:src|dist)/$1/",
       },
     },

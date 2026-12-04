@@ -38,27 +38,27 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
   return (
     <section
       aria-labelledby={headingId}
-      className={cn("py-12 sm:py-20 from-primary to-primary/80 bg-linear-to-r", className)}
+      className={cn("py-12 from-primary to-primary/80 bg-linear-to-r sm:py-20", className)}
     >
-      <div className="max-w-4xl px-4 md:px-6 lg:px-8 mx-auto text-center">
+      <div className="mx-auto px-4 text-center max-w-4xl lg:px-8 md:px-6">
         <h2
           id={headingId}
-          className="text-3xl sm:text-4xl font-bold text-primary-foreground mb-4 sm:mb-6"
+          className="text-3xl text-primary-foreground font-bold mb-4 sm:text-4xl sm:mb-6"
         >
           {title}
         </h2>
 
-        <p className="text-lg sm:text-xl text-primary-foreground mb-6 sm:mb-8 leading-relaxed">
+        <p className="text-lg text-primary-foreground leading-relaxed mb-6 sm:text-xl sm:mb-8">
           {description}
         </p>
 
-        <div className="sm:flex-row gap-4 flex flex-col justify-center">
+        <div className="flex flex-col gap-4 justify-center sm:flex-row">
           <CtaButton {...actions.primary} isPrimaryAction />
           {actions.secondary && <CtaButton {...actions.secondary} />}
         </div>
 
         {footnote && (
-          <p className="text-primary-foreground mt-4 sm:mt-6 text-xs sm:text-sm">{footnote}</p>
+          <p className="text-xs text-primary-foreground mt-4 sm:text-sm sm:mt-6">{footnote}</p>
         )}
       </div>
     </section>

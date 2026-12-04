@@ -3,15 +3,15 @@ import { LinkButton } from "@bitcart/ui-kit/components"
 export default function Page() {
   return (
     <div className="bg-background min-h-screen">
-      <div className="max-w-4xl px-6 pb-16 md:pt-4 sm:px-8 lg:px-12 mx-auto">
-        <div className="prose prose-gray dark:prose-invert text-muted-foreground max-w-none">
+      <div className="mx-auto px-6 pb-16 max-w-4xl lg:px-12 sm:px-8 md:pt-4">
+        <div className="text-muted-foreground max-w-none prose prose-gray dark:prose-invert">
           <h1 className="text-3xl font-bold mb-8 pt-8 text-center">
             BITCART PAID PLUGINS TERMS OF SERVICE
           </h1>
 
           <p className="text-muted-foreground mb-8 text-center">Last updated: 2025-03-05</p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">1. Introduction</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">1. Introduction</h2>
 
           <p className="leading-relaxed mb-6">
             Welcome to <strong>Bitcart</strong> (&quot;Company&quot;, &quot;we&quot;,
@@ -41,7 +41,7 @@ export default function Page() {
             or any plugins installed on it.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">2. Communications</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">2. Communications</h2>
 
           <p className="leading-relaxed mb-12">
             By using our Service, you agree to subscribe to newsletters, marketing or promotional
@@ -54,7 +54,7 @@ export default function Page() {
             .
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">3. Purchases</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">3. Purchases</h2>
 
           <p className="leading-relaxed mb-6">
             If you wish to purchase any paid plugin made available through Service
@@ -86,7 +86,7 @@ export default function Page() {
             illegal transaction is suspected.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">
+          <h2 className="text-2xl font-semibold mb-6 mt-12">
             4. Contests, Sweepstakes and Promotions
           </h2>
 
@@ -98,7 +98,7 @@ export default function Page() {
             Terms of Service, Promotion rules will apply.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">5. Refunds</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">5. Refunds</h2>
 
           <p className="leading-relaxed mb-12">
             We issue refunds for Paid Plugin purchases within <strong>30 days</strong> of the
@@ -109,7 +109,7 @@ export default function Page() {
             with your purchase details and reason for the refund request.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">6. Content</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">6. Content</h2>
 
           <p className="leading-relaxed mb-6">
             Our Service allows you to post, link, store, share and otherwise make available certain
@@ -150,7 +150,7 @@ export default function Page() {
             personal gain, without express advance written permission from us.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">7. Prohibited Uses</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">7. Prohibited Uses</h2>
 
           <p className="leading-relaxed mb-6">
             You may use Service only for lawful purposes and in accordance with Terms. You agree not
@@ -237,13 +237,13 @@ export default function Page() {
             0.9. Otherwise attempt to interfere with the proper working of Service.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">8. Analytics</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">8. Analytics</h2>
 
           <p className="leading-relaxed mb-12">
             We may use third-party Service Providers to monitor and analyze the use of our Service.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">9. No Use By Minors</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">9. No Use By Minors</h2>
 
           <p className="leading-relaxed mb-12">
             Service is intended only for access and use by individuals at least eighteen (18) years
@@ -254,7 +254,7 @@ export default function Page() {
             of Service.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">10. Intellectual Property</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">10. Intellectual Property</h2>
 
           <p className="leading-relaxed mb-12">
             Service and its original content (excluding Content provided by users), features and
@@ -264,7 +264,7 @@ export default function Page() {
             prior written consent of Bitcart.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">11. Copyright Policy</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">11. Copyright Policy</h2>
 
           <p className="leading-relaxed mb-6">
             We respect the intellectual property rights of others. It is our policy to respond to
@@ -290,7 +290,7 @@ export default function Page() {
             through Service on your copyright.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">
+          <h2 className="text-2xl font-semibold mb-6 mt-12">
             12. DMCA Notice and Procedure for Copyright Infringement Claims
           </h2>
 
@@ -339,7 +339,7 @@ export default function Page() {
             .
           </p>
 
-          <h2 className="text-2xl font-semibold mt-12 mb-6">13. Error Reporting and Feedback</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">13. Error Reporting and Feedback</h2>
 
           <p className="leading-relaxed mb-6">
             You may provide us either directly at{" "}
@@ -359,7 +359,7 @@ export default function Page() {
             unlimited and perpetual right to use (including copy, modify, create derivative works,
             publish, distribute and commercialize) Feedback in any manner and for any purpose.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">14. Links To Other Web Sites</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">14. Links To Other Web Sites</h2>
           <p className="leading-relaxed mb-6">
             Our Service may contain links to third party web sites or services that are not owned or
             controlled by Bitcart.
@@ -379,7 +379,7 @@ export default function Page() {
             WE STRONGLY ADVISE YOU TO READ THE TERMS OF SERVICE AND PRIVACY POLICIES OF ANY THIRD
             PARTY WEB SITES OR SERVICES THAT YOU VISIT.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">
+          <h2 className="text-2xl font-semibold mb-6 mt-12">
             15. Disclaimer Of Warranty and Cryptocurrency Assets
           </h2>
           <p className="leading-relaxed mb-6">
@@ -417,7 +417,7 @@ export default function Page() {
             THE FOREGOING DOES NOT AFFECT ANY WARRANTIES WHICH CANNOT BE EXCLUDED OR LIMITED UNDER
             APPLICABLE LAW.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">16. Limitation Of Liability</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">16. Limitation Of Liability</h2>
           <p className="leading-relaxed mb-6">
             EXCEPT AS PROHIBITED BY LAW, YOU WILL HOLD US AND OUR OFFICERS, DIRECTORS, EMPLOYEES,
             AND AGENTS HARMLESS FOR ANY INDIRECT, PUNITIVE, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL
@@ -434,7 +434,7 @@ export default function Page() {
             SOME STATES DO NOT ALLOW THE EXCLUSION OR LIMITATION OF PUNITIVE, INCIDENTAL OR
             CONSEQUENTIAL DAMAGES, SO THE PRIOR LIMITATION OR EXCLUSION MAY NOT APPLY TO YOU.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">17. Termination</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">17. Termination</h2>
           <p className="leading-relaxed mb-6">
             We may terminate or suspend your account and bar access to Service immediately, without
             prior notice or liability, under our sole discretion, for any reason whatsoever and
@@ -448,7 +448,7 @@ export default function Page() {
             termination, including, without limitation, ownership provisions, warranty disclaimers,
             indemnity and limitations of liability.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">18. Governing Law</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">18. Governing Law</h2>
           <p className="leading-relaxed mb-6">
             These Terms shall be governed and construed in accordance with applicable laws, without
             regard to principles of conflict of laws.
@@ -461,7 +461,7 @@ export default function Page() {
             supersede and replace any prior agreements we might have had between us regarding
             Service.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">19. Changes To Service</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">19. Changes To Service</h2>
           <p className="leading-relaxed mb-6">
             We reserve the right to withdraw or amend our Service, and any service or material we
             provide via Service, in our sole discretion without notice. We will not be liable if for
@@ -469,7 +469,7 @@ export default function Page() {
             time to time, we may restrict access to some parts of Service, or the entire Service, to
             users, including registered users.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">20. Amendments To Terms</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">20. Amendments To Terms</h2>
           <p className="leading-relaxed mb-6">
             We may amend Terms at any time by posting the amended terms on this site. It is your
             responsibility to review these Terms periodically.
@@ -484,7 +484,7 @@ export default function Page() {
             agree to be bound by the revised terms. If you do not agree to the new terms, you are no
             longer authorized to use Service.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">21. Waiver And Severability</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">21. Waiver And Severability</h2>
           <p className="leading-relaxed mb-6">
             No waiver by Company of any term or condition set forth in Terms shall be deemed a
             further or continuing waiver of such term or condition or a waiver of any other term or
@@ -497,12 +497,12 @@ export default function Page() {
             eliminated or limited to the minimum extent such that the remaining provisions of Terms
             will continue in full force and effect.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">22. Acknowledgement</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">22. Acknowledgement</h2>
           <p className="leading-relaxed mb-6">
             BY USING SERVICE OR OTHER SERVICES PROVIDED BY US, YOU ACKNOWLEDGE THAT YOU HAVE READ
             THESE TERMS OF SERVICE AND AGREE TO BE BOUND BY THEM.
           </p>
-          <h2 className="text-2xl font-semibold mt-12 mb-6">23. Contact Us</h2>
+          <h2 className="text-2xl font-semibold mb-6 mt-12">23. Contact Us</h2>
           <p className="leading-relaxed mb-6">
             Please send your feedback, comments, requests for technical support by email:{" "}
             <LinkButton href="mailto:support@bitcart.ai" variant="link" size="inline">

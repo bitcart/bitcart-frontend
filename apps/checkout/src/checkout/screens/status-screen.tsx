@@ -46,7 +46,7 @@ export const CheckoutStatusScreen = () => {
 
   return (
     <CheckoutCard>
-      <StoreBrandRow className="px-5 py-4 border-border border-b" />
+      <StoreBrandRow className="px-5 py-4 border-b border-border" />
       <ExtensionSlot name="checkout:header-extra" className="px-5 py-3" />
 
       <StatusOverlay

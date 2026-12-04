@@ -25,7 +25,7 @@ export const AlertTitle: React.FC<AlertTitleProps> = ({ className, ...props }) =
   return (
     <div
       data-slot="alert-title"
-      className={cn("min-h-4 font-medium tracking-tight col-start-2 line-clamp-1", className)}
+      className={cn("tracking-tight font-medium col-start-2 min-h-4 line-clamp-1", className)}
       {...props}
     />
   )
@@ -39,9 +39,8 @@ export const AlertDescription: React.FC<AlertDescriptionProps> = ({ className, .
       data-slot="alert-description"
       className={cn(
         `
-          text-muted-foreground gap-1 text-sm
+          text-sm text-muted-foreground gap-1 grid col-start-2 justify-items-start
           [&_p]:leading-relaxed
-          col-start-2 grid justify-items-start
         `,
         className,
       )}

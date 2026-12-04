@@ -2,8 +2,8 @@ import { Button } from "@bitcart/ui-kit/components"
 import { BitcartLogoIcon } from "@bitcart/ui-kit/icons"
 
 export const DestructiveButtonExample: React.FC = () => (
-  <div className="gap-4 flex flex-col">
-    <div className="gap-4 flex flex-wrap items-center justify-center">
+  <div className="flex flex-col gap-4">
+    <div className="flex flex-wrap gap-4 items-center justify-center">
       <Button variant="destructive" size="sm">
         Destructive sm
       </Button>
@@ -17,7 +17,7 @@ export const DestructiveButtonExample: React.FC = () => (
       </Button>
     </div>
 
-    <div className="gap-4 flex flex-wrap items-center justify-center">
+    <div className="flex flex-wrap gap-4 items-center justify-center">
       <Button variant="destructive" size="xl">
         Destructive xl
       </Button>
@@ -27,7 +27,7 @@ export const DestructiveButtonExample: React.FC = () => (
       </Button>
     </div>
 
-    <div className="gap-4 flex flex-wrap items-center justify-center">
+    <div className="flex flex-wrap gap-4 items-center justify-center">
       <Button variant="destructive" size="icon-sm">
         <BitcartLogoIcon />
       </Button>

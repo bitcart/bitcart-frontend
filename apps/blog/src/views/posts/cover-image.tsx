@@ -22,7 +22,7 @@ export const CoverImage: React.FC<CoverImageProps> = ({
   //* Drawn as the wordmark, so its letters follow the theme.
   if (isLogoCover(post)) {
     return (
-      <div className={cn("bg-muted aspect-video flex w-full items-center px-[12%]", className)}>
+      <div className={cn("px-[12%] bg-muted flex w-full aspect-video items-center", className)}>
         <BitcartWordmarkIcon aria-hidden className="h-auto w-full" />
       </div>
     )
@@ -34,7 +34,7 @@ export const CoverImage: React.FC<CoverImageProps> = ({
         alt={post.image.alt}
         loading={loadPriority === "lazy" ? "lazy" : "eager"}
         fetchPriority={loadPriority === "high" ? "high" : "auto"}
-        className={cn("bg-muted aspect-video w-full object-cover object-top", className)}
+        className={cn("bg-muted w-full aspect-video object-cover object-top", className)}
       />
     )
 }

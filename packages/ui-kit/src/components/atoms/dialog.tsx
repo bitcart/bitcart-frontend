@@ -35,14 +35,11 @@ export const DialogOverlay: React.FC<DialogOverlayProps> = ({ className, ...prop
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        // oxlint-disable better-tailwindcss/no-restricted-classes -- a scrim dims the page the same way in every theme
         `
-          data-open:animate-in
+          bg-black/50 inset-0 absolute z-50
           data-closed:animate-out data-closed:fade-out-0
-          data-open:fade-in-0
-          inset-0 bg-black/50 absolute z-50
+          data-open:animate-in data-open:fade-in-0
         `,
-        // oxlint-enable better-tailwindcss/no-restricted-classes
         className,
       )}
       {...props}
@@ -62,7 +59,7 @@ export const DialogHeader: React.FC<DialogHeaderProps> = ({ className, ...props 
   return (
     <div
       data-slot="dialog-header"
-      className={cn("gap-2 sm:text-left flex flex-col text-center", className)}
+      className={cn("text-center flex flex-col gap-2 sm:text-left", className)}
       {...props}
     />
   )
@@ -74,7 +71,7 @@ export const DialogFooter: React.FC<DialogFooterProps> = ({ className, ...props 
   return (
     <div
       data-slot="dialog-footer"
-      className={cn("gap-2 sm:flex-row sm:justify-end flex flex-col-reverse", className)}
+      className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
       {...props}
     />
   )
@@ -86,7 +83,7 @@ export const DialogTitle: React.FC<DialogTitleProps> = ({ className, ...props })
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-lg font-semibold leading-none", className)}
+      className={cn("text-lg leading-none font-semibold", className)}
       {...props}
     />
   )
@@ -98,7 +95,7 @@ export const DialogDescription: React.FC<DialogDescriptionProps> = ({ className,
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
   )

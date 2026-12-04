@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import {
   CHECKOUT_PREVIEW_CASE_IDS,
   CHECKOUT_PREVIEW_CASES,
@@ -140,8 +141,8 @@ const findCase = (search: PreviewSearch): CheckoutPreviewCaseId | typeof CUSTOM_
 
 type OptionGroup<T extends string> = { label?: string; options: readonly T[] }
 
-const FIELD_CLASS_NAME = "gap-2 grid grid-cols-[6rem_minmax(0,1fr)] items-center"
-const FIELD_LABEL_CLASS_NAME = "text-sm text-muted-foreground"
+const FIELD_CLASS_NAME: ClassName = "gap-2 grid grid-cols-[6rem_minmax(0,1fr)] items-center"
+const FIELD_LABEL_CLASS_NAME: ClassName = "text-sm text-muted-foreground"
 
 type ToolbarSelectProps<T extends string> = {
   label: string
@@ -188,7 +189,7 @@ const ToolbarSelect = <T extends string>({
             </Button>
           )}
 
-          <SelectTrigger size="sm" className="min-w-0 flex-1">
+          <SelectTrigger size="sm" className="flex-1 min-w-0">
             <SelectValue />
           </SelectTrigger>
 
@@ -264,7 +265,7 @@ const ToolbarToggles = <T extends string>({
 )
 
 const ToolbarGroup = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div role="group" aria-label={label} className="gap-3 flex flex-col">
+  <div role="group" aria-label={label} className="flex flex-col gap-3">
     <h2 aria-hidden className="text-sm font-medium">
       {label}
     </h2>
@@ -322,7 +323,7 @@ export const PreviewOptions = () => {
     flags.filter(([flag]) => axes[flag]).map(([flag]) => flag)
 
   return (
-    <section aria-label="Preview options" className="gap-6 flex flex-col">
+    <section aria-label="Preview options" className="flex flex-col gap-6">
       <ToolbarGroup label="Invoice">
         <ToolbarSelect
           label="Status"
@@ -460,7 +461,7 @@ export const PreviewOptions = () => {
   )
 }
 
-const SURFACE_CLASS_NAME = "rounded-xl border-border bg-card border"
+const SURFACE_CLASS_NAME: ClassName = "border border-border rounded-xl bg-card"
 
 export const PreviewOptionsPanel = ({
   isCollapsed,
@@ -485,15 +486,15 @@ export const PreviewOptionsPanel = ({
     <aside
       className={cn(
         SURFACE_CLASS_NAME,
-        "top-4 sticky max-h-[calc(100dvh-2rem)] shrink-0 overflow-y-auto",
-        isCollapsed ? "p-1" : "w-88 p-4 pt-2",
+        "shrink-0 max-h-[calc(100dvh-2rem)] top-4 sticky overflow-y-auto",
+        isCollapsed ? "p-1" : "p-4 pt-2 w-88",
       )}
     >
       {isCollapsed ? (
         toggle
       ) : (
         <>
-          <div className="mb-2 -me-2 flex items-center justify-between">
+          <div className="mb-2 flex items-center justify-between -me-2">
             <p className="font-semibold">Preview options</p>
             {toggle}
           </div>
@@ -550,10 +551,10 @@ export const PreviewOptionsBar = () => {
     <div
       className={cn(
         SURFACE_CLASS_NAME,
-        "gap-3 py-2 ps-4 pe-2 top-0 sticky z-10 flex w-full items-center",
+        "py-2 pe-2 ps-4 flex gap-3 w-full items-center top-0 sticky z-10",
       )}
     >
-      <p className="min-w-0 text-sm flex-1 truncate">{getSummary(search)}</p>
+      <p className="text-sm flex-1 min-w-0 truncate">{getSummary(search)}</p>
 
       <OptionsSheet />
     </div>

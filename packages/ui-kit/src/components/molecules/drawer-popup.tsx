@@ -42,108 +42,102 @@ export const DrawerPopup: React.FC<DrawerPopupProps> = ({
         <DrawerPrimitive.Popup
           className={cn(
             `
-              min-h-0 min-w-0 bg-popover text-popover-foreground shadow-lg/5
-              before:inset-0
-              after:bg-popover
-              relative flex max-h-full w-full touch-none flex-col
+              text-popover-foreground outline-none will-change-transform bg-popover flex flex-col
+              max-h-full min-h-0 min-w-0 w-full shadow-lg/5
               transition-[transform,box-shadow,height,background-color] duration-450
-              ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform outline-none
-              [--peek:calc(var(--spacing)*6-1px)]
+              ease-[cubic-bezier(0.32,0.72,0,1)] [--peek:calc(var(--spacing)*6-1px)]
               [--scale-base:calc(max(0,1-(var(--nested-drawers)*var(--stack-step))))]
               [--scale:clamp(0,calc(var(--scale-base)+(var(--stack-step)*var(--stack-progress))),1)]
               [--shrink:calc(1-var(--scale))]
               [--stack-peek-offset:max(0px,calc((var(--nested-drawers)-var(--stack-progress))*var(--peek)))]
               [--stack-progress:clamp(0,var(--drawer-swipe-progress),1)] [--stack-step:0.05]
-              not-dark:bg-clip-padding
-              before:pointer-events-none before:absolute before:shadow-[0_1px_black/4%]
-              after:pointer-events-none after:absolute
+              relative touch-none
+              after:bg-popover after:pointer-events-none after:absolute
+              before:pointer-events-none before:shadow-[0_1px_black/4%] before:inset-0
+              before:absolute
+              data-swiping:select-none
               data-ending-style:shadow-transparent
               data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)]
-              data-nested-drawer-open:overflow-hidden
               data-starting-style:shadow-transparent
-              data-swiping:select-none
+              data-nested-drawer-open:overflow-hidden
+              not-dark:bg-clip-padding
               dark:before:shadow-[0_-1px_white/6%]
             `,
 
-            // oxlint-disable better-tailwindcss/no-restricted-classes -- an open nested drawer darkens its parent the same way in every theme
             `
               data-nested-drawer-open:bg-[color-mix(in_srgb,var(--popover),var(--color-black)_calc(2%*(var(--nested-drawers)-var(--stack-progress))))]
               dark:data-nested-drawer-open:bg-[color-mix(in_srgb,var(--popover),var(--color-black)_calc(6%*(var(--nested-drawers)-var(--stack-progress))))]
             `,
-            // oxlint-enable better-tailwindcss/no-restricted-classes
 
             {
               [`
-                after:inset-x-0
-                has-data-[slot=drawer-bar]:pt-2
-                data-ending-style:mb-0
-                data-starting-style:mb-0
-                data-ending-style:pb-0
-                data-starting-style:pb-0
-                row-start-2
-                -mb-[max(0px,calc(var(--drawer-snap-point-offset,0px)+clamp(0,1,var(--drawer-snap-point-offset,0px)/1px)*var(--drawer-swipe-movement-y,0px)))]
                 transform-[translateY(calc(var(--drawer-snap-point-offset)+var(--drawer-swipe-movement-y)))]
-                border-t
                 pb-[max(0px,calc(env(safe-area-inset-bottom,0px)+var(--drawer-snap-point-offset,0px)+clamp(0,1,var(--drawer-snap-point-offset,0px)/1px)*var(--drawer-swipe-movement-y,0px)))]
-                not-data-starting-style:not-data-ending-style:transition-[transform,box-shadow,height,background-color,margin,padding]
-                after:top-full after:h-[--bleed]
+                border-t row-start-2
+                -mb-[max(0px,calc(var(--drawer-snap-point-offset,0px)+clamp(0,1,var(--drawer-snap-point-offset,0px)/1px)*var(--drawer-swipe-movement-y,0px)))]
                 data-ending-style:transform-[translateY(calc(100%+env(safe-area-inset-bottom,0px)+var(--inset)))]
+                data-ending-style:mb-0 data-ending-style:pb-0
                 data-starting-style:transform-[translateY(calc(100%+env(safe-area-inset-bottom,0px)+var(--inset)))]
+                data-starting-style:mb-0 data-starting-style:pb-0
+                has-data-[slot=drawer-bar]:pt-2
+                after:h-[--bleed] after:inset-x-0 after:top-full
+                not-data-starting-style:not-data-ending-style:transition-[transform,box-shadow,height,background-color,margin,padding]
               `]: position === "bottom",
             },
 
             {
               [`
-                after:inset-x-0
-                has-data-[slot=drawer-bar]:pb-2
                 transform-[translateY(var(--drawer-swipe-movement-y))] border-b
-                after:bottom-full after:h-[--bleed]
                 data-ending-style:transform-[translateY(calc(-100%-var(--inset)))]
                 data-starting-style:transform-[translateY(calc(-100%-var(--inset)))]
+                has-data-[slot=drawer-bar]:pb-2
+                after:h-[--bleed] after:inset-x-0 after:bottom-full
               `]: position === "top",
             },
 
             {
               [`
-                max-w-md
-                after:inset-y-0
-                has-data-[slot=drawer-bar]:pe-2
+                transform-[translateX(var(--drawer-swipe-movement-x))] border-e max-w-md
                 w-[calc(100%-var(--spacing)*12)]
-                transform-[translateX(var(--drawer-swipe-movement-x))] border-e
-                after:end-full after:w-[--bleed]
                 data-ending-style:transform-[translateX(calc(-100%-var(--inset)))]
                 data-starting-style:transform-[translateX(calc(-100%-var(--inset)))]
+                has-data-[slot=drawer-bar]:pe-2
+                after:w-[--bleed] after:end-full after:inset-y-0
               `]: position === "left",
             },
 
             {
               [`
-                max-w-md
-                after:inset-y-0
-                has-data-[slot=drawer-bar]:ps-2
-                col-start-2 w-[calc(100%-var(--spacing)*12)]
-                transform-[translateX(var(--drawer-swipe-movement-x))] border-s
-                after:start-full after:w-[--bleed]
+                transform-[translateX(var(--drawer-swipe-movement-x))] border-s col-start-2 max-w-md
+                w-[calc(100%-var(--spacing)*12)]
                 data-ending-style:transform-[translateX(calc(100%+var(--inset)))]
                 data-starting-style:transform-[translateX(calc(100%+var(--inset)))]
+                has-data-[slot=drawer-bar]:ps-2
+                after:w-[--bleed] after:start-full after:inset-y-0
               `]: position === "right",
             },
 
             { "rounded-t-2xl": variant !== "straight" && position === "bottom" },
 
             {
-              [`rounded-b-2xl **:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]`]:
-                variant !== "straight" && position === "top",
+              [`
+                rounded-b-2xl
+                **:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]
+              `]: variant !== "straight" && position === "top",
             },
 
             {
-              [`rounded-e-2xl **:data-[slot=drawer-footer]:rounded-ee-[calc(var(--radius-2xl)-1px)]`]:
-                variant !== "straight" && position === "left",
+              [`
+                rounded-e-2xl
+                **:data-[slot=drawer-footer]:rounded-ee-[calc(var(--radius-2xl)-1px)]
+              `]: variant !== "straight" && position === "left",
             },
 
             {
-              [`rounded-s-2xl **:data-[slot=drawer-footer]:rounded-es-[calc(var(--radius-2xl)-1px)]`]:
-                variant !== "straight" && position === "right",
+              [`
+                rounded-s-2xl
+                **:data-[slot=drawer-footer]:rounded-es-[calc(var(--radius-2xl)-1px)]
+              `]: variant !== "straight" && position === "right",
             },
 
             {
@@ -168,11 +162,11 @@ export const DrawerPopup: React.FC<DrawerPopupProps> = ({
 
             {
               [`
-                sm:rounded-2xl sm:border
-                sm:after:bg-transparent
-                sm:before:rounded-[calc(var(--radius-2xl)-1px)]
-                sm:**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]
+                sm:border sm:rounded-2xl
                 before:hidden
+                sm:before:rounded-[calc(var(--radius-2xl)-1px)]
+                sm:after:bg-transparent
+                sm:**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]
               `]: variant === "inset",
             },
 
@@ -242,9 +236,9 @@ export const DrawerPopup: React.FC<DrawerPopupProps> = ({
         <div
           aria-hidden
           className={cn(`
+            mb--25 bg-background h-25 w-full pointer-events-none
+            bottom-[env(safe-area-inset-bottom,0px)] fixed z-51
             md:hidden
-            bg-background h-25 mb--25 pointer-events-none fixed
-            bottom-[env(safe-area-inset-bottom,0px)] z-51 w-full
             supports-[not_(-webkit-touch-callout:_none)]:hidden
           `)}
         />

@@ -28,7 +28,7 @@ const FAQ = [
 ]
 
 export const MultipleAccordionExample: React.FC = () => (
-  <Accordion multiple className="gap-2 max-w-md flex w-full flex-col">
+  <Accordion multiple className="flex flex-col gap-2 max-w-md w-full">
     {FAQ.map(({ value, question, answer }) => (
       <AccordionItem key={value} value={value}>
         <AccordionTrigger className="px-4">{question}</AccordionTrigger>

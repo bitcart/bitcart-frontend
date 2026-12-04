@@ -1,5 +1,6 @@
 import { CHECKOUT_AMOUNT_TESTID } from "@bitcart/qa"
 import { FittedText } from "@bitcart/ui-kit/components"
+import { cn } from "@bitcart/ui-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 
 import { useAmountFormat } from "../amount-format"
@@ -47,9 +48,9 @@ export const PaymentAmountHeading = ({
     <FittedText steps={CHECKOUT_FIT_STEPS.payAmount} className="flex-1">
       <span
         data-testid={CHECKOUT_AMOUNT_TESTID}
-        className="text-3xl font-bold tracking-tight block whitespace-nowrap tabular-nums"
+        className="text-3xl tracking-tight font-bold block whitespace-nowrap tabular-nums"
       >
-        <PaymentAmount unitClassName="text-base font-semibold text-muted-foreground" />
+        <PaymentAmount unitClassName="text-base text-muted-foreground font-semibold" />
       </span>
     </FittedText>
   )
@@ -72,7 +73,10 @@ export const PaymentAmountHeading = ({
               type="button"
               aria-label={t`Copy amount ${amountValue} ${unit}`}
               onClick={() => activeCopy.copy("amount", payment.amount)}
-              className="gap-2 rounded-md hover:bg-muted/50 inline-flex max-w-full cursor-pointer items-center"
+              className={cn(`
+                rounded-md inline-flex gap-2 max-w-full cursor-pointer items-center
+                hover:bg-muted/50
+              `)}
             >
               {amount}
               <CopyStatusIcon outcome={outcome} />
@@ -82,7 +86,7 @@ export const PaymentAmountHeading = ({
           </>
         ))}
 
-      <div className="gap-x-3 text-sm text-muted-foreground flex flex-wrap">
+      <div className="text-sm text-muted-foreground flex flex-wrap gap-x-3">
         {showsPrice &&
           !invoice.isAnyAmount &&
           (payment.partial ? (

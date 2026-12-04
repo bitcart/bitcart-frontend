@@ -26,8 +26,8 @@ export const DrawerPanel: React.FC<DrawerPanelProps> = ({
     className: cn(
       `
         p-6
-        in-[[data-slot=drawer-popup]:has([data-slot=drawer-header])]:pt-1
         in-[[data-slot=drawer-popup]:has([data-slot=drawer-footer]:not(.border-t))]:pb-1
+        in-[[data-slot=drawer-popup]:has([data-slot=drawer-header])]:pt-1
       `,
 
       { "cursor-default": !allowSelection },

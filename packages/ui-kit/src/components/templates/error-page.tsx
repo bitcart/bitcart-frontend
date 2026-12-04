@@ -35,7 +35,7 @@ export const ErrorPageTemplate: React.FC<ErrorPageTemplateProps> = ({
       case 401: {
         return {
           title: t`Authentication Required`,
-          icon: props.icon ?? <Lock className="size-16 text-warning" />,
+          icon: props.icon ?? <Lock className="text-warning size-16" />,
 
           message:
             props.message ??
@@ -46,7 +46,7 @@ export const ErrorPageTemplate: React.FC<ErrorPageTemplateProps> = ({
       case 403: {
         return {
           title: t`Access Denied`,
-          icon: props.icon ?? <ShieldAlert className="size-16 text-destructive-foreground" />,
+          icon: props.icon ?? <ShieldAlert className="text-destructive-foreground size-16" />,
           message: props.message ?? t`You do not have permission to access this page.`,
         }
       }
@@ -54,7 +54,7 @@ export const ErrorPageTemplate: React.FC<ErrorPageTemplateProps> = ({
       case 404: {
         return {
           title: t`Page Not Found`,
-          icon: props.icon ?? <AlertCircle className="size-16 text-warning" />,
+          icon: props.icon ?? <AlertCircle className="text-warning size-16" />,
           message: props.message ?? t`This page does not exist.`,
         }
       }
@@ -62,7 +62,7 @@ export const ErrorPageTemplate: React.FC<ErrorPageTemplateProps> = ({
       case 500: {
         return {
           title: t`Server Error`,
-          icon: props.icon ?? <AlertCircle className="size-16 text-destructive-foreground" />,
+          icon: props.icon ?? <AlertCircle className="text-destructive-foreground size-16" />,
           message: props.message ?? t`Something went wrong. Try again later.`,
         }
       }
@@ -70,7 +70,7 @@ export const ErrorPageTemplate: React.FC<ErrorPageTemplateProps> = ({
       default: {
         return {
           title: t`Error`,
-          icon: props.icon ?? <AlertCircle className="size-16 text-destructive-foreground" />,
+          icon: props.icon ?? <AlertCircle className="text-destructive-foreground size-16" />,
           message: props.message ?? t`Something went wrong. Try again later.`,
         }
       }
@@ -79,19 +79,19 @@ export const ErrorPageTemplate: React.FC<ErrorPageTemplateProps> = ({
 
   return (
     <div className={cn("bg-background flex min-h-screen items-center justify-center", className)}>
-      <div className="max-w-lg px-4 md:px-6 text-center">
+      <div className="px-4 text-center max-w-lg md:px-6">
         <div className="mb-6 flex justify-center">
-          <div className="p-4 bg-muted rounded-full">{icon}</div>
+          <div className="p-4 rounded-full bg-muted">{icon}</div>
         </div>
 
         <div className="mb-4">
-          <span className="text-6xl sm:text-7xl font-bold text-primary-text">{statusCode}</span>
+          <span className="text-6xl text-primary-text font-bold sm:text-7xl">{statusCode}</span>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-bold mb-4">{title}</h1>
-        <p className="text-muted-foreground mb-8 text-base sm:text-lg leading-relaxed">{message}</p>
+        <h1 className="text-2xl font-bold mb-4 sm:text-3xl">{title}</h1>
+        <p className="text-base text-muted-foreground leading-relaxed mb-8 sm:text-lg">{message}</p>
 
-        <div className="sm:flex-row gap-4 flex flex-col justify-center">
+        <div className="flex flex-col gap-4 justify-center sm:flex-row">
           <LinkButton href="/" size="lg">
             <Home className="size-5" />
             <span>{t`Go Home`}</span>
@@ -105,7 +105,7 @@ export const ErrorPageTemplate: React.FC<ErrorPageTemplateProps> = ({
           )}
         </div>
 
-        {children && <div className="mt-8 pt-8 border-muted border-t">{children}</div>}
+        {children && <div className="mt-8 pt-8 border-t border-muted">{children}</div>}
       </div>
     </div>
   )

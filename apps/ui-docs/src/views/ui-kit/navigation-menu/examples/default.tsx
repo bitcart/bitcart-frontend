@@ -66,8 +66,8 @@ const ListItem = ({
       <NavigationMenuLink
         render={
           <a href={href}>
-            <div className="gap-1 text-sm flex flex-col">
-              <div className="font-medium leading-none">{title}</div>
+            <div className="text-sm flex flex-col gap-1">
+              <div className="leading-none font-medium">{title}</div>
               <div className="text-muted-foreground line-clamp-2">{children}</div>
             </div>
           </a>
@@ -101,11 +101,11 @@ export const DefaultNavigationMenuExample: React.FC = () => {
           </NavigationMenuContent>
         </NavigationMenuItem>
 
-        <NavigationMenuItem className="md:flex hidden">
+        <NavigationMenuItem className="hidden md:flex">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
 
           <NavigationMenuContent>
-            <ul className="gap-2 md:w-125 md:grid-cols-2 lg:w-150 w-100 grid">
+            <ul className="gap-2 grid w-100 md:grid-cols-2 lg:w-150 md:w-125">
               {COMPONENT_LINKS.map((link) => (
                 <ListItem key={link.title} title={link.title} href={link.href}>
                   {link.description}
@@ -119,7 +119,7 @@ export const DefaultNavigationMenuExample: React.FC = () => {
           <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
 
           <NavigationMenuContent>
-            <ul className="w-50 grid">
+            <ul className="grid w-50">
               {[
                 { title: "Backlog", icon: CircleAlertIcon },
                 { title: "To Do", icon: CircleDashedIcon },
@@ -127,7 +127,7 @@ export const DefaultNavigationMenuExample: React.FC = () => {
               ].map(({ title, icon: Icon }) => (
                 <li key={title}>
                   <NavigationMenuLink
-                    className="gap-2 flex-row items-center"
+                    className="flex-row gap-2 items-center"
                     render={
                       <a href="#">
                         <Icon />

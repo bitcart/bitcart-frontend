@@ -27,19 +27,18 @@ export const CtaButton: React.FC<CtaButtonProps> = ({
     className: cn(
       `
         group
-        focus-visible:border-primary-foreground focus-visible:outline-primary-foreground
-        focus-visible:ring-primary-foreground/90 focus-visible:ring-offset-primary
-        focus-visible:ring-offset-2
+        focus-visible:outline-primary-foreground focus-visible:border-primary-foreground
+        focus-visible:ring-primary-foreground/90 focus-visible:ring-offset-2
+        focus-visible:ring-offset-primary
       `,
 
       {
         "elevation-3": isPrimaryAction,
 
         [`
-          border-primary-foreground text-primary-foreground
-          hover:bg-primary-foreground/15
+          text-primary-foreground border-2 border-primary-foreground bg-transparent
           focus:bg-primary-foreground/15
-          border-2 bg-transparent
+          hover:bg-primary-foreground/15
         `]: !isPrimaryAction,
       },
 
@@ -50,7 +49,7 @@ export const CtaButton: React.FC<CtaButtonProps> = ({
       <>
         {icons?.left && <icons.left />}
         <span>{label}</span>
-        {icons?.right && <icons.right className="group-hover:translate-x-1 transition-transform" />}
+        {icons?.right && <icons.right className="transition-transform group-hover:translate-x-1" />}
       </>
     ),
   } as const

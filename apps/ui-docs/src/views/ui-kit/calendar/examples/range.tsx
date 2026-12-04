@@ -1,5 +1,5 @@
 import { Calendar } from "@bitcart/ui-kit/components"
 
 export const RangeCalendarExample: React.FC = () => (
-  <Calendar className="rounded-lg shadow-sm border" mode="range" numberOfMonths={2} />
+  <Calendar className="border rounded-lg shadow-sm" mode="range" numberOfMonths={2} />
 )

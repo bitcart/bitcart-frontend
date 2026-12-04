@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { formatDateTime } from "@bitcart/core/utils"
 import { CHECKOUT_RECEIPT_TESTID } from "@bitcart/qa"
 import { LinkButton } from "@bitcart/ui-kit/components"
@@ -23,8 +24,8 @@ import type { CheckoutReceipt, CheckoutReceiptTransaction } from "../model"
 
 //! Pinned to black: browsers drop backgrounds when printing, which leaves dark mode's light text on
 //! white paper.
-// oxlint-disable-next-line better-tailwindcss/no-restricted-classes -- see above
-const PRINT_TEXT_CLASS_NAME = "print:**:text-black"
+// oxlint-disable-next-line better-unocss/no-restricted-classes -- see above
+const PRINT_TEXT_CLASS_NAME: ClassName = "print:**:text-black"
 
 const Row = ({
   label,
@@ -35,9 +36,9 @@ const Row = ({
   className?: string
   children: React.ReactNode
 }) => (
-  <div className={cn("gap-4 py-1 flex items-baseline justify-between", className)}>
+  <div className={cn("py-1 flex gap-4 items-baseline justify-between", className)}>
     <dt className="text-muted-foreground shrink-0">{label}</dt>
-    <dd className="min-w-0 text-right">{children}</dd>
+    <dd className="text-right min-w-0">{children}</dd>
   </div>
 )
 
@@ -48,16 +49,16 @@ const TransactionRow = ({
   explorerUrl,
 }: Omit<CheckoutReceiptTransaction, "amount"> & { label: string; amount?: string }) => (
   <div className="py-1">
-    <dt className="gap-4 text-muted-foreground flex justify-between">
+    <dt className="text-muted-foreground flex gap-4 justify-between">
       {label}
       {amount && <span className="text-foreground">{amount}</span>}
     </dt>
 
-    <dd className="mt-0.5 text-xs font-mono break-all">
+    <dd className="text-xs font-mono mt-0.5 break-all">
       {explorerUrl ? (
         <ExternalLink
           href={explorerUrl}
-          linkClassName="hover:text-primary-text underline underline-offset-2"
+          linkClassName="underline underline-offset-2 hover:text-primary-text"
         >
           {hash}
         </ExternalLink>
@@ -68,7 +69,7 @@ const TransactionRow = ({
   </div>
 )
 
-const SECTION_CLASS_NAME = "mt-3 pt-3 text-sm border-border border-t"
+const SECTION_CLASS_NAME: ClassName = "text-sm mt-3 pt-3 border-t border-border"
 
 const Section = ({ children }: { children: React.ReactNode }) => (
   <dl className={SECTION_CLASS_NAME}>{children}</dl>
@@ -85,20 +86,20 @@ export const CheckoutReceiptScreen = ({ receipt }: { receipt: CheckoutReceipt })
   const formatDate = (isoDate: string) => formatDateTime(isoDate, locale)
 
   return (
-    <CheckoutCard className="print:max-w-none print:border-none print:shadow-none">
+    <CheckoutCard className="print:border-none print:max-w-none print:shadow-none">
       <div data-testid={CHECKOUT_RECEIPT_TESTID} className={cn("px-6 py-6", PRINT_TEXT_CLASS_NAME)}>
-        <div className="gap-4 flex items-start justify-between">
-          <div className="min-w-0 flex flex-1">
+        <div className="flex gap-4 items-start justify-between">
+          <div className="flex flex-1 min-w-0">
             <StoreBrand />
           </div>
 
           <ReceiptStatusBadge />
         </div>
 
-        <h1 className="mt-4 text-xl font-semibold">{t`Receipt`}</h1>
+        <h1 className="text-xl font-semibold mt-4">{t`Receipt`}</h1>
         <p className="text-sm text-muted-foreground">{store.name}</p>
 
-        <dl className="mt-4 text-sm">
+        <dl className="text-sm mt-4">
           <Row label={t`Invoice`}>
             <span className="font-mono break-all">{invoice.id}</span>
           </Row>
@@ -111,7 +112,7 @@ export const CheckoutReceiptScreen = ({ receipt }: { receipt: CheckoutReceipt })
         {items.length > 0 && (
           <ul className={SECTION_CLASS_NAME}>
             {items.map(({ id, name, quantity }) => (
-              <li key={id} className="gap-4 py-1 flex items-baseline justify-between">
+              <li key={id} className="py-1 flex gap-4 items-baseline justify-between">
                 <span className="min-w-0">{name}</span>
                 <span className="text-muted-foreground shrink-0">×{quantity}</span>
               </li>
@@ -202,13 +203,13 @@ export const CheckoutReceiptScreen = ({ receipt }: { receipt: CheckoutReceipt })
         )}
 
         {store.support && (
-          <p className="mt-3 pt-3 text-sm text-muted-foreground border-border border-t">
+          <p className="text-sm text-muted-foreground mt-3 pt-3 border-t border-border">
             {t`Questions about this payment?`}{" "}
             <ExternalLink
               href={store.support.href}
               newTab={store.support.kind === "url"}
               className="text-foreground"
-              linkClassName="hover:text-primary-text underline underline-offset-2"
+              linkClassName="underline underline-offset-2 hover:text-primary-text"
             >
               {store.support.kind === "url" ? store.support.href : store.support.address}
             </ExternalLink>

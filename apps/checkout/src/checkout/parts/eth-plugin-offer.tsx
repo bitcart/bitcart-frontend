@@ -23,11 +23,11 @@ export const EthPluginOffer = ({ className }: { className?: string }) => {
           {t`For server owners`}
         </h2>
 
-        <p className="mt-2 text-sm text-muted-foreground text-balance">
+        <p className="text-sm text-muted-foreground mt-2 text-balance">
           {t`Buy the ETH payments plugin to remove this step for ETH, POL, TRX, BNB and tokens such as USDT and USDC.`}
         </p>
 
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground mt-2">
           <Trans>
             Try it on{" "}
             <ExternalLink
@@ -39,7 +39,7 @@ export const EthPluginOffer = ({ className }: { className?: string }) => {
           </Trans>
         </p>
 
-        <div className="mt-5 gap-2 flex flex-wrap justify-center">
+        <div className="mt-5 flex flex-wrap gap-2 justify-center">
           <Button type="button" variant="outline" onClick={ethPluginOffer.hide}>
             {t`Back`}
           </Button>

@@ -2,7 +2,7 @@ import { FloatingActionButton } from "@bitcart/ui-kit/components"
 import { BitcartLogoIcon } from "@bitcart/ui-kit/icons"
 
 export const DefaultFloatingActionButtonExample: React.FC = () => (
-  <div className="gap-4 flex flex-wrap items-center justify-center">
+  <div className="flex flex-wrap gap-4 items-center justify-center">
     <FloatingActionButton size="sm">
       <BitcartLogoIcon />
     </FloatingActionButton>

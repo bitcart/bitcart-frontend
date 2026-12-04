@@ -1,6 +1,5 @@
-import { FONTS_PRESET_CONFIG, INTER_SUBSETS_PREFLIGHT } from "@bitcart/ui-kit/fonts"
 import { presetBitcart } from "@bitcart/unocss-kit/preset"
-import { defineConfig, presetWebFonts } from "unocss"
+import { defineConfig } from "unocss"
 
 export default defineConfig({
   cli: {
@@ -20,9 +19,7 @@ export default defineConfig({
         dark: {},
       },
 
-      preflights: [INTER_SUBSETS_PREFLIGHT],
+      fonts: { sans: "inter" },
     }),
-
-    presetWebFonts(FONTS_PRESET_CONFIG),
   ],
 })

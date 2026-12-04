@@ -1,4 +1,8 @@
-import type { ThemeColorPaletteOverrides } from "#/types"
+import { NESTED_COLOR_TOKEN_SUFFIXES } from "#/constants"
+import type { PaletteColorToken, ThemeColorPaletteOverrides } from "#/types"
+
+export const isNestedColorToken = (token: PaletteColorToken): boolean =>
+  NESTED_COLOR_TOKEN_SUFFIXES.some((suffix) => token.endsWith(`-${suffix}`))
 
 /**
  * Makes `primary-text` follow `primary` in a palette layer that recolors `primary` alone, so a

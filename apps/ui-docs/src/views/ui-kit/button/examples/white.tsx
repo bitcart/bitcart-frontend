@@ -2,8 +2,8 @@ import { Button } from "@bitcart/ui-kit/components"
 import { BitcartLogoIcon } from "@bitcart/ui-kit/icons"
 
 export const WhiteButtonExample: React.FC = () => (
-  <div className="gap-4 bg-primary p-4 rounded-md flex flex-col">
-    <div className="gap-4 flex flex-wrap items-center justify-center">
+  <div className="p-4 rounded-md bg-primary flex flex-col gap-4">
+    <div className="flex flex-wrap gap-4 items-center justify-center">
       <Button variant="white" size="sm">
         White sm
       </Button>
@@ -17,7 +17,7 @@ export const WhiteButtonExample: React.FC = () => (
       </Button>
     </div>
 
-    <div className="gap-4 flex flex-wrap items-center justify-center">
+    <div className="flex flex-wrap gap-4 items-center justify-center">
       <Button variant="white" size="xl">
         White xl
       </Button>
@@ -27,7 +27,7 @@ export const WhiteButtonExample: React.FC = () => (
       </Button>
     </div>
 
-    <div className="gap-4 flex flex-wrap items-center justify-center">
+    <div className="flex flex-wrap gap-4 items-center justify-center">
       <Button variant="white" size="icon-sm">
         <BitcartLogoIcon />
       </Button>

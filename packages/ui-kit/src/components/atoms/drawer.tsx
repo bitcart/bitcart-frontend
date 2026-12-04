@@ -76,10 +76,10 @@ export const DrawerSwipeArea: React.FC<DrawerSwipeAreaProps> = ({
         "fixed z-50 touch-none",
 
         {
-          "inset-x-0 bottom-0 h-8": position === "bottom",
-          "inset-x-0 top-0 h-8": position === "top",
-          "inset-y-0 left-0 w-8": position === "left",
-          "inset-y-0 right-0 w-8": position === "right",
+          "h-8 inset-x-0 bottom-0": position === "bottom",
+          "h-8 inset-x-0 top-0": position === "top",
+          "w-8 inset-y-0 left-0": position === "left",
+          "w-8 inset-y-0 right-0": position === "right",
         },
 
         className,
@@ -96,17 +96,14 @@ export const DrawerBackdrop: React.FC<DrawerBackdropProps> = ({ className, ...pr
   return (
     <DrawerPrimitive.Backdrop
       className={cn(
-        // oxlint-disable better-tailwindcss/no-restricted-classes -- a scrim dims the page the same way in every theme
         `
-          inset-0 bg-black/32 backdrop-blur-sm absolute z-50
-          opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-450
-          ease-[cubic-bezier(0.32,0.72,0,1)]
+          bg-black/32 opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-450
+          ease-[cubic-bezier(0.32,0.72,0,1)] inset-0 absolute z-50 backdrop-blur-sm
           data-ending-style:opacity-0
           data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)]
           data-starting-style:opacity-0
           data-swiping:duration-0
         `,
-        // oxlint-enable better-tailwindcss/no-restricted-classes
 
         className,
       )}
@@ -131,8 +128,8 @@ export const DrawerViewport: React.FC<DrawerViewportProps> = ({
     <DrawerPrimitive.Viewport
       className={cn(
         `
-          inset-0 fixed z-50 touch-none [--bleed:calc(var(--spacing)*12)]
-          [--inset:calc(var(--spacing)*0)]
+          [--bleed:calc(var(--spacing)*12)] [--inset:calc(var(--spacing)*0)] inset-0 fixed z-50
+          touch-none
         `,
 
         {
@@ -140,7 +137,7 @@ export const DrawerViewport: React.FC<DrawerViewportProps> = ({
           "pb-12 grid grid-rows-[auto_1fr]": position === "top",
           "flex justify-start": position === "left",
           "flex justify-end": position === "right",
-          "sm:[--inset:calc(var(--spacing)*4)] px-[--inset]": variant === "inset",
+          "px-[--inset] sm:[--inset:calc(var(--spacing)*4)]": variant === "inset",
           "pt-[--inset]": variant === "inset" && position !== "bottom",
           "pb-[--inset]": variant === "inset" && position !== "top",
         },
@@ -166,10 +163,9 @@ export const DrawerHeader: React.FC<DrawerHeaderProps> = ({
   const defaultProps = {
     className: cn(
       `
-        gap-2 p-6
+        p-6 flex flex-col gap-2
         in-[[data-slot=drawer-popup]:has([data-slot=drawer-panel])]:pb-3
         max-sm:pb-4
-        flex flex-col
       `,
 
       { "cursor-default": !allowSelection },
@@ -200,9 +196,8 @@ export const DrawerFooter: React.FC<DrawerFooterProps> = ({
   const defaultProps = {
     className: cn(
       `
-        gap-2 px-6
+        px-6 pb-[env(safe-area-inset-bottom,0px)] flex flex-col-reverse gap-2
         sm:flex-row sm:justify-end
-        flex flex-col-reverse pb-[env(safe-area-inset-bottom,0px)]
       `,
 
       {
@@ -210,8 +205,8 @@ export const DrawerFooter: React.FC<DrawerFooterProps> = ({
         "py-6 border-t": variant === "default",
 
         [`
+          pb-[calc(env(safe-area-inset-bottom,0px)+var(--spacing)*6)] pt-4
           in-[[data-slot=drawer-popup]:has([data-slot=drawer-panel])]:pt-3
-          pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+var(--spacing)*6)]
         `]: variant === "bare",
       },
 
@@ -233,7 +228,7 @@ export type DrawerTitleProps = DrawerPrimitive.Title.Props & {}
 export const DrawerTitle: React.FC<DrawerTitleProps> = ({ className, ...props }) => {
   return (
     <DrawerPrimitive.Title
-      className={cn("font-semibold text-xl leading-none", className)}
+      className={cn("text-xl leading-none font-semibold", className)}
       data-slot="drawer-title"
       {...props}
     />
@@ -245,7 +240,7 @@ export type DrawerDescriptionProps = DrawerPrimitive.Description.Props & {}
 export const DrawerDescription: React.FC<DrawerDescriptionProps> = ({ className, ...props }) => {
   return (
     <DrawerPrimitive.Description
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("text-sm text-muted-foreground", className)}
       data-slot="drawer-description"
       {...props}
     />
@@ -270,7 +265,10 @@ export const DrawerBar: React.FC<DrawerBarProps> = ({
     "aria-hidden": true as const,
 
     className: cn(
-      `p-3 before:bg-input absolute flex touch-none items-center justify-center before:rounded-full`,
+      `
+        p-3 flex items-center justify-center absolute touch-none
+        before:rounded-full before:bg-input
+      `,
 
       {
         "inset-y-0 before:h-12 before:w-1": horizontal,
@@ -300,7 +298,7 @@ export type DrawerMenuProps = useRender.ComponentProps<"nav"> & {}
 
 export const DrawerMenu: React.FC<DrawerMenuProps> = ({ className, render, ...props }) => {
   const defaultProps = {
-    className: cn("-m-2 flex flex-col", className),
+    className: cn("flex flex-col -m-2", className),
     "data-slot": "drawer-menu",
   }
 
@@ -325,17 +323,16 @@ export const DrawerMenuItem: React.FC<DrawerMenuItemProps> = ({
   const defaultProps = {
     className: cn(
       `
-        min-h-9 gap-2 rounded-sm px-2 py-1 text-base text-foreground
-        hover:bg-accent hover:text-accent-foreground
+        text-base text-foreground px-2 py-1 outline-none rounded-sm flex gap-2 min-h-9 w-full
+        cursor-default select-none items-center
+        sm:text-sm sm:min-h-8
         data-[variant=destructive]:text-destructive-foreground
-        sm:min-h-8 sm:text-sm
+        hover:text-accent-foreground hover:bg-accent
+        [&>svg:not-[class*='opacity-']]:opacity-80
+        disabled:opacity-64 disabled:pointer-events-none
+        [&>svg]:shrink-0 [&>svg]:pointer-events-none [&>svg]:-mx-0.5
         [&>svg:not-[class*='size-']]:size-4.5
         sm:[&>svg:not-[class*='size-']]:size-4
-        [&>svg]:-mx-0.5
-        flex w-full cursor-default items-center outline-none select-none
-        disabled:pointer-events-none disabled:opacity-64
-        [&>svg]:pointer-events-none [&>svg]:shrink-0
-        [&>svg:not-[class*='opacity-']]:opacity-80
       `,
 
       className,
@@ -400,7 +397,7 @@ export const DrawerMenuGroupLabel: React.FC<DrawerMenuGroupLabelProps> = ({
   ...props
 }) => {
   const defaultProps = {
-    className: cn("px-2 py-1.5 font-medium text-muted-foreground text-xs", className),
+    className: cn("text-xs text-muted-foreground font-medium px-2 py-1.5", className),
     "data-slot": "drawer-menu-group-label",
   }
 
@@ -422,13 +419,13 @@ export const DrawerMenuTrigger: React.FC<DrawerMenuTriggerProps> = ({
     <DrawerTrigger
       className={cn(
         `
-          min-h-9 gap-2 rounded-sm px-2 py-1 text-base text-foreground
-          hover:bg-accent hover:text-accent-foreground
-          sm:min-h-8 sm:text-sm
+          text-base text-foreground px-2 py-1 outline-none rounded-sm flex gap-2 min-h-9 w-full
+          cursor-default select-none items-center
+          sm:text-sm sm:min-h-8
+          hover:text-accent-foreground hover:bg-accent
+          [&_svg]:shrink-0 [&_svg]:pointer-events-none
           [&_svg:not-[class*='size-']]:size-4.5
           sm:[&_svg:not-[class*='size-']]:size-4
-          flex w-full cursor-default items-center outline-none select-none
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
         `,
 
         className,
@@ -437,7 +434,7 @@ export const DrawerMenuTrigger: React.FC<DrawerMenuTriggerProps> = ({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="-me-0.5 ms-auto opacity-80" />
+      <ChevronRightIcon className="ms-auto opacity-80 -me-0.5" />
     </DrawerTrigger>
   )
 }
@@ -463,20 +460,19 @@ export const DrawerMenuCheckboxItem: React.FC<DrawerMenuCheckboxItemProps> = ({
       checked={checked}
       className={cn(
         `
-          min-h-9 gap-2 rounded-sm px-2 py-1 text-base text-foreground
-          hover:bg-accent hover:text-accent-foreground
-          sm:min-h-8 sm:text-sm
+          text-base text-foreground px-2 py-1 outline-none rounded-sm gap-2 grid min-h-9 w-full
+          cursor-default select-none items-center
+          sm:text-sm sm:min-h-8
+          hover:text-accent-foreground hover:bg-accent
+          [&_svg:not-[class*='opacity-']]:opacity-80
+          data-disabled:opacity-64 data-disabled:pointer-events-none
+          [&_svg]:shrink-0 [&_svg]:pointer-events-none [&_svg]:-mx-0.5
           [&_svg:not-[class*='size-']]:size-4.5
           sm:[&_svg:not-[class*='size-']]:size-4
-          [&_svg]:-mx-0.5
-          grid w-full cursor-default items-center outline-none select-none
-          data-disabled:pointer-events-none data-disabled:opacity-64
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
-          [&_svg:not-[class*='opacity-']]:opacity-80
         `,
 
         {
-          "gap-4 pe-1.5 grid-cols-[1fr_auto]": variant === "switch",
+          "pe-1.5 gap-4 grid-cols-[1fr_auto]": variant === "switch",
           "pe-4 grid-cols-[1rem_1fr]": variant !== "switch",
         },
 
@@ -496,27 +492,27 @@ export const DrawerMenuCheckboxItem: React.FC<DrawerMenuCheckboxItemProps> = ({
           <CheckboxPrimitive.Indicator
             keepMounted
             className={cn(`
-              focus-visible:ring-ring focus-visible:ring-offset-background
+              p-px outline-none rounded-full inline-flex shrink-0 col-start-2
+              h-[calc(var(--thumb-size)+2px)] w-[calc(var(--thumb-size)*2-2px)]
+              inset-shadow-[0_1px_color-black/4%] transition-[background-color,box-shadow]
+              duration-200 [--thumb-size:calc(var(--spacing)*4)] items-center
               data-checked:bg-primary
               data-unchecked:bg-input
-              sm:[--thumb-size:calc(var(--spacing)*3)]
-              col-start-2 inline-flex h-[calc(var(--thumb-size)+2px)]
-              w-[calc(var(--thumb-size)*2-2px)] shrink-0 items-center rounded-full p-px
-              inset-shadow-[0_1px_color-black/4%] transition-[background-color,box-shadow]
-              duration-200 outline-none [--thumb-size:calc(var(--spacing)*4)]
-              focus-visible:ring-2 focus-visible:ring-offset-1
               data-disabled:opacity-64
+              focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1
+              focus-visible:ring-offset-background
+              sm:[--thumb-size:calc(var(--spacing)*3)]
             `)}
           >
             <span
               className={cn(`
-                bg-background shadow-sm/5 pointer-events-none block aspect-square h-full origin-left
-                rounded-[--thumb-size] will-change-transform
+                will-change-transform rounded-[--thumb-size] bg-background h-full aspect-square
+                block pointer-events-none shadow-sm/5 origin-left
                 [transition:translate_.15s,border-radius_.15s,scale_.1s_.1s,transform-origin_.15s]
                 in-[[data-slot=drawer-menu-checkbox-item]:active]:rounded-[var(--thumb-size)/calc(var(--thumb-size)*1.10)]
-                in-[[data-slot=drawer-menu-checkbox-item]:active]:not-data-disabled:scale-x-110
                 in-[[data-slot=drawer-menu-checkbox-item][data-checked]]:origin-[var(--thumb-size)_50%]
                 in-[[data-slot=drawer-menu-checkbox-item][data-checked]]:translate-x-[calc(var(--thumb-size)-4px)]
+                in-[[data-slot=drawer-menu-checkbox-item]:active]:not-data-disabled:scale-x-110
               `)}
             />
           </CheckboxPrimitive.Indicator>
@@ -578,16 +574,15 @@ export const DrawerMenuRadioItem: React.FC<DrawerMenuRadioItemProps> = ({
     <RadioPrimitive.Root
       className={cn(
         `
-          min-h-9 gap-2 rounded-sm px-2 py-1 text-base text-foreground
-          hover:bg-accent hover:text-accent-foreground
-          sm:min-h-8 sm:text-sm
+          text-base text-foreground px-2 py-1 outline-none rounded-sm gap-2 grid min-h-9 w-full
+          cursor-default select-none items-center
+          sm:text-sm sm:min-h-8
+          hover:text-accent-foreground hover:bg-accent
+          [&_svg:not-[class*='opacity-']]:opacity-80
+          data-disabled:opacity-64 data-disabled:pointer-events-none
+          [&_svg]:shrink-0 [&_svg]:pointer-events-none [&_svg]:-mx-0.5
           [&_svg:not-[class*='size-']]:size-4.5
           sm:[&_svg:not-[class*='size-']]:size-4
-          [&_svg]:-mx-0.5
-          grid w-full cursor-default items-center outline-none select-none
-          data-disabled:pointer-events-none data-disabled:opacity-64
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
-          [&_svg:not-[class*='opacity-']]:opacity-80
         `,
 
         "pe-4 grid-cols-[1rem_1fr] items-center",

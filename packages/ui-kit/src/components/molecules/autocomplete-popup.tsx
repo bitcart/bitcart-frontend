@@ -28,7 +28,7 @@ export const AutocompletePopup: React.FC<AutocompletePopupProps> = ({
         align={align}
         alignOffset={alignOffset}
         anchor={anchor}
-        className="z-50 select-none"
+        className="select-none z-50"
         data-slot="autocomplete-positioner"
         side={side}
         sideOffset={sideOffset}
@@ -36,13 +36,12 @@ export const AutocompletePopup: React.FC<AutocompletePopupProps> = ({
         <span
           className={cn(
             `
-              bg-popover rounded-lg shadow-lg/5
-              before:inset-0
-              relative flex max-h-full max-w-[--available-width] min-w-[--anchor-width]
-              origin-[--transform-origin] border transition-[scale,opacity]
+              border rounded-lg bg-popover flex max-h-full max-w-[--available-width]
+              min-w-[--anchor-width] shadow-lg/5 origin-[--transform-origin]
+              transition-[scale,opacity] relative
+              before:rounded-[calc(var(--radius-lg)-1px)] before:pointer-events-none
+              before:shadow-[0_1px_black/4%] before:inset-0 before:absolute
               not-dark:bg-clip-padding
-              before:pointer-events-none before:absolute before:rounded-[calc(var(--radius-lg)-1px)]
-              before:shadow-[0_1px_black/4%]
               dark:before:shadow-[0_-1px_white/6%]
             `,
 
@@ -51,7 +50,7 @@ export const AutocompletePopup: React.FC<AutocompletePopupProps> = ({
         >
           <AutocompletePrimitive.Popup
             className={cn(`
-              text-foreground flex max-h-[min(var(--available-height),23rem)] flex-1 flex-col
+              text-foreground flex flex-1 flex-col max-h-[min(var(--available-height),23rem)]
             `)}
             data-slot="autocomplete-popup"
             {...props}

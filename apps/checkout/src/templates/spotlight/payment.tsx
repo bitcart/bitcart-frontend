@@ -121,9 +121,9 @@ export const SpotlightPayment = () => {
           <>
             <span className="text-muted-foreground">{command.icon}</span>
 
-            <div className="min-w-0 flex-1">
+            <div className="flex-1 min-w-0">
               <div className="text-sm font-medium">{command.label}</div>
-              <div className="text-muted-foreground truncate text-[11px]">
+              <div className="text-[11px] text-muted-foreground truncate">
                 {command.description}
               </div>
             </div>
@@ -131,43 +131,47 @@ export const SpotlightPayment = () => {
         ),
       }))}
     >
-      <PayingWith copy={copy} className="border-border border-b" />
+      <PayingWith copy={copy} className="border-b border-border" />
       <PartialPaymentProgress showAmountDue={false} className="mx-5 mt-4" />
       <AmountBreakdown className="mx-5 mt-4" />
 
       <div className="px-5 pt-4">
         <PaymentAmountHeading copy={copy} showsPrice namesStore />
-        <PaymentDeadline className="mt-1 text-xs" />
+        <PaymentDeadline className="text-xs mt-1" />
         <SenderAddress className="mt-4" />
       </div>
 
       <div
         className={cn(
-          "gap-5 p-5 flex flex-col items-center",
+          "p-5 flex flex-col gap-5 items-center",
 
           //! A terminal's QR fills the card, so it stacks above the details at every width.
-          !environment.terminal && "sm:flex-row sm:items-stretch",
+          { "sm:flex-row sm:items-stretch": !environment.terminal },
         )}
       >
         {!environment.terminal && (
-          <div className="sm:hidden w-full">
+          <div className="w-full sm:hidden">
             <WalletButton className="rounded-lg w-full" />
             <ManualPaymentDivider className="mt-4" />
           </div>
         )}
 
         <PaymentQr
-          className={cn(
-            "p-3 rounded-xl shrink-0",
-            !environment.terminal && "max-sm:hidden sm:self-start",
-          )}
+          className={cn("p-3 rounded-xl shrink-0", {
+            "max-sm:hidden sm:self-start": !environment.terminal,
+          })}
         />
 
         {/* On desktop the column is as tall as the QR: its three blocks spread evenly, and Pay with wallet ends at the QR's bottom. */}
-        <div className="min-w-0 sm:flex sm:flex-col sm:justify-between w-full flex-1">
+        <div className="flex-1 min-w-0 w-full sm:flex sm:flex-col sm:justify-between">
           <div>
             {!environment.terminal && (
-              <span className="mb-1 text-muted-foreground font-medium tracking-wider max-sm:hidden block text-[11px] uppercase">
+              <span
+                className={cn(`
+                  text-[11px] text-muted-foreground tracking-wider font-medium mb-1 block uppercase
+                  max-sm:hidden
+                `)}
+              >
                 {payment.lightning ? t`Lightning invoice` : t`Address`}
               </span>
             )}
@@ -175,10 +179,9 @@ export const SpotlightPayment = () => {
             <PaymentAddress copy={copy} isStartAlignedFromSm={!environment.terminal} />
 
             <RecommendedFee
-              className={cn(
-                "mt-1 text-xs text-muted-foreground text-center",
-                !environment.terminal && "sm:text-left",
-              )}
+              className={cn("text-xs text-muted-foreground mt-1 text-center", {
+                "sm:text-left": !environment.terminal,
+              })}
             />
 
             <LightningNodeInfo
@@ -201,7 +204,7 @@ export const SpotlightPayment = () => {
       <ExtensionSlot name="checkout:payment-extra" className="px-5 pb-4" />
 
       {changeMethod && !environment.terminal && (
-        <p className="px-5 pb-3 text-muted-foreground text-[10px]">
+        <p className="text-[10px] text-muted-foreground px-5 pb-3">
           {t`Press Esc or type "switch" to pay with another currency`}
         </p>
       )}

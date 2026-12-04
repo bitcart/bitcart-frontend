@@ -62,7 +62,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
 
-      <body className="font-sans text-foreground bg-background selection:bg-primary/25 antialiased">
+      <body className="text-foreground font-sans bg-background antialiased selection:bg-primary/25">
         <I18nProvider i18n={i18n}>
           <ThemeProvider>
             <BlogLayout>{children}</BlogLayout>
@@ -98,7 +98,7 @@ function BlogLayout({ children }: { children: React.ReactNode }) {
       isHydrated={isClient}
       layoutConfig={layoutConfig}
     >
-      <LayoutContainer className="flex min-h-screen flex-col">
+      <LayoutContainer className="flex flex-col min-h-screen">
         <SiteHeader posts={posts} />
 
         <main id="main-content" className="pt-16 flex-1">

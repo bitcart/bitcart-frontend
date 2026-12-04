@@ -24,7 +24,7 @@ export const CountdownRing = ({ className }: { className?: string }) => {
       data-testid={CHECKOUT_COUNTDOWN_TESTID}
       className={className}
     >
-      <span aria-hidden className="text-xs font-semibold text-foreground relative tabular-nums">
+      <span aria-hidden className="text-xs text-foreground font-semibold relative tabular-nums">
         {text}
       </span>
     </TimerRing>

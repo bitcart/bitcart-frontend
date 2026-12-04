@@ -1,15 +1,15 @@
 import { Separator } from "@bitcart/ui-kit/components"
 
 export const HorizontalSeparatorExample: React.FC = () => (
-  <div className="gap-4 max-w-xs flex w-full flex-col">
-    <div className="gap-1 flex flex-col">
+  <div className="flex flex-col gap-4 max-w-xs w-full">
+    <div className="flex flex-col gap-1">
       <h4 className="text-sm font-medium">Bitcart</h4>
-      <p className="text-muted-foreground text-sm">Self-hosted payment processor</p>
+      <p className="text-sm text-muted-foreground">Self-hosted payment processor</p>
     </div>
 
     <Separator />
 
-    <div className="text-sm gap-4 flex items-center">
+    <div className="text-sm flex gap-4 items-center">
       <span>Docs</span>
       <span>Source</span>
       <span>Community</span>

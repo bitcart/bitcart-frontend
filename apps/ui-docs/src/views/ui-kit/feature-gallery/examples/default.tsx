@@ -6,7 +6,7 @@ const FEATURES: FeatureGalleryItem[] = [
     title:
       "Receive or perform cryptocurrency and token payments as a business or an individual. No fees. No third-party.",
 
-    icon: <Bitcoin className="size-12 text-accent-foreground" />,
+    icon: <Bitcoin className="text-accent-foreground size-12" />,
 
     description:
       "Bitcart is using electrum wallet you know and love. Your private key never leaves your PC.",
@@ -16,7 +16,7 @@ const FEATURES: FeatureGalleryItem[] = [
 
   {
     title: "Fast, easy to use and secure",
-    icon: <Zap className="size-12 text-accent-foreground" />,
+    icon: <Zap className="text-accent-foreground size-12" />,
 
     description:
       "Bitcart is written to be fast and light, working on any kind of servers, or at your home PC",
@@ -24,7 +24,7 @@ const FEATURES: FeatureGalleryItem[] = [
 
   {
     title: "Free and fully-open source software. Self-hosted and non-custodial.",
-    icon: <Shield className="size-12 text-accent-foreground" />,
+    icon: <Shield className="text-accent-foreground size-12" />,
 
     description:
       "You're free to improve and view source code of Bitcart. Your are your own bank, as you host Bitcart yourself.",
@@ -34,7 +34,7 @@ const FEATURES: FeatureGalleryItem[] = [
 
   {
     title: "Lightning network supported out of the box",
-    icon: <Bolt className="size-12 text-accent-foreground" />,
+    icon: <Bolt className="text-accent-foreground size-12" />,
     description: "Enable lightning network just by one command!",
 
     actions: [

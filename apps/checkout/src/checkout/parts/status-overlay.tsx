@@ -1,4 +1,5 @@
 import type { HttpHref, InternalHref } from "@bitcart/core/navigation"
+import type { ClassName } from "@bitcart/core/types"
 import { CHECKOUT_STATUS_TESTID } from "@bitcart/qa"
 import { Button, LinkButton } from "@bitcart/ui-kit/components"
 import type { IconComponent } from "@bitcart/ui-kit/types"
@@ -38,30 +39,38 @@ type StatusOverlayProps = {
 }
 
 type StatusDisplayParams = {
-  iconColor: string
-  Icon: IconComponent
+  icon: { Component: IconComponent; className: ClassName }
   title: MessageDescriptor
 }
 
 const FINAL_STATUS_DISPLAY_PARAMS: Record<CheckoutFinalStatus, StatusDisplayParams> = {
-  complete: { iconColor: "text-success", Icon: CheckIcon, title: msg`Payment complete` },
-  refunded: { iconColor: "text-warning", Icon: RotateCcwIcon, title: msg`Payment refunded` },
-  expired: { iconColor: "text-muted-foreground", Icon: ClockIcon, title: msg`Invoice expired` },
+  complete: {
+    icon: { Component: CheckIcon, className: "text-success" },
+    title: msg`Payment complete`,
+  },
+
+  refunded: {
+    icon: { Component: RotateCcwIcon, className: "text-warning" },
+    title: msg`Payment refunded`,
+  },
+
+  expired: {
+    icon: { Component: ClockIcon, className: "text-muted-foreground" },
+    title: msg`Invoice expired`,
+  },
 
   invalid: {
-    iconColor: "text-destructive-foreground",
-    Icon: XIcon,
+    icon: { Component: XIcon, className: "text-destructive-foreground" },
     title: msg`This invoice has been marked as invalid`,
   },
 
   unknown: {
-    iconColor: "text-muted-foreground",
-    Icon: CircleQuestionMarkIcon,
+    icon: { Component: CircleQuestionMarkIcon, className: "text-muted-foreground" },
     title: msg`Invoice status unavailable`,
   },
 }
 
-const ACTION_CLASS_NAME = "min-w-max grow basis-0"
+const ACTION_CLASS_NAME: ClassName = "grow basis-0 min-w-max"
 
 const PageAction = ({
   href,
@@ -173,7 +182,6 @@ export const StatusOverlay = ({
   }, [celebrates])
 
   const config = FINAL_STATUS_DISPLAY_PARAMS[status]
-  const { Icon } = config
 
   const title = exception?.kind === "failedConfirm" ? t`Payment failed to confirm` : t(config.title)
 
@@ -194,26 +202,29 @@ export const StatusOverlay = ({
 
   return (
     <div data-testid={CHECKOUT_STATUS_TESTID} className="px-8 py-12 text-center" {...engagement}>
-      <div className={cn("size-16 mx-auto", config.iconColor)}>
-        <Icon className="size-full" strokeWidth={1.5} />
+      <div className="mx-auto size-16">
+        <config.icon.Component
+          className={cn("size-full", config.icon.className)}
+          strokeWidth={1.5}
+        />
       </div>
 
-      <p className="mt-6 text-xl font-semibold">{title}</p>
+      <p className="text-xl font-semibold mt-6">{title}</p>
 
       {explanation && (
-        <p className="mt-2 text-sm text-muted-foreground text-balance">{explanation}</p>
+        <p className="text-sm text-muted-foreground mt-2 text-balance">{explanation}</p>
       )}
 
-      <p className="mt-4 text-sm font-medium">{storeLine}</p>
+      <p className="text-sm font-medium mt-4">{storeLine}</p>
 
-      <p className="mt-1 text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground mt-1">
         {t`Invoice`} #{invoiceId}
       </p>
 
-      {price !== null && <p className="mt-1 text-base font-semibold">{price}</p>}
-      {receivedAmount && <p className="text-muted-foreground text-sm">{receivedAmount}</p>}
+      {price !== null && <p className="text-base font-semibold mt-1">{price}</p>}
+      {receivedAmount && <p className="text-sm text-muted-foreground">{receivedAmount}</p>}
 
-      <div className="mt-6 gap-3 max-w-sm mx-auto flex flex-wrap justify-center">
+      <div className="mx-auto mt-6 flex flex-wrap gap-3 max-w-sm justify-center">
         {receiptHref && (
           <ReceiptAction
             href={receiptHref}

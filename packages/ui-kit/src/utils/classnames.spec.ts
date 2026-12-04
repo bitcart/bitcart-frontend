@@ -4,7 +4,7 @@ import { cn } from "./classnames"
 
 describe("cn", () => {
   test("lets a later shadow replace an elevation", () => {
-    expect(cn("elevation-1 border", "shadow-2xl")).toBe("border shadow-2xl")
+    expect(cn("border elevation-1", "shadow-2xl")).toBe("border shadow-2xl")
   })
 
   test("lets a later elevation replace a shadow", () => {

@@ -2,47 +2,42 @@ import { cva } from "class-variance-authority"
 
 export const badgeVariants = cva(
   `
-    px-2 py-0.5 text-xs font-medium gap-1
-    [&>svg]:size-3
-    focus-visible:border-ring focus-visible:ring-ring/50
-    aria-invalid:ring-destructive/20 aria-invalid:border-destructive
+    text-xs font-medium px-2 py-0.5 border rounded-full inline-flex shrink-0 gap-1 w-fit
+    whitespace-nowrap transition-[color,box-shadow] items-center justify-center overflow-hidden
+    aria-invalid:border-destructive aria-invalid:ring-destructive/20
+    focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50
+    [&>svg]:size-3 [&>svg]:pointer-events-none
     dark:aria-invalid:ring-destructive/40
-    inline-flex w-fit shrink-0 items-center justify-center overflow-hidden rounded-full border
-    whitespace-nowrap transition-[color,box-shadow]
-    focus-visible:ring-[3px]
-    [&>svg]:pointer-events-none
   `,
 
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a&]:hover:bg-primary/80 border-transparent",
+        default: "text-primary-foreground border-transparent bg-primary [a&]:hover:bg-primary/80",
 
         plain: `
-          bg-background text-foreground
-          [a&]:hover:bg-accent [a&]:hover:text-accent-foreground
+          text-foreground bg-background
+          [a&]:hover:text-accent-foreground [a&]:hover:bg-accent
         `,
 
         secondary: `
-          bg-secondary text-secondary-foreground
+          text-secondary-foreground border-transparent bg-secondary
           [a&]:hover:bg-secondary/80
-          border-transparent
         `,
 
-        accent: `bg-accent text-accent-foreground [a&]:hover:bg-accent/80 border-transparent`,
+        accent: "text-accent-foreground border-transparent bg-accent [a&]:hover:bg-accent/80",
 
-        // oxlint-disable better-tailwindcss/no-restricted-classes -- `destructive-foreground` is red text, not text for this fill
+        // oxlint-disable better-unocss/no-restricted-classes -- `destructive-foreground` is red text, not text for this fill
         destructive: `
-          bg-destructive text-white
-          [a&]:hover:bg-destructive/90
-          focus-visible:ring-destructive/20
-          dark:focus-visible:ring-destructive/40
+          text-white border-transparent bg-destructive
           dark:bg-destructive/60
-          border-transparent
+          focus-visible:ring-destructive/20
+          [a&]:hover:bg-destructive/90
+          dark:focus-visible:ring-destructive/40
         `,
-        // oxlint-enable better-tailwindcss/no-restricted-classes
+        // oxlint-enable better-unocss/no-restricted-classes
 
-        outline: "text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+        outline: "text-foreground [a&]:hover:text-accent-foreground [a&]:hover:bg-accent",
       },
     },
 

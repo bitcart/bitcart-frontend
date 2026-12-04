@@ -73,11 +73,11 @@ export const WebsiteNavigationMenu: React.FC<WebsiteNavigationMenuProps> = ({
   const getRowLinkClass = useCallback(
     (n: number) =>
       cn({
-        "md:inline-flex hidden": n <= maxVisibleRowLinks.md,
-        "lg:inline-flex hidden": n > maxVisibleRowLinks.md && n <= maxVisibleRowLinks.lg,
-        "xl:inline-flex hidden": n > maxVisibleRowLinks.lg && n <= maxVisibleRowLinks.xl,
-        "2xl:inline-flex hidden": n > maxVisibleRowLinks.xl && n <= maxVisibleRowLinks["2xl"],
-        "3xl:inline-flex hidden": n > maxVisibleRowLinks["2xl"],
+        "hidden md:inline-flex": n <= maxVisibleRowLinks.md,
+        "hidden lg:inline-flex": n > maxVisibleRowLinks.md && n <= maxVisibleRowLinks.lg,
+        "hidden xl:inline-flex": n > maxVisibleRowLinks.lg && n <= maxVisibleRowLinks.xl,
+        "hidden 2xl:inline-flex": n > maxVisibleRowLinks.xl && n <= maxVisibleRowLinks["2xl"],
+        "hidden 3xl:inline-flex": n > maxVisibleRowLinks["2xl"],
       }),
 
     [maxVisibleRowLinks],
@@ -170,8 +170,8 @@ export const WebsiteNavigationMenu: React.FC<WebsiteNavigationMenuProps> = ({
                   key={link.label + link.href}
                   nativeButton={false}
                   render={<LinkButton variant={isActive ? "accent" : "ghost"} href={link.href} />}
-                  className={cn("w-full justify-start text-left", getDropdownLinkClass(idx + 1), {
-                    "bg-accent text-accent-foreground": isActive,
+                  className={cn("text-left w-full justify-start", getDropdownLinkClass(idx + 1), {
+                    "text-accent-foreground bg-accent": isActive,
                   })}
                   aria-label={link.hint ?? link.label}
                 >

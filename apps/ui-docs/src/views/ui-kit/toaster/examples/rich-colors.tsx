@@ -29,7 +29,7 @@ const showErrorToast = () =>
 
 export const RichColorsToasterExample: React.FC = () => (
   <>
-    <div className="gap-2 flex flex-wrap justify-center">
+    <div className="flex flex-wrap gap-2 justify-center">
       <Button variant="outline" onClick={showSuccessToast}>
         Success
       </Button>

@@ -18,7 +18,7 @@ const COINS = [
 ]
 
 export const DefaultCoinIconExample: React.FC = () => (
-  <div className="gap-3 flex items-center">
+  <div className="flex gap-3 items-center">
     {COINS.map((coin) => (
       <CoinIcon key={`${coin.symbol}:${coin.contract ?? ""}`} {...coin} />
     ))}

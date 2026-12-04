@@ -2,16 +2,17 @@
 
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
+import type { ClassName } from "@bitcart/core/types"
 import { createContext, useContext, useLayoutEffect, useRef, useState } from "react"
 
 import { cn } from "@/utils"
 
 export type SegmentedControlSize = "default" | "lg" | "sm"
 
-const ITEM_SIZE_CLASS_NAMES: Record<SegmentedControlSize, string> = {
-  default: "h-8.5 sm:h-7.5 px-[calc(var(--spacing)*2.5-1px)]",
-  lg: "h-9.5 sm:h-8.5 px-[calc(var(--spacing)*3-1px)]",
-  sm: "h-7.5 sm:h-6.5 px-[calc(var(--spacing)*2-1px)]",
+const ITEM_SIZE_CLASS_NAMES: Record<SegmentedControlSize, ClassName> = {
+  default: "px-[calc(var(--spacing)*2.5-1px)] h-8.5 sm:h-7.5",
+  lg: "px-[calc(var(--spacing)*3-1px)] h-9.5 sm:h-8.5",
+  sm: "px-[calc(var(--spacing)*2-1px)] h-7.5 sm:h-6.5",
 }
 
 const ACTIVE_ITEM_SELECTOR =
@@ -118,12 +119,11 @@ const SegmentedControlIndicator: React.FC = () => {
       hidden={!rect}
       data-slot="segmented-control-indicator"
       className={cn(`
-        top-0 left-0 rounded-md
-        bg-background shadow-sm/5
-        dark:bg-input ease-in-out
-        pointer-events-none absolute -z-1
-        h-[var(--active-item-height)]
-        w-[var(--active-item-width)] translate-x-[var(--active-item-left)] translate-y-[var(--active-item-top)] transition-[width,height,translate] duration-200
+        rounded-md bg-background h-[var(--active-item-height)] w-[var(--active-item-width)]
+        pointer-events-none shadow-sm/5 translate-x-[var(--active-item-left)]
+        translate-y-[var(--active-item-top)] transition-[width,height,translate] duration-200
+        ease-in-out left-0 top-0 absolute -z-1
+        dark:bg-input
         motion-reduce:transition-none
       `)}
       style={
@@ -158,7 +158,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
     ),
 
     className: cn(
-      "gap-0.5 rounded-lg bg-muted p-0.5 relative z-0 flex w-fit items-center",
+      "p-0.5 rounded-lg bg-muted flex gap-0.5 w-fit items-center relative z-0",
       className,
     ),
 
@@ -191,33 +191,28 @@ export const SegmentedControlItem: React.FC<SegmentedControlItemProps> = ({
   const defaultProps = {
     className: cn(
       `
-            rounded-md text-base font-medium text-muted-foreground
-            hover:text-foreground focus-visible:outline-ring
-            sm:text-sm
-            data-checked:bg-background
-            data-checked:text-foreground
-            data-checked:shadow-sm/5
-            dark:data-checked:bg-input aria-[current=page]:bg-background aria-[current=page]:text-foreground
-            aria-[current=page]:shadow-sm/5
-            dark:aria-[current=page]:bg-input data-pressed:bg-background
-            data-pressed:text-foreground
-            data-pressed:shadow-sm/5
-            dark:data-pressed:bg-input gap-1.5 [&_svg:not([class*='size-'])]:size-4.5
-            sm:[&_svg:not([class*='size-'])]:size-4
-            [&_svg]:-mx-0.5
-            relative
-            inline-flex
-            shrink-0
-            cursor-pointer
-            items-center
-            justify-center
-            border border-transparent whitespace-nowrap outline-2 outline-transparent transition-[color,outline-color] select-none
-            hover:bg-transparent disabled:pointer-events-none disabled:opacity-64 data-disabled:pointer-events-none
-            data-disabled:opacity-64 [&_svg]:pointer-events-none
-            [&_svg]:shrink-0
-            [&_svg:not([class*='opacity-'])]:opacity-80
-            [:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&]:bg-transparent! [:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&]:shadow-none!
-          `,
+        text-base text-muted-foreground font-medium outline-2 outline-transparent border
+        border-transparent rounded-md inline-flex shrink-0 gap-1.5 cursor-pointer select-none
+        whitespace-nowrap transition-[color,outline-color] items-center justify-center relative
+        sm:text-sm
+        aria-[current=page]:text-foreground aria-[current=page]:bg-background
+        aria-[current=page]:shadow-sm/5
+        data-checked:text-foreground data-checked:bg-background data-checked:shadow-sm/5
+        data-pressed:text-foreground data-pressed:bg-background data-pressed:shadow-sm/5
+        hover:text-foreground hover:bg-transparent
+        focus-visible:outline-ring
+        [&_svg:not([class*='opacity-'])]:opacity-80
+        data-disabled:opacity-64 data-disabled:pointer-events-none
+        disabled:opacity-64 disabled:pointer-events-none
+        [&_svg]:shrink-0 [&_svg]:pointer-events-none [&_svg]:-mx-0.5
+        [&_svg:not([class*='size-'])]:size-4.5
+        [:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&]:bg-transparent!
+        [:has(>[data-slot=segmented-control-indicator]:not([hidden]))>&]:shadow-none!
+        dark:aria-[current=page]:bg-input
+        dark:data-checked:bg-input
+        dark:data-pressed:bg-input
+        sm:[&_svg:not([class*='size-'])]:size-4
+      `,
 
       ITEM_SIZE_CLASS_NAMES[resolvedSize],
       className,

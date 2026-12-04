@@ -7,7 +7,6 @@ import {
   CardTitle,
   LinkButton,
 } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo"
 import { XLogoIcon } from "@phosphor-icons/react/dist/csr/XLogo"
@@ -34,7 +33,7 @@ export const CatalogEntryCard: React.FC<CatalogEntryCardProps> = ({
           <h3>{entry.name}</h3>
         </CardTitle>
 
-        <div className="gap-2 mt-1 flex flex-wrap">
+        <div className="mt-1 flex flex-wrap gap-2">
           <CatalogEntryBadge variant={entry.category}>
             {entry.category.charAt(0).toUpperCase() + entry.category.slice(1)}
           </CatalogEntryBadge>
@@ -62,9 +61,9 @@ export const CatalogEntryCard: React.FC<CatalogEntryCardProps> = ({
         <p className="text-muted-foreground leading-relaxed">{entry.description}</p>
       </CardContent>
 
-      <CardFooter className="gap-6 mt-a flex-col">
+      <CardFooter className="mt-a flex-col gap-6">
         {social_links && keys(social_links).length > 0 && (
-          <div className={cn(`gap-3 flex w-full flex-wrap justify-center`)}>
+          <div className="flex flex-wrap gap-3 w-full justify-center">
             {social_links.github && (
               <LinkButton
                 href={social_links.github}

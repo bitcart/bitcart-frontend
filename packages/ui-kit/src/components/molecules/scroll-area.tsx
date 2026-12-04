@@ -15,13 +15,11 @@ export const ScrollBar: React.FC<ScrollBarProps> = ({
     <ScrollAreaPrimitive.Scrollbar
       className={cn(
         `
-          m-1
-          data-[orientation=horizontal]:h-1.5
+          m-1 opacity-0 flex transition-opacity delay-300
+          data-hovering:opacity-100 data-hovering:duration-100 data-hovering:delay-0
+          data-scrolling:opacity-100 data-scrolling:duration-100 data-scrolling:delay-0
+          data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-1.5
           data-[orientation=vertical]:w-1.5
-          flex opacity-0 transition-opacity delay-300
-          data-hovering:opacity-100 data-hovering:delay-0 data-hovering:duration-100
-          data-scrolling:opacity-100 data-scrolling:delay-0 data-scrolling:duration-100
-          data-[orientation=horizontal]:flex-col
         `,
 
         className,
@@ -31,7 +29,7 @@ export const ScrollBar: React.FC<ScrollBarProps> = ({
       {...props}
     >
       <ScrollAreaPrimitive.Thumb
-        className="bg-foreground/20 relative flex-1 rounded-full"
+        className="rounded-full bg-foreground/20 flex-1 relative"
         data-slot="scroll-area-thumb"
       />
     </ScrollAreaPrimitive.Scrollbar>
@@ -51,28 +49,29 @@ export const ScrollArea: React.FC<ScrollAreaProps> = ({
   ...props
 }) => {
   return (
-    <ScrollAreaPrimitive.Root className={cn("min-h-0 size-full", className)} {...props}>
+    <ScrollAreaPrimitive.Root className={cn("size-full min-h-0", className)} {...props}>
       {/* `h-full` can't resolve against a max-height, so the viewport takes the root's own. */}
       <ScrollAreaPrimitive.Viewport
         className={cn(
           `
-            focus-visible:ring-ring focus-visible:ring-offset-background
-            h-full max-h-[inherit] rounded-[inherit] transition-shadow outline-none
-            focus-visible:ring-2 focus-visible:ring-offset-1
+            outline-none rounded-[inherit] h-full max-h-[inherit] transition-shadow
             data-has-overflow-x:overscroll-x-contain
             data-has-overflow-y:overscroll-y-contain
+            focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1
+            focus-visible:ring-offset-background
           `,
 
-          scrollFade &&
-            `
-              mask-t-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-start)))]
-              mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))]
+          {
+            [`
+              [--fade-size:1.5rem]
               mask-b-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-end)))]
               mask-l-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-start)))]
-              [--fade-size:1.5rem]
-            `,
+              mask-r-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-x-end)))]
+              mask-t-from-[calc(100%-min(var(--fade-size),var(--scroll-area-overflow-y-start)))]
+            `]: scrollFade,
+          },
 
-          scrollbarGutter && "data-has-overflow-y:pe-2.5 data-has-overflow-x:pb-2.5",
+          { "data-has-overflow-x:pb-2.5 data-has-overflow-y:pe-2.5": scrollbarGutter },
         )}
         data-slot="scroll-area-viewport"
       >

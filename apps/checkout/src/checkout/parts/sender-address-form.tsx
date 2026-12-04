@@ -33,7 +33,7 @@ export const SenderAddressForm = ({ className }: { className?: string }) => {
     return (
       <div className={className}>
         <form ref={formRef} onSubmit={handleSubmit} noValidate>
-          <div className="gap-4 flex flex-col">
+          <div className="flex flex-col gap-4">
             <p className="text-sm text-muted-foreground">
               {t`Enter the address you'll pay from. Only payments from this address count toward this invoice.`}
             </p>

@@ -23,12 +23,12 @@ export const MethodSummary = ({ method }: { method: CheckoutMethod }) => {
     <>
       <MethodIcon method={method} />
 
-      <span className="min-w-0 flex-1">
-        <span className="gap-1.5 min-w-0 flex items-center">
+      <span className="flex-1 min-w-0">
+        <span className="flex gap-1.5 min-w-0 items-center">
           <MethodTitle method={method} className="text-sm font-semibold" />
         </span>
 
-        <span className="text-muted-foreground block truncate text-[11px]">
+        <span className="text-[11px] text-muted-foreground block truncate">
           {format.rate(method.rate, method.symbol)}
         </span>
       </span>

@@ -22,8 +22,8 @@ const CoinMark = ({ symbol, size, className }: CoinMarkProps) => (
     style={{ width: size, height: size, fontSize: Math.round(size * 0.31) }}
     className={cn(
       `
-        bg-muted text-muted-foreground font-semibold flex shrink-0 items-center justify-center
-        rounded-full uppercase
+        text-muted-foreground font-semibold rounded-full bg-muted flex shrink-0 uppercase
+        items-center justify-center
       `,
       className,
     )}

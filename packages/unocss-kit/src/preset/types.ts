@@ -10,6 +10,11 @@ export type PresetBitcartPreflight = Preflight<PresetWind4Theme>
  */
 export type DefaultBaseRadiusRem = 0.375
 
+export type PresetBitcartFontOptions = {
+  sans?: "inter"
+  mono?: "geist-mono"
+}
+
 export type PresetBitcartOptions = {
   /**
    * The base radius in rem.
@@ -17,6 +22,8 @@ export type PresetBitcartOptions = {
    * Defaults to {@link DefaultBaseRadiusRem}.
    */
   baseRadius?: number
+
+  fonts?: PresetBitcartFontOptions
 
   /**
    * A single theme emits its CSS variables on `:root`. An array emits each theme scoped under

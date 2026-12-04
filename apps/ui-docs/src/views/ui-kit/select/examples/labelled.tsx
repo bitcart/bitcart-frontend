@@ -15,7 +15,7 @@ const NETWORKS = [
 
 export const LabelledSelectExample: React.FC = () => (
   <Select items={NETWORKS} defaultValue="mainnet">
-    <div className="gap-2 flex flex-col">
+    <div className="flex flex-col gap-2">
       <SelectLabel>Network</SelectLabel>
 
       <SelectTrigger className="w-56">

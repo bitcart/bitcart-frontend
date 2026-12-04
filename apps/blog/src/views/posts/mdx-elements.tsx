@@ -140,7 +140,7 @@ export const Pre: React.FC<React.ComponentProps<"pre"> & { "data-language"?: str
   const contentRef = useRef<HTMLPreElement>(null)
 
   return (
-    <CodeBlock className="my-6 not-prose">
+    <CodeBlock className="not-prose my-6">
       <CodeBlockHeader>
         <CodeBlockTitle>{language}</CodeBlockTitle>
 

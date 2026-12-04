@@ -10,18 +10,16 @@ export const Hero: React.FC = () => {
     <section
       aria-labelledby="support-hero-heading"
       className={cn(`
-        py-12
+        py-12 from-accent/50 to-accent via-card bg-linear-to-br
+        md:mt--16 md:pt-36
         sm:py-20
-        md:pt-36 md:mt--16
-        from-accent/50 via-card to-accent
-        dark:from-background dark:via-background dark:to-card
-        bg-linear-to-br
+        dark:from-background dark:to-card dark:via-background
       `)}
     >
-      <div className="max-w-7xl px-4 md:px-6 lg:px-8 mx-auto text-center">
+      <div className="mx-auto px-4 text-center max-w-7xl lg:px-8 md:px-6">
         <h1
           id="support-hero-heading"
-          className="text-3xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6"
+          className="text-3xl font-bold mb-4 md:text-6xl sm:text-4xl sm:mb-6"
         >
           <Trans>
             Support <span className="text-primary-text">Bitcart</span> as a Company
@@ -30,11 +28,8 @@ export const Hero: React.FC = () => {
 
         <p
           className={cn(`
-            text-lg
-            sm:text-xl
-            text-muted-foreground mb-6
-            sm:mb-8
-            max-w-3xl leading-relaxed mx-auto
+            text-lg text-muted-foreground leading-relaxed mx-auto mb-6 max-w-3xl
+            sm:text-xl sm:mb-8
           `)}
         >
           <Trans>
@@ -43,16 +38,16 @@ export const Hero: React.FC = () => {
           </Trans>
         </p>
 
-        <div className="sm:flex-row gap-4 flex flex-col justify-center">
+        <div className="flex flex-col gap-4 justify-center sm:flex-row">
           <LinkButton
             href="mailto:company@bitcart.ai"
             expandOnHover
             size="xl"
-            className="group elevation-3 sm:w-auto w-full"
+            className="group w-full elevation-3 sm:w-auto"
           >
             <Mail />
             <span>{t`Contact Us`}</span>
-            <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </LinkButton>
 
           <LinkButton
@@ -60,10 +55,10 @@ export const Hero: React.FC = () => {
             expandOnHover
             size="xl"
             variant="outline"
-            className={cn(`group sm:w-auto text-primary-text bg-background border-primary w-full`)}
+            className="group text-primary-text border-primary bg-background w-full sm:w-auto"
           >
             <span>{t`Learn More`}</span>
-            <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </LinkButton>
         </div>
       </div>

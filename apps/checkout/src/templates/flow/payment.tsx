@@ -39,18 +39,18 @@ export const FlowPayment = () => {
           </div>
         )}
 
-        <div className={cn("mb-3 flex justify-center", !environment.terminal && "max-sm:hidden")}>
+        <div className={cn("mb-3 flex justify-center", { "max-sm:hidden": !environment.terminal })}>
           <PaymentQr />
         </div>
 
         <PaymentAddress />
-        <RecommendedFee className="mt-1 text-xs text-muted-foreground text-center" />
+        <RecommendedFee className="text-xs text-muted-foreground mt-1 text-center" />
         <LightningNodeInfo className="mt-2" />
         <MethodHint className="mt-3" />
-        <WalletButton className="mt-4 rounded-xl max-sm:hidden w-full" />
+        <WalletButton className="mt-4 rounded-xl w-full max-sm:hidden" />
       </div>
 
-      <ExtensionSlot name="checkout:payment-extra" className="px-5 py-4 border-border border-t" />
+      <ExtensionSlot name="checkout:payment-extra" className="px-5 py-4 border-t border-border" />
     </FlowCard>
   )
 }

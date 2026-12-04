@@ -5,7 +5,7 @@ const INJECTED_ICON = `data:image/svg+xml,${encodeURIComponent(
 )}`
 
 export const DefaultWalletLogoExample: React.FC = () => (
-  <div className="gap-3 flex items-center">
+  <div className="flex gap-3 items-center">
     <WalletLogo id="metamask" />
     <WalletLogo id="trust" />
     <WalletLogo id="tronlink" />

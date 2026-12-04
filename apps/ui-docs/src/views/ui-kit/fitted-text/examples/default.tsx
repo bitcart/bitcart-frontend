@@ -10,12 +10,12 @@ const STEPS = [
 export const DefaultFittedTextExample: React.FC = () => (
   <div
     className={cn(`
-      w-72 p-4 rounded-lg border-border min-w-32 max-w-full resize-x overflow-hidden border
+      p-4 border border-border rounded-lg max-w-full min-w-32 w-72 resize-x overflow-hidden
     `)}
   >
     <FittedText steps={STEPS}>
-      <span className="text-3xl font-bold tracking-tight block whitespace-nowrap tabular-nums">
-        1,234,567.89 <span className="text-muted-foreground text-base font-medium">USDT</span>
+      <span className="text-3xl tracking-tight font-bold block whitespace-nowrap tabular-nums">
+        1,234,567.89 <span className="text-base text-muted-foreground font-medium">USDT</span>
       </span>
     </FittedText>
   </div>

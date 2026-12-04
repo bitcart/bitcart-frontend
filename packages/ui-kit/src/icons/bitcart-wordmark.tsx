@@ -20,7 +20,7 @@ export const BitcartWordmarkIcon: CustomIconComponent = ({ className, ...props }
       color="#2f0e4f"
       role="img"
       aria-label="Bitcart"
-      // oxlint-disable-next-line better-tailwindcss/no-restricted-classes -- media kit lockup
+      // oxlint-disable-next-line better-unocss/no-restricted-classes -- media kit lockup
       className={cn("dark:text-white", className)}
       {...props}
     >

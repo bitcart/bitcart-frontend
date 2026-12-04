@@ -1,7 +1,7 @@
 import { LinkButton } from "@bitcart/ui-kit/components"
 
 export const WhiteLinkButtonExample: React.FC = () => (
-  <div className="gap-4 bg-primary p-4 rounded-md flex flex-wrap items-center justify-center">
+  <div className="p-4 rounded-md bg-primary flex flex-wrap gap-4 items-center justify-center">
     <LinkButton href="/ui-kit" variant="white" size="sm">
       White sm
     </LinkButton>

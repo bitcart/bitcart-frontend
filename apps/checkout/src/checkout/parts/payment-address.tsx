@@ -73,7 +73,7 @@ export const PaymentAddress = ({
     return (
       <p
         data-testid={CHECKOUT_PAYMENT_ADDRESS_TESTID}
-        className={cn("text-sm font-mono text-center text-balance break-all", className)}
+        className={cn("text-sm font-mono text-center break-all text-balance", className)}
       >
         <MarkedValue value={display} isMarked={!payment.lightning} />
       </p>

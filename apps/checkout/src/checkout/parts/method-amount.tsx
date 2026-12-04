@@ -22,14 +22,14 @@ export const MethodAmount = ({
       <p className="text-sm text-muted-foreground">{t`Amount`}</p>
 
       <FittedText steps={CHECKOUT_FIT_STEPS.payAmount}>
-        <span className="text-3xl font-bold tracking-tight block whitespace-nowrap tabular-nums">
+        <span className="text-3xl tracking-tight font-bold block whitespace-nowrap tabular-nums">
           {invoice.isAnyAmount ? (
             t`Any amount`
           ) : (
             <>
               {method.amount}
 
-              <span className="ml-1.5 text-base font-semibold text-muted-foreground">
+              <span className="text-base text-muted-foreground font-semibold ml-1.5">
                 {method.symbol.toUpperCase()}
               </span>
             </>

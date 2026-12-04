@@ -5,17 +5,15 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import type { CatalogEntryBadgeVariant } from "../types"
 
-const catalogEntryVariants: Record<CatalogEntryBadgeVariant, string> = {
-  app: "border-pending/40 text-pending",
-  host: "border-success/40 text-success",
-  merchant: "border-warning/40 text-warning",
-  sponsor: "bg-accent text-accent-foreground",
-  official: "border-primary/40 text-primary-text",
-}
-
 const catalogEntryBadgeVariants = cva("", {
   variants: {
-    variant: catalogEntryVariants,
+    variant: {
+      app: "text-pending border-pending/40",
+      host: "text-success border-success/40",
+      merchant: "text-warning border-warning/40",
+      sponsor: "text-accent-foreground bg-accent",
+      official: "text-primary-text border-primary/40",
+    } satisfies Record<CatalogEntryBadgeVariant, string>,
   },
 })
 

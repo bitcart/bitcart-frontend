@@ -11,30 +11,30 @@ export const StatsSection: React.FC<StatsSectionProps> = () => {
   } = bitcartCryptos.usePaymentMethodCatalogSuspense()
 
   return (
-    <section aria-label={t`Statistics`} className="py-8 sm:py-12 bg-background">
-      <div className="max-w-7xl px-4 md:px-6 lg:px-8 mx-auto">
-        <div className="sm:grid-cols-3 gap-6 sm:gap-8 grid grid-cols-1 text-center">
+    <section aria-label={t`Statistics`} className="py-8 bg-background sm:py-12">
+      <div className="mx-auto px-4 max-w-7xl lg:px-8 md:px-6">
+        <div className="text-center gap-6 grid grid-cols-1 sm:gap-8 sm:grid-cols-3">
           <div className="space-y-2">
-            <div className="text-2xl sm:text-3xl font-bold text-primary-text">
+            <div className="text-2xl text-primary-text font-bold sm:text-3xl">
               {totalCounts.blockchains}
             </div>
 
-            <div className="text-muted-foreground text-sm sm:text-base">
+            <div className="text-sm text-muted-foreground sm:text-base">
               {t`Supported Blockchains`}
             </div>
           </div>
 
           <div className="space-y-2">
-            <div className="text-2xl sm:text-3xl font-bold text-primary-text">
+            <div className="text-2xl text-primary-text font-bold sm:text-3xl">
               {totalCounts.tokens}+
             </div>
 
-            <div className="text-muted-foreground text-sm sm:text-base">{t`Supported Tokens`}</div>
+            <div className="text-sm text-muted-foreground sm:text-base">{t`Supported Tokens`}</div>
           </div>
 
           <div className="space-y-2">
-            <div className="text-2xl sm:text-3xl font-bold text-primary-text">0%</div>
-            <div className="text-muted-foreground text-sm sm:text-base">{t`Transaction Fees`}</div>
+            <div className="text-2xl text-primary-text font-bold sm:text-3xl">0%</div>
+            <div className="text-sm text-muted-foreground sm:text-base">{t`Transaction Fees`}</div>
           </div>
         </div>
       </div>

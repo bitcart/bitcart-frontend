@@ -11,6 +11,7 @@ import {
   ToggleGroupItem,
   WalletLogo,
 } from "@bitcart/ui-kit/components"
+import { cn } from "@bitcart/ui-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { ArrowLeftIcon, ExternalLinkIcon, InfoIcon } from "lucide-react"
 import { QRCodeSVG } from "qrcode.react"
@@ -75,7 +76,9 @@ const WalletRow = ({
 }) => (
   <Button
     variant="outline"
-    className="gap-3 rounded-xl p-3 text-foreground h-auto w-full justify-start text-left whitespace-normal"
+    className={cn(`
+      text-foreground p-3 text-left rounded-xl gap-3 h-auto w-full whitespace-normal justify-start
+    `)}
     onClick={onClick}
     {...(href
       ? { role: "link", nativeButton: false, render: <a href={href} aria-label={title} /> }
@@ -83,7 +86,7 @@ const WalletRow = ({
   >
     {logo}
 
-    <span className="min-w-0 flex-1">
+    <span className="flex-1 min-w-0">
       <span className="text-sm font-medium block">{title}</span>
 
       {caption && (
@@ -100,10 +103,10 @@ const BlockedWalletsNote = () => {
   const { invoice } = useCheckout()
 
   return (
-    <div className="gap-3 rounded-xl bg-muted/50 p-3 text-sm flex items-start">
-      <InfoIcon aria-hidden className="mt-0.5 size-4 text-muted-foreground shrink-0" />
+    <div className="text-sm p-3 rounded-xl bg-muted/50 flex gap-3 items-start">
+      <InfoIcon aria-hidden className="text-muted-foreground mt-0.5 shrink-0 size-4" />
 
-      <div className="gap-2 flex flex-col items-start">
+      <div className="flex flex-col gap-2 items-start">
         <p>
           <span className="font-medium">{t`Don't see your browser wallet?`}</span>{" "}
           <span className="text-muted-foreground">
@@ -153,7 +156,7 @@ const WalletLinkQr = ({
     return null
   } else
     return (
-      <div className="gap-4 flex flex-col items-center">
+      <div className="flex flex-col gap-4 items-center">
         <Button variant="ghost" size="sm" className="self-start" onClick={onBack}>
           <ArrowLeftIcon aria-hidden className="mr-1 size-4" />
           {t`All wallets`}
@@ -164,8 +167,7 @@ const WalletLinkQr = ({
           aria-label={t`QR code that opens this invoice in ${appName}`}
 
           //! The QR quiet zone must stay white in both themes: scanners need the contrast.
-          // oxlint-disable-next-line better-tailwindcss/no-restricted-classes -- see above
-          className="rounded-xl border-border bg-white p-3 relative border"
+          className="p-3 border border-border rounded-xl bg-white relative"
         >
           <QRCodeSVG
             value={link.href}
@@ -183,7 +185,7 @@ const WalletLinkQr = ({
           <WalletLogo
             id={link.id}
             size={QR_LOGO_SIZE - 4}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            className="left-1/2 top-1/2 absolute -translate-x-1/2 -translate-y-1/2"
           />
         </div>
 
@@ -192,7 +194,7 @@ const WalletLinkQr = ({
             value={[link.id]}
             onValueChange={([id]) => id && onSelect(id)}
             aria-label={t`Wallet app`}
-            className="gap-2 flex flex-wrap justify-center"
+            className="flex flex-wrap gap-2 justify-center"
           >
             {links.map(({ id, name }) => (
               <ToggleGroupItem
@@ -200,7 +202,7 @@ const WalletLinkQr = ({
                 value={id}
                 variant="outline"
                 size="sm"
-                className="gap-2 pl-1 pr-3 rounded-full"
+                className="pl-1 pr-3 rounded-full gap-2"
               >
                 <WalletLogo id={id} size={20} className="rounded-full" />
                 {name}
@@ -283,7 +285,7 @@ const WalletChooser = ({ method }: { method: SheetMethod }) => {
     )
   } else if (isTouchDevice) {
     return (
-      <div className="gap-2 flex flex-col">
+      <div className="flex flex-col gap-2">
         {wallets.map((wallet) => (
           <InjectedWalletButton key={wallet.id} wallet={wallet} onPay={pay} />
         ))}
@@ -310,7 +312,7 @@ const WalletChooser = ({ method }: { method: SheetMethod }) => {
     )
   } else
     return (
-      <div className="gap-2 flex flex-col">
+      <div className="flex flex-col gap-2">
         {wallets.map((wallet) => (
           <WalletRow
             key={wallet.id}
@@ -358,12 +360,15 @@ const AttemptLayout = ({
   children: ReactNode
   actions: ReactNode
 }) => (
-  <div className="gap-3 py-2 flex flex-col items-center text-center" aria-live="polite">
-    <div className="size-18 relative flex items-center justify-center">
+  <div className="py-2 text-center flex flex-col gap-3 items-center" aria-live="polite">
+    <div className="flex size-18 items-center justify-center relative">
       {isWaiting && (
         <span
           aria-hidden
-          className="inset-0 border-primary animate-spin absolute rounded-full border-2 border-t-transparent motion-reduce:animate-none"
+          className={cn(`
+            border-2 border-primary border-t-transparent rounded-full inset-0 absolute animate-spin
+            motion-reduce:animate-none
+          `)}
         />
       )}
 
@@ -371,8 +376,8 @@ const AttemptLayout = ({
     </div>
 
     <h3 className="font-medium">{title}</h3>
-    <div className="text-sm text-muted-foreground gap-2 flex flex-col items-center">{children}</div>
-    <div className="gap-2 mt-2 grid w-full">{actions}</div>
+    <div className="text-sm text-muted-foreground flex flex-col gap-2 items-center">{children}</div>
+    <div className="mt-2 gap-2 grid w-full">{actions}</div>
   </div>
 )
 

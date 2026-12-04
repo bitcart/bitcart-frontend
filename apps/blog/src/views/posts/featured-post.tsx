@@ -13,24 +13,24 @@ export type FeaturedPostProps = {
 }
 
 export const FeaturedPost: React.FC<FeaturedPostProps> = ({ post, label }) => (
-  <article className="group gap-6 md:gap-10 md:grid-cols-[3fr_2fr] relative grid items-center">
+  <article className="group gap-6 grid items-center relative md:gap-10 md:grid-cols-[3fr_2fr]">
     <CoverImage
       post={post}
       layout="feature"
       loadPriority="high"
-      className="rounded-xl shadow-sm border"
+      className="border rounded-xl shadow-sm"
     />
 
-    <div className="gap-4 flex flex-col items-start">
-      <div className="gap-3 flex items-center">
-        <span className="text-sm font-medium text-primary-text">{label}</span>
+    <div className="flex flex-col gap-4 items-start">
+      <div className="flex gap-3 items-center">
+        <span className="text-sm text-primary-text font-medium">{label}</span>
         <CategoryBadge category={post.category} />
       </div>
 
-      <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-balance">
+      <h2 className="text-2xl tracking-tight font-bold text-balance md:text-3xl">
         <Link
           href={getPostHref(post.slug)}
-          className="after:inset-0 group-hover:text-primary-text after:absolute"
+          className="group-hover:text-primary-text after:inset-0 after:absolute"
         >
           {post.title}
         </Link>

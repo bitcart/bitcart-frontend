@@ -31,7 +31,7 @@ export default function Page() {
     {
       title: t`Receive or perform cryptocurrency and token payments as a business or an individual. No fees. No third-party.`,
 
-      icon: <Bitcoin className="size-12 text-accent-foreground" />,
+      icon: <Bitcoin className="text-accent-foreground size-12" />,
 
       description: t`Bitcart is using electrum wallet you know and love. Your private key never leaves your PC.`,
 
@@ -40,21 +40,21 @@ export default function Page() {
 
     {
       title: t`Fast, easy to use and secure`,
-      icon: <Zap className="size-12 text-accent-foreground" />,
+      icon: <Zap className="text-accent-foreground size-12" />,
 
       description: t`Bitcart is written to be fast and light, working on any kind of servers, or at your home PC`,
     },
 
     {
       title: t`Your private keys are never required to use Bitcart`,
-      icon: <Key className="size-12 text-accent-foreground" />,
+      icon: <Key className="text-accent-foreground size-12" />,
 
       description: t`Your keys - your bitcoin! You can use your public key, or just a set of addresses to watch for`,
     },
 
     {
       title: t`Ready to use admin panel and store for your business`,
-      icon: <Store className="size-12 text-accent-foreground" />,
+      icon: <Store className="text-accent-foreground size-12" />,
 
       description: t`Bitcart provides optional, but easy to install and use admin panel for full management of your products and checkout and ready store. Just fill in your products in admin panel and start getting your first customers!`,
 
@@ -67,7 +67,7 @@ export default function Page() {
 
     {
       title: t`Free and fully-open source software. Self-hosted and non-custodial.`,
-      icon: <Shield className="size-12 text-accent-foreground" />,
+      icon: <Shield className="text-accent-foreground size-12" />,
 
       description: t`You're free to improve and view source code of Bitcart. Your are your own bank, as you host Bitcart yourself.`,
 
@@ -76,7 +76,7 @@ export default function Page() {
 
     {
       title: t`Lightning network supported out of the box`,
-      icon: <Bolt className="size-12 text-accent-foreground" />,
+      icon: <Bolt className="text-accent-foreground size-12" />,
       description: t`Enable lightning network just by one command!`,
 
       actions: [
@@ -93,7 +93,7 @@ export default function Page() {
 
     {
       title: t`Easy to deploy on any kind of server, via GUI or a few CLI commands`,
-      icon: <Server className="size-12 text-accent-foreground" />,
+      icon: <Server className="text-accent-foreground size-12" />,
 
       description: t`It is possible to install Bitcart right from your phone, without any technical skills! Or just use easy to configure and use docker installation!`,
 
@@ -111,7 +111,7 @@ export default function Page() {
 
     {
       title: t`Supporting multiple coins, APIs remain the same`,
-      icon: <Coins className="size-12 text-accent-foreground" />,
+      icon: <Coins className="text-accent-foreground size-12" />,
 
       description: t`A variety of different coins is available, and you can use any of them in the same way. Enabling new coin in docker installation is a matter of one command.`,
 
@@ -120,7 +120,7 @@ export default function Page() {
 
     {
       title: t`Powerful SDK libraries to create apps of any kind`,
-      icon: <Code className="size-12 text-accent-foreground" />,
+      icon: <Code className="text-accent-foreground size-12" />,
 
       description: t`Powerful python SDK is available. Or just connect to Bitcart daemon from any programming language You can even create a blockchain explorer, atomic swaps bot, or a wallet with it!`,
 
@@ -140,7 +140,7 @@ export default function Page() {
 
     {
       title: t`Modular and extensible`,
-      icon: <Puzzle className="size-12 text-accent-foreground" />,
+      icon: <Puzzle className="text-accent-foreground size-12" />,
       description: t`Bitcart is composed of different independent components, you can pick only the ones you need`,
 
       actions: [
@@ -160,11 +160,11 @@ export default function Page() {
     <>
       <Hero />
 
-      <div className="max-lg:pb-20 bg-background">
-        <div className="max-w-7xl px-4 md:px-6 lg:px-8 mx-auto">
-          <div className="lg:grid-cols-2 lg:gap-16 grid grid-cols-1 items-center">
-            <AboutSection className="max-lg:pt-20 lg:py-20" />
-            <CommunitySection className="max-lg:pt-20 lg:py-20 lg:h-full lg:justify-center" />
+      <div className="bg-background max-lg:pb-20">
+        <div className="mx-auto px-4 max-w-7xl lg:px-8 md:px-6">
+          <div className="grid grid-cols-1 items-center lg:gap-16 lg:grid-cols-2">
+            <AboutSection className="lg:py-20 max-lg:pt-20" />
+            <CommunitySection className="lg:py-20 max-lg:pt-20 lg:h-full lg:justify-center" />
           </div>
         </div>
       </div>
@@ -172,9 +172,9 @@ export default function Page() {
       <section
         id="features"
         aria-labelledby="features-heading"
-        className="py-20 bg-secondary dark:bg-background dark:border-y"
+        className="py-20 bg-secondary dark:border-y dark:bg-background"
       >
-        <div className="max-w-7xl px-4 md:px-6 lg:px-8 mx-auto">
+        <div className="mx-auto px-4 max-w-7xl lg:px-8 md:px-6">
           <h2 id="features-heading" className="text-4xl font-bold mb-16 text-center">
             {t`Features`}
           </h2>

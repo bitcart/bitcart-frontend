@@ -2,10 +2,10 @@ import { cn } from "@bitcart/ui-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 
 export const LabeledDivider = ({ label, className }: { label: string; className?: string }) => (
-  <div className={cn("gap-3 text-xs text-muted-foreground flex items-center", className)}>
-    <span aria-hidden className="bg-border h-px flex-1" />
+  <div className={cn("text-xs text-muted-foreground flex gap-3 items-center", className)}>
+    <span aria-hidden className="bg-border flex-1 h-px" />
     {label}
-    <span aria-hidden className="bg-border h-px flex-1" />
+    <span aria-hidden className="bg-border flex-1 h-px" />
   </div>
 )
 

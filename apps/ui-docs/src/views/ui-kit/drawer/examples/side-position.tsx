@@ -10,6 +10,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@bitcart/ui-kit/components"
+import { cn } from "@bitcart/ui-kit/utils"
 
 const INVOICE_EVENTS = [
   { at: "12:04", label: "Invoice created", amount: "0.0125 BTC" },
@@ -32,20 +33,20 @@ export const SidePositionDrawerExample: React.FC = () => (
       </DrawerHeader>
 
       <DrawerPanel>
-        <ul className="gap-2 text-sm flex flex-col">
+        <ul className="text-sm flex flex-col gap-2">
           {INVOICE_EVENTS.map((event) => (
             <li
               key={event.at}
-              className="
-                border-border rounded-md px-4 py-2 gap-4 flex items-center justify-between border
-              "
+              className={cn(`
+                px-4 py-2 border border-border rounded-md flex gap-4 items-center justify-between
+              `)}
             >
-              <span className="gap-3 flex items-baseline">
-                <span className="text-muted-foreground font-mono text-xs">{event.at}</span>
+              <span className="flex gap-3 items-baseline">
+                <span className="text-xs text-muted-foreground font-mono">{event.at}</span>
                 {event.label}
               </span>
 
-              <span className="text-muted-foreground font-mono text-xs">{event.amount}</span>
+              <span className="text-xs text-muted-foreground font-mono">{event.amount}</span>
             </li>
           ))}
         </ul>

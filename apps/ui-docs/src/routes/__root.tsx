@@ -17,7 +17,7 @@ function RootComponent() {
         <HeadContent />
       </head>
 
-      <body className="flex min-h-screen flex-col">
+      <body className="flex flex-col min-h-screen">
         <I18nProvider i18n={i18n}>
           <RootProvider search={{ SearchDialog }}>
             <Outlet />

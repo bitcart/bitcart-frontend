@@ -194,16 +194,11 @@ export const ResponsiveDialogPopup: React.FC<ResponsiveDialogPopupProps> = ({
           onFocus={handlePopupFocus}
           className={cn(
             `
-              bg-popover text-popover-foreground
-              data-closed:fade-out-0
-              data-open:fade-in-0
-              data-closed:zoom-out-95
-              data-open:zoom-in-95
-              rounded-2xl shadow-lg max-w-lg
-              data-open:animate-in
-              data-closed:animate-out
-              fixed top-1/2 left-1/2 z-50 grid max-h-[85dvh] w-[calc(100%-2rem)] -translate-x-1/2
-              -translate-y-1/2 grid-rows-[auto_minmax(0,1fr)] border duration-200 outline-none
+              text-popover-foreground outline-none border rounded-2xl bg-popover grid
+              grid-rows-[auto_minmax(0,1fr)] max-h-[85dvh] max-w-lg w-[calc(100%-2rem)] shadow-lg
+              duration-200 left-1/2 top-1/2 fixed z-50 -translate-x-1/2 -translate-y-1/2
+              data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95
+              data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95
             `,
 
             className,
@@ -235,7 +230,7 @@ export const ResponsiveDialogHeader: React.FC<ResponsiveDialogHeaderProps> = ({
   const isSheet = useIsSheet()
 
   const defaultProps = {
-    className: cn("gap-2 p-6 pb-3 flex flex-col", !isSheet && "pe-14", className),
+    className: cn("p-6 pb-3 flex flex-col gap-2", { "pe-14": !isSheet }, className),
     "data-slot": "responsive-dialog-header",
   }
 

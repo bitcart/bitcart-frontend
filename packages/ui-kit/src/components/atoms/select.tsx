@@ -22,7 +22,7 @@ export const SelectGroup: React.FC<SelectGroupProps> = ({ className, ...props })
   return (
     <SelectPrimitive.Group
       data-slot="select-group"
-      className={cn("scroll-my-1 p-1", className)}
+      className={cn("p-1 scroll-my-1", className)}
       {...props}
     />
   )
@@ -34,7 +34,7 @@ export const SelectValue: React.FC<SelectValueProps> = ({ className, ...props })
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn("flex flex-1 text-left", className)}
+      className={cn("text-left flex flex-1", className)}
       {...props}
     />
   )
@@ -47,7 +47,9 @@ export const SelectLabel: React.FC<SelectLabelProps> = ({ className, ...props })
     <SelectPrimitive.Label
       data-slot="select-label"
       className={cn(
-        "gap-2 text-sm font-medium inline-flex cursor-default items-center leading-none select-none",
+        `
+          text-sm leading-none font-medium inline-flex gap-2 cursor-default select-none items-center
+        `,
         className,
       )}
       {...props}
@@ -61,7 +63,7 @@ export const SelectGroupLabel: React.FC<SelectGroupLabelProps> = ({ className, .
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-group-label"
-      className={cn("text-muted-foreground px-2 py-1.5 text-xs", className)}
+      className={cn("text-xs text-muted-foreground px-2 py-1.5", className)}
       {...props}
     />
   )
@@ -73,7 +75,7 @@ export const SelectSeparator: React.FC<SelectSeparatorProps> = ({ className, ...
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn("bg-border -mx-1 my-1 pointer-events-none h-px", className)}
+      className={cn("my-1 bg-border h-px pointer-events-none -mx-1", className)}
       {...props}
     />
   )
@@ -91,7 +93,7 @@ export const SelectScrollUpButton: React.FC<SelectScrollUpButtonProps> = ({
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
       className={cn(
-        "top-0 bg-popover py-1 z-10 flex w-full cursor-default items-center justify-center",
+        "py-1 bg-popover flex w-full cursor-default items-center top-0 justify-center z-10",
         className,
       )}
       {...props}
@@ -113,7 +115,7 @@ export const SelectScrollDownButton: React.FC<SelectScrollDownButtonProps> = ({
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
       className={cn(
-        "bottom-0 bg-popover py-1 z-10 flex w-full cursor-default items-center justify-center",
+        "py-1 bg-popover flex w-full cursor-default items-center bottom-0 justify-center z-10",
         className,
       )}
       {...props}

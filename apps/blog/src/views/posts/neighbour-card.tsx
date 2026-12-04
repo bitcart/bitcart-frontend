@@ -17,12 +17,11 @@ export const NeighbourCard: React.FC<NeighbourCardProps> = ({ post, direction })
 
   return (
     <Card
-      className={cn(
-        "group p-5 gap-2 relative",
-        direction === "newer" && "sm:col-start-2 sm:items-end sm:text-right",
-      )}
+      className={cn("group p-5 gap-2 relative", {
+        "sm:text-right sm:col-start-2 sm:items-end": direction === "newer",
+      })}
     >
-      <span className="text-sm text-muted-foreground gap-1 flex items-center">
+      <span className="text-sm text-muted-foreground flex gap-1 items-center">
         {direction === "older" ? (
           <>
             <ArrowLeft aria-hidden className="size-4" /> {t`Older post`}
@@ -36,7 +35,7 @@ export const NeighbourCard: React.FC<NeighbourCardProps> = ({ post, direction })
 
       <Link
         href={getPostHref(post.slug)}
-        className="font-semibold after:inset-0 group-hover:text-primary-text after:absolute"
+        className="font-semibold group-hover:text-primary-text after:inset-0 after:absolute"
       >
         {post.title}
       </Link>

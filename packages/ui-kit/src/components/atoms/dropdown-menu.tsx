@@ -25,14 +25,12 @@ export const DropdownMenuBackdrop: React.FC<DropdownMenuBackdropProps> = ({
   return (
     <MenuPrimitive.Backdrop
       className={cn(
-        // oxlint-disable better-tailwindcss/no-restricted-classes -- a scrim dims the page the same way in every theme
         `
-          inset-0 bg-black/32 absolute z-50 transition-opacity duration-450
-          ease-[cubic-bezier(0.32,0.72,0,1)]
+          bg-black/32 transition-opacity duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] inset-0
+          absolute z-50
           data-[ending-style]:opacity-0
           data-[starting-style]:opacity-0
         `,
-        // oxlint-enable better-tailwindcss/no-restricted-classes
 
         className,
       )}
@@ -54,7 +52,7 @@ export const DropdownMenuGroup: React.FC<DropdownMenuGroupProps> = ({ className,
   return (
     <MenuPrimitive.Group
       data-slot="dropdown-menu-group"
-      className={cn("gap-1 flex flex-col", className)}
+      className={cn("flex flex-col gap-1", className)}
       {...props}
     />
   )
@@ -77,20 +75,18 @@ export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
       nativeButton={isNativeButton}
       className={cn(
         `
-          focus:bg-muted focus:text-primary-text
-          font-medium
-          data-[variant=destructive]:text-destructive-foreground
-          data-[variant=destructive]:focus:bg-destructive/10
-          data-[variant=destructive]:focus:text-destructive-foreground
-          [&[data-variant=destructive]_svg]:text-destructive-foreground
+          text-sm font-medium px-2 py-2 outline-hidden rounded-md flex gap-2 w-full cursor-pointer
+          select-none transition-none items-center relative
           [&_svg:not-[class*='text-']]:text-muted-foreground
-          gap-2 rounded-md px-2 py-2 text-sm
+          [&[data-variant=destructive]_svg]:text-destructive-foreground
+          data-[variant=destructive]:text-destructive-foreground
+          focus:text-primary-text focus:bg-muted
           data-[inset]:pl-8
+          data-disabled:opacity-50 data-disabled:pointer-events-none
+          [&_svg]:shrink-0 [&_svg]:pointer-events-none
           [&_svg:not-[class*='size-']]:size-4
-          relative flex w-full cursor-pointer items-center outline-hidden transition-none
-          select-none
-          data-disabled:pointer-events-none data-disabled:opacity-50
-          [&_svg]:pointer-events-none [&_svg]:shrink-0
+          data-[variant=destructive]:focus:text-destructive-foreground
+          data-[variant=destructive]:focus:bg-destructive/10
         `,
 
         className,
@@ -122,7 +118,7 @@ export const DropdownMenuLabel: React.FC<DropdownMenuLabelProps> = ({
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
       data-inset={inset}
-      className={cn("px-2 py-1.5 text-sm font-medium data-[inset]:pl-8", className)}
+      className={cn("text-sm font-medium px-2 py-1.5 data-[inset]:pl-8", className)}
       {...props}
     />
   )
@@ -137,7 +133,7 @@ export const DropdownMenuSeparator: React.FC<DropdownMenuSeparatorProps> = ({
   return (
     <MenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn("bg-border -mx-1 my-1 h-px", className)}
+      className={cn("my-1 bg-border h-px -mx-1", className)}
       {...props}
     />
   )
@@ -152,7 +148,7 @@ export const DropdownMenuShortcut: React.FC<DropdownMenuShortcutProps> = ({
   return (
     <span
       data-slot="dropdown-menu-shortcut"
-      className={cn("text-muted-foreground text-xs tracking-widest ml-auto", className)}
+      className={cn("text-xs text-muted-foreground tracking-widest ml-auto", className)}
       {...props}
     />
   )

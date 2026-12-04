@@ -159,7 +159,7 @@ const ScenarioView = ({
           source={source}
           appConfig={appConfig}
           unavailable={
-            <p className="text-muted-foreground text-sm">This scenario has no receipt.</p>
+            <p className="text-sm text-muted-foreground">This scenario has no receipt.</p>
           }
         />
       </>

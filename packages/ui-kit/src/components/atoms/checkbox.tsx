@@ -13,16 +13,15 @@ export const Checkbox: React.FC<CheckboxProps> = ({ className, ...props }) => {
       data-slot="checkbox"
       className={cn(
         `
-          peer border-input size-4 shadow-xs
+          peer outline-none border border-input rounded-sm flex shrink-0 size-4 shadow-xs
+          transition-shadow items-center justify-center
+          data-checked:text-primary-foreground data-checked:border-primary data-checked:bg-primary
+          aria-invalid:border-destructive aria-invalid:ring-destructive/20
+          focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50
           dark:bg-input/30
-          data-checked:bg-primary data-checked:text-primary-foreground data-checked:border-primary
+          disabled:opacity-50 disabled:cursor-not-allowed
           dark:data-checked:bg-primary
-          focus-visible:border-ring focus-visible:ring-ring/50
-          aria-invalid:ring-destructive/20 aria-invalid:border-destructive
           dark:aria-invalid:ring-destructive/40
-          rounded-sm flex shrink-0 items-center justify-center border transition-shadow outline-none
-          focus-visible:ring-2
-          disabled:cursor-not-allowed disabled:opacity-50
         `,
 
         className,
@@ -31,7 +30,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({ className, ...props }) => {
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="grid place-content-center text-current transition-none"
+        className="text-current grid transition-none place-content-center"
       >
         <CheckIcon className="size-3.5" />
       </CheckboxPrimitive.Indicator>

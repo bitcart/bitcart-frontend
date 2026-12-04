@@ -48,13 +48,13 @@ export const ErrorFallback: React.FC<ErrorFallbackProps> = ({ subject, retry, er
       <CheckoutHeader />
 
       <div className="px-8 py-12 text-center">
-        <AlertCircleIcon className="mb-4 size-12 text-destructive mx-auto" />
+        <AlertCircleIcon className="text-destructive mx-auto mb-4 size-12" />
 
         <p className="text-lg font-semibold">
           {isNotFound ? t(messages.notFound) : t(messages.failed)}
         </p>
 
-        <p className="mt-1 text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground mt-1">
           {isNotFound ? t(messages.notFoundDetail) : getNormalizedErrorMessage(error)}
         </p>
 

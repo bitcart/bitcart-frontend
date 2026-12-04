@@ -53,7 +53,7 @@ function Page() {
     <DocsLayout
       sidebar={{
         banner: (
-          <div className="gap-3 flex">
+          <div className="flex gap-3">
             <LocaleSelector />
             {isClient ? (
               <ThemeToggle triggerProps={{ variant: "outline" }} />
@@ -64,7 +64,7 @@ function Page() {
         ),
 
         footer: (
-          <div className="gap-3 flex flex-col">
+          <div className="flex flex-col gap-3">
             <Button
               render={
                 <a
@@ -77,7 +77,7 @@ function Page() {
               nativeButton={false}
               size="icon-lg"
               variant="ghost"
-              className="hover:text-primary-text bg-muted/25 dark:hover:bg-accent/30"
+              className="bg-muted/25 hover:text-primary-text dark:hover:bg-accent/30"
             >
               <GithubLogoIcon aria-hidden="true" />
             </Button>

@@ -9,8 +9,8 @@ import {
 
 export const FlowCard = ({ children }: { children: React.ReactNode }) => (
   <CheckoutCard>
-    <CheckoutHeader className="border-border border-b" />
-    <ExtensionSlot name="checkout:header-extra" className="px-5 py-3 border-border border-b" />
+    <CheckoutHeader className="border-b border-border" />
+    <ExtensionSlot name="checkout:header-extra" className="px-5 py-3 border-b border-border" />
     <CheckoutConnectionBanner />
     <ExpiringSoonNotice className="px-5 py-2" />
 

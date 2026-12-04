@@ -51,8 +51,8 @@ type PaletteProps = {
 const StoreChip = () => (
   <span
     className={cn(`
-      px-2 py-1 bg-accent text-accent-foreground ms-4 rounded-md min-w-0 inline-flex max-w-1/2
-      shrink-0 items-center
+      text-accent-foreground ms-4 px-2 py-1 rounded-md bg-accent inline-flex shrink-0 max-w-1/2
+      min-w-0 items-center
     `)}
   >
     <StoreBrand size="sm" className="max-w-full" />
@@ -68,7 +68,7 @@ const RemainingTime = () => {
       aria-hidden
       data-testid={CHECKOUT_COUNTDOWN_TESTID}
       className={cn(
-        "font-mono shrink-0 text-[11px] tabular-nums",
+        "text-[11px] font-mono shrink-0 tabular-nums",
         isExpiringSoon ? "text-destructive" : "text-muted-foreground",
       )}
     >
@@ -85,7 +85,7 @@ const HelpRow = () => {
     return null
   } else
     return (
-      <div className="px-3 py-1 border-border border-t">
+      <div className="px-3 py-1 border-t border-border">
         <CheckoutHelp
           trigger={<Button variant="ghost" size="sm" className="text-muted-foreground" />}
         >
@@ -147,19 +147,18 @@ export const Palette = ({
     >
       <div
         className={cn(`
-          max-w-lg rounded-2xl border-border bg-card text-card-foreground shadow-2xl w-full
-          overflow-hidden border
+          text-card-foreground border border-border rounded-2xl bg-card max-w-lg w-full shadow-2xl
+          overflow-hidden
         `)}
       >
         <div
-          className={cn(
-            "pe-5 border-border flex items-center border-b",
-            environment.terminal && "py-2.5",
-          )}
+          className={cn("pe-5 border-b border-border flex items-center", {
+            "py-2.5": environment.terminal,
+          })}
         >
           <StoreChip />
 
-          <div className="min-w-0 flex-1">
+          <div className="flex-1 min-w-0">
             {!environment.terminal && (
               <CommandInput
                 ref={inputRef}
@@ -178,7 +177,7 @@ export const Palette = ({
 
         <ExpiryProgress className="h-0.5" />
 
-        <ExtensionSlot name="checkout:header-extra" className="px-5 py-3 border-border border-b" />
+        <ExtensionSlot name="checkout:header-extra" className="px-5 py-3 border-b border-border" />
         <CheckoutConnectionBanner />
         <ExpiringSoonNotice className="px-5 py-2" />
 
@@ -186,7 +185,7 @@ export const Palette = ({
           <div>
             <div
               className={cn(`
-                px-4 pt-3 text-muted-foreground font-medium tracking-wider text-[10px] uppercase
+                text-[10px] text-muted-foreground tracking-wider font-medium px-4 pt-3 uppercase
               `)}
             >
               {listLabel}
@@ -200,20 +199,20 @@ export const Palette = ({
                   key={option.value}
                   value={option}
                   onClick={option.onSelect}
-                  className="gap-3 px-3 py-2.5 flex items-center"
+                  className="px-3 py-2.5 flex gap-3 items-center"
                 >
                   {option.content}
                 </CommandItem>
               )}
             </CommandList>
 
-            <div className="gap-4 px-5 pb-3 text-muted-foreground flex items-center text-[10px]">
-              <span className="gap-1 flex items-center">
+            <div className="text-[10px] text-muted-foreground px-5 pb-3 flex gap-4 items-center">
+              <span className="flex gap-1 items-center">
                 <Kbd>↑↓</Kbd>
                 {t`navigate`}
               </span>
 
-              <span className="gap-1 flex items-center">
+              <span className="flex gap-1 items-center">
                 <Kbd>↵</Kbd>
                 {t`select`}
               </span>

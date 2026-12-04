@@ -9,7 +9,7 @@ import { cn } from "@/utils"
 const accordionItemVariants = cva("break-inside-avoid", {
   variants: {
     variant: {
-      cards: "rounded-lg overflow-hidden border last:border-b",
+      cards: "border rounded-lg overflow-hidden last:border-b",
       divided: "border-b last:border-b-0",
     },
   },
@@ -54,14 +54,13 @@ export const AccordionContent: React.FC<AccordionContentProps> = ({
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
       className={cn(`
-        ease-out
+        text-sm h-[--accordion-panel-height] transition-height ease-out overflow-hidden
         data-[ending-style]:h-0
         data-[starting-style]:h-0
-        text-sm transition-height h-[--accordion-panel-height] overflow-hidden
       `)}
       {...props}
     >
-      <div className={cn("pt-0 pb-4", className)}>{children}</div>
+      <div className={cn("pb-4 pt-0", className)}>{children}</div>
     </AccordionPrimitive.Panel>
   )
 }

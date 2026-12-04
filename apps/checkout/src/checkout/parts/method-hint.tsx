@@ -12,11 +12,11 @@ export const MethodHint = ({ className }: { className?: string }) => {
       <p
         data-testid={CHECKOUT_METHOD_HINT_TESTID}
         className={cn(
-          "gap-2 text-xs text-muted-foreground flex items-start whitespace-pre-line",
+          "text-xs text-muted-foreground flex gap-2 whitespace-pre-line items-start",
           className,
         )}
       >
-        <InfoIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+        <InfoIcon aria-hidden className="mt-0.5 shrink-0 size-3.5" />
         <span className="min-w-0 break-words">{hint}</span>
       </p>
     )

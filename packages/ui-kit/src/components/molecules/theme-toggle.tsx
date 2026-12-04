@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import {
   UI_THEME_TOGGLE_TESTID,
   UI_THEME_ICON_DARK_TESTID,
@@ -69,7 +70,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   )
 
   const icon = useMemo(() => {
-    const elementClassName = "text-foreground"
+    const elementClassName: ClassName = "text-foreground"
 
     switch (themeMode) {
       case "light": {
@@ -106,7 +107,7 @@ export type ThemeToggleFallbackProps = {
 }
 
 export const ThemeToggleFallback: React.FC<ThemeToggleFallbackProps> = ({ className }) => (
-  <span className={cn("size-9 flex items-center justify-center", className)}>
-    <Loader className="size-4 animate-spin text-foreground" />
+  <span className={cn("flex size-9 items-center justify-center", className)}>
+    <Loader className="text-foreground size-4 animate-spin" />
   </span>
 )

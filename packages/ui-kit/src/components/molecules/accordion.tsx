@@ -8,9 +8,9 @@ import { cn } from "@/utils"
 const defaultChevronElement = (
   <ChevronDownIcon
     className={cn(`
-      chevron text-muted-foreground size-4
+      chevron text-muted-foreground shrink-0 size-4 pointer-events-none transition-transform
+      duration-200
       sm:size-5
-      pointer-events-none shrink-0 transition-transform duration-200
     `)}
   />
 )
@@ -33,17 +33,15 @@ export const AccordionTrigger: React.FC<AccordionTriggerProps> = ({
         data-slot="accordion-trigger"
         className={cn(
           `
-            focus-visible:border-ring focus-visible:ring-ring/50
-            gap-4 rounded-lg py-4 text-sm font-medium flex flex-1 items-start justify-between
-            text-left transition-all outline-none
-            focus-visible:ring-[3px]
-            disabled:pointer-events-none disabled:opacity-50
+            text-sm font-medium py-4 text-left outline-none rounded-lg flex flex-1 gap-4
+            transition-all items-start justify-between
+            focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50
+            disabled:opacity-50 disabled:pointer-events-none
             [&[aria-expanded=true]_svg.chevron]:rotate-180
           `,
 
           `
-            in-[[data-variant=divided]]:rounded-md
-            in-[[data-variant=divided]]:px-3
+            in-[[data-variant=divided]]:px-3 in-[[data-variant=divided]]:rounded-md
             in-[[data-variant=divided]]:-mx-3
             in-[[data-variant=cards]]:focus-visible:ring-inset
           `,

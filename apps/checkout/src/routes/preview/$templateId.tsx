@@ -87,7 +87,7 @@ export const Route = createFileRoute("/preview/$templateId")({
 
 function PreviewNotFound() {
   return (
-    <p className="text-muted-foreground text-sm">
+    <p className="text-sm text-muted-foreground">
       No checkout template matches this preview address.
     </p>
   )
@@ -163,14 +163,13 @@ function PreviewPage() {
   if (sheetFrame) {
     return <SheetFrameContent>{preview}</SheetFrameContent>
   } else if (isEmbeddedCheckout) {
-    return <div className="gap-4 max-w-lg flex w-full flex-col items-center">{preview}</div>
+    return <div className="flex flex-col gap-4 max-w-lg w-full items-center">{preview}</div>
   } else
     return (
       <div
-        className={cn(
-          "gap-4 flex w-full flex-col self-start",
-          isWide && "gap-6 flex-row items-start",
-        )}
+        className={cn("flex flex-col gap-4 w-full self-start", {
+          "flex-row gap-6 items-start": isWide,
+        })}
       >
         {isWide ? (
           <PreviewOptionsPanel
@@ -181,7 +180,7 @@ function PreviewPage() {
           <PreviewOptionsBar />
         )}
 
-        <div className="min-w-0 gap-4 flex flex-1 flex-col items-center">
+        <div className="flex flex-1 flex-col gap-4 min-w-0 items-center">
           {sheet ? (
             <PreviewSheet
               key={JSON.stringify(search)}

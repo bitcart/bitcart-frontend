@@ -99,11 +99,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 
       <body
         className={cn(
-          `
-            font-sans text-foreground
-            selection:bg-primary/25
-            wrap-anywhere antialiased
-          `,
+          "text-foreground font-sans wrap-anywhere antialiased selection:bg-primary/25",
           isEmbeddedCheckout ? "bg-transparent" : "bg-background",
         )}
       >
@@ -117,13 +113,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <LayoutContainer>
               <main
                 className={cn(
-                  `
-                    p-4
-                    print:p-0
-                    flex min-h-screen items-center justify-center
-                    print:items-start
-                  `,
-                  !isEmbeddedCheckout && "bg-muted/40",
+                  "p-4 flex min-h-screen items-center justify-center print:p-0 print:items-start",
+                  { "bg-muted/40": !isEmbeddedCheckout },
                 )}
               >
                 {children}

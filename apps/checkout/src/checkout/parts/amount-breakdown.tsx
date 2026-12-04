@@ -35,17 +35,21 @@ export const AmountBreakdown = ({ className }: { className?: string }) => {
       <Collapsible className={className} data-testid={CHECKOUT_AMOUNT_BREAKDOWN_TESTID}>
         <CollapsibleTrigger
           className={cn(`
-            group gap-1 text-xs text-muted-foreground font-medium
+            group text-xs text-muted-foreground font-medium flex gap-1 items-center
             hover:text-foreground
-            flex items-center
           `)}
         >
           {t`Price breakdown`}
-          <ChevronDownIcon className="size-3.5 transition-transform group-data-[panel-open]:rotate-180" />
+          <ChevronDownIcon
+            className={cn(`
+              size-3.5 transition-transform
+              group-data-[panel-open]:rotate-180
+            `)}
+          />
         </CollapsibleTrigger>
 
         <CollapsibleContent className="pt-2">
-          <dl className="gap-x-4 gap-y-1.5 text-xs grid grid-cols-[1fr_auto]">
+          <dl className="text-xs gap-x-4 gap-y-1.5 grid grid-cols-[1fr_auto]">
             <Row label={t`Order amount`}>
               {crypto(orderAmount)}
               <span className="text-muted-foreground block">

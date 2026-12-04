@@ -45,7 +45,7 @@ export const CommunitySection: React.FC<CommunitySectionProps> = ({ className })
     <section
       id="community"
       aria-labelledby="community-heading"
-      className={cn("gap-6 flex flex-col", className)}
+      className={cn("flex flex-col gap-6", className)}
     >
       <h2 id="community-heading" className="text-4xl font-bold">
         <Trans>
@@ -61,7 +61,7 @@ export const CommunitySection: React.FC<CommunitySectionProps> = ({ className })
         </Trans>
       </p>
 
-      <div className="gap-4 md:gap-4 grid grid-cols-2">
+      <div className="gap-4 grid grid-cols-2 md:gap-4">
         {COMMUNITY_LINKS.map(({ Icon, href, label }, idx) => (
           <LinkButton
             key={href}

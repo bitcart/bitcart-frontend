@@ -31,10 +31,9 @@ const config: KnipConfig = {
 
   workspaces: {
     ".": {
-      tailwind: false,
       entry: ["scripts/**/*.ts"],
       project: ["scripts/**/*.ts"],
-      ignoreDependencies: ["@playwright/test", "tailwindcss"],
+      ignoreDependencies: ["@playwright/test"],
     },
 
     "apps/blog": {

@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { cn } from "@bitcart/ui-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { ZapIcon } from "lucide-react"
@@ -6,11 +7,16 @@ import { useCheckout } from "../hooks"
 import type { CheckoutMethod } from "../model"
 import { getMethodNetwork, getNetworkLabels } from "../networks"
 
-// oxlint-disable-next-line better-tailwindcss/no-restricted-classes -- Lightning's brand amber, kept in every theme like coin icon colors
-const LIGHTNING_ICON_CLASS_NAME = "size-2.5 fill-[#F59E0B] text-[#F59E0B]"
+// oxlint-disable-next-line better-unocss/no-restricted-classes -- Lightning's brand amber, kept in every theme like coin icon colors
+const LIGHTNING_ICON_CLASS_NAME: ClassName = "text-[#F59E0B] size-2.5 fill-[#F59E0B]"
 
 const MethodBadge = ({ children }: { children: React.ReactNode }) => (
-  <span className="rounded-sm px-1 py-0.5 bg-muted text-muted-foreground font-semibold inline-flex items-center text-[10px]">
+  <span
+    className={cn(`
+      text-[10px] text-muted-foreground font-semibold px-1 py-0.5 rounded-sm bg-muted inline-flex
+      items-center
+    `)}
+  >
     {children}
   </span>
 )

@@ -1,10 +1,5 @@
-import {
-  FONTS_PRESET_CONFIG,
-  GEIST_MONO_PREFLIGHT,
-  INTER_SUBSETS_PREFLIGHT,
-} from "@bitcart/ui-kit/fonts"
 import { presetBitcart } from "@bitcart/unocss-kit/preset"
-import { defineConfig, presetWebFonts } from "unocss"
+import { defineConfig } from "unocss"
 
 export default defineConfig({
   cli: {
@@ -20,9 +15,7 @@ export default defineConfig({
         name: "bitcart-blog",
       },
 
-      preflights: [INTER_SUBSETS_PREFLIGHT, GEIST_MONO_PREFLIGHT],
+      fonts: { sans: "inter", mono: "geist-mono" },
     }),
-
-    presetWebFonts(FONTS_PRESET_CONFIG),
   ],
 })

@@ -10,7 +10,10 @@ export const CheckoutCard = ({ className, children }: CheckoutCardProps) => {
   return (
     <Card
       className={cn(
-        "max-w-md rounded-2xl py-0 gap-0 shadow-2xl relative w-full overflow-hidden border-0 dark:border",
+        `
+          py-0 border-0 rounded-2xl gap-0 max-w-md w-full shadow-2xl relative overflow-hidden
+          dark:border
+        `,
         className,
       )}
     >

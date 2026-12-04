@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { LinkButton } from "@bitcart/ui-kit/components"
 import { cn } from "@bitcart/ui-kit/utils"
 import { Link } from "@bitcart/vike-kit/navigation"
@@ -8,8 +9,12 @@ import { PROJECT_CANONICAL_NAME } from "@/common/constants"
 
 import { Announcement } from "./announcement"
 
-const FEATURE_HIGHLIGHT_CONTAINER_CLASS = `gap-2 sm:gap-3 p-3 lg:p-4 max-w-74 sm:w-74 lg:w-a rounded-lg
-border-primary/50 bg-secondary/60 flex items-center justify-center border-2`
+const FEATURE_HIGHLIGHT_CONTAINER_CLASS: ClassName = `
+  p-3 border-2 border-primary/50 rounded-lg bg-secondary/60 flex gap-2 max-w-74 items-center
+  justify-center
+  lg:p-4 lg:w-a
+  sm:gap-3 sm:w-74
+`
 
 export const Hero: React.FC = () => {
   const { t } = useLingui()
@@ -18,38 +23,38 @@ export const Hero: React.FC = () => {
     <section
       aria-labelledby="hero-heading"
       className={cn(`
-        from-accent/50 via-card to-accent pb-8
-        md:py-16 md:mt--16
+        pb-8 flex min-h-screen items-center justify-center relative overflow-hidden from-accent/50
+        to-accent via-card bg-linear-to-br
+        md:mt--16 md:py-16
         max-md:pt-4
-        dark:from-background dark:via-background dark:to-card
-        relative flex min-h-screen items-center justify-center overflow-hidden bg-linear-to-br
+        dark:from-background dark:to-card dark:via-background
       `)}
     >
       <div aria-hidden="true" className="inset-0 absolute overflow-hidden">
         <div
           className={cn(`
-            -top-40 -right-40 w-80 h-80 from-primary/15 to-primary/20 blur-3xl absolute
-            rounded-full bg-linear-to-r
+            rounded-full h-80 w-80 absolute from-primary/15 to-primary/20 bg-linear-to-r blur-3xl
+            -right-40 -top-40
           `)}
         ></div>
 
         <div
           className={cn(`
-            -bottom-40 -left-40 w-80 h-80 from-primary/20 to-primary/15 blur-3xl absolute
-            rounded-full bg-linear-to-r
+            rounded-full h-80 w-80 absolute from-primary/20 to-primary/15 bg-linear-to-r blur-3xl
+            -bottom-40 -left-40
           `)}
         ></div>
       </div>
 
-      <div className="max-w-7xl px-4 md:px-6 lg:px-8 relative mx-auto w-full text-center">
+      <div className="mx-auto px-4 text-center max-w-7xl w-full relative lg:px-8 md:px-6">
         <Announcement className="mb-8 md:mb-12" />
 
-        <h1 id="hero-heading" className="text-6xl md:text-7xl lg:text-8xl font-bold mb-4 md:mb-7">
+        <h1 id="hero-heading" className="text-6xl font-bold mb-4 lg:text-8xl md:text-7xl md:mb-7">
           <span
             className={cn(`
-              from-foreground via-accent-foreground to-primary/80
-              dark:via-primary-text dark:to-accent-foreground
-              bg-linear-to-r bg-clip-text text-transparent
+              text-transparent from-foreground to-primary/80 via-accent-foreground bg-linear-to-r
+              bg-clip-text
+              dark:to-accent-foreground dark:via-primary-text
             `)}
           >
             {PROJECT_CANONICAL_NAME}
@@ -58,37 +63,34 @@ export const Hero: React.FC = () => {
 
         <p
           className={cn(`
-            text-lg
-            md:text-xl
+            text-lg text-muted-foreground leading-relaxed mx-auto mb-3 px-4 max-w-4xl
             lg:text-2xl
-            text-muted-foreground mb-3
-            md:mb-4
-            max-w-4xl leading-relaxed px-2 px-4 mx-auto
+            md:text-xl md:mb-4
           `)}
         >
           <Trans>
             Start Accepting Crypto Payments With{" "}
-            <span className="font-semibold text-primary-text text-nowrap">0% Fees</span> &{" "}
-            <span className="font-semibold text-primary-text text-nowrap">No Third-party</span>
+            <span className="text-primary-text font-semibold text-nowrap">0% Fees</span> &{" "}
+            <span className="text-primary-text font-semibold text-nowrap">No Third-party</span>
           </Trans>
         </p>
 
-        <div className="gap-6 md:gap-8 mb-6 sm:mb-10 md:mb-12 flex flex-col">
-          <p className="md:text-lg max-w-3xl px-2 md:px-4 text-muted-foreground mx-auto">
+        <div className="mb-6 flex flex-col gap-6 md:mb-12 sm:mb-10 md:gap-8">
+          <p className="text-muted-foreground mx-auto px-2 max-w-3xl md:text-lg md:px-4">
             {t`Self-hosted, open-source cryptocurrency payment processor. Secure, private, censorship-resistant and free.`}
           </p>
 
-          <p className="text-muted-foreground md:text-lg max-w-3xl px-2 md:px-4 mx-auto">
+          <p className="text-muted-foreground mx-auto px-2 max-w-3xl md:text-lg md:px-4">
             <Trans>
               💰 Accept payments in{" "}
               <Link
                 href="/coins"
                 className={cn(`
-                  font-bold decoration-primary/50 px-1 py-0.5 rounded-xs -mx-1 -my-0.5 text-primary-text
-                  hover:text-accent-foreground hover:decoration-primary hover:shadow-lg
-                  hover:bg-accent
+                  text-primary-text font-bold px-1 py-0.5 rounded-xs underline decoration-primary/50
+                  transition-all duration-200 -mx-1 -my-0.5
+                  hover:text-accent-foreground hover:bg-accent hover:decoration-primary
+                  hover:shadow-lg
                   dark:hover:text-foreground
-                  underline transition-all duration-200
                 `)}
               >
                 50+ cryptocurrencies including Bitcoin, Ethereum, Tron, Monero & any other popular
@@ -101,11 +103,10 @@ export const Hero: React.FC = () => {
 
         <div
           className={cn(`
-            gap-4 mb-6
-            sm:mb-10
+            mb-6 flex flex-row gap-4 items-center justify-center
             md:mb-12
+            sm:mb-10
             max-sm:flex-col
-            flex flex-row items-center justify-center
           `)}
         >
           <LinkButton
@@ -113,15 +114,14 @@ export const Hero: React.FC = () => {
             expandOnHover
             size="xl"
             className={cn(`
-              group elevation-3 bg-initial from-primary to-primary/80
+              group bg-initial elevation-3 from-primary to-primary/80 bg-linear-to-r
               hover:bg-initial hover:from-primary/80 hover:to-primary/100
               max-sm:w-full
-              bg-linear-to-r
             `)}
           >
             <span>{t`Live Demo`}</span>
 
-            <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </LinkButton>
 
           <LinkButton
@@ -129,26 +129,22 @@ export const Hero: React.FC = () => {
             expandOnHover
             size="xl"
             variant="outline"
-            className={cn(`group max-sm:w-full text-primary-text bg-background border-primary`)}
+            className="group text-primary-text border-primary bg-background max-sm:w-full"
           >
             <span>{t`View User Guide`}</span>
 
-            <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </LinkButton>
         </div>
 
         {/* Feature highlights */}
         <div
-          className="
-            lg:grid-cols-4
+          className={cn(`
+            mx-auto gap-4 grid grid-cols-2 max-w-5xl
+            md:px-4 md:gap-6
+            lg:grid-cols-4 lg:w-a
             sm:w-fit
-            lg:w-a
-            gap-4
-            md:gap-6
-            max-w-5xl
-            md:px-4
-            mx-auto grid grid-cols-2
-          "
+          `)}
         >
           {[
             { id: 1, Icon: Shield, title: t`Non-custodial` },
@@ -156,12 +152,14 @@ export const Hero: React.FC = () => {
             { id: 3, Icon: Rocket, title: t`Self-hosted` },
           ].map(({ id, Icon, title }) => (
             <div key={id} className={FEATURE_HIGHLIGHT_CONTAINER_CLASS}>
-              <Icon className="size-5 md:size-8 text-primary-text shrink-0" />
+              <Icon className="text-primary-text shrink-0 size-5 md:size-8" />
 
               <span
-                className={cn(
-                  `font-medium text-secondary-foreground text-xs sm:text-sm md:text-base`,
-                )}
+                className={cn(`
+                  text-xs text-secondary-foreground font-medium
+                  md:text-base
+                  sm:text-sm
+                `)}
               >
                 {title}
               </span>
@@ -171,27 +169,25 @@ export const Hero: React.FC = () => {
           <Link
             href="/coins"
             className={cn(
-              `group hover:bg-secondary/80 hover:border-primary transition-all duration-200`,
+              "group transition-all duration-200 hover:border-primary hover:bg-secondary/80",
 
               FEATURE_HIGHLIGHT_CONTAINER_CLASS,
             )}
           >
             <Coins
               className={cn(`
-                size-5
+                text-primary-text shrink-0 size-5 transition-transform
                 md:size-8
-                text-primary-text shrink-0 transition-transform
                 group-hover:scale-110
               `)}
             />
 
             <span
               className={cn(`
-                font-medium text-secondary-foreground text-xs
-                sm:text-sm
+                text-xs text-secondary-foreground font-medium transition-colors
                 md:text-base
+                sm:text-sm
                 group-hover:text-primary-text
-                transition-colors
               `)}
             >
               {`50+ ${t`Coins`}`}

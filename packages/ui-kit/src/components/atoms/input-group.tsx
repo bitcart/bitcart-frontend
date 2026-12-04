@@ -19,22 +19,22 @@ export const InputGroup: React.FC<InputGroupProps> = ({ className, ...props }) =
       role="group"
       className={cn(
         `
-          group/input-group border-input rounded-md shadow-xs h-11 min-w-0 bg-background
-          dark:bg-input/30
-          [&>[data-slot=input-control]>input]:has-[>[data-align=inline-start]]:pl-2
-          [&>[data-slot=input-control]>input]:has-[>[data-align=inline-end]]:pr-2
-          [&>[data-slot=input-control]>input]:has-[>[data-align=block-start]]:pb-3
-          [&>[data-slot=input-control]>input]:has-[>[data-align=block-end]]:pt-3
-          has-[[data-slot=input-group-control]:focus-visible]:border-ring
-          has-[[data-slot=input-group-control]:focus-visible]:ring-ring
-          has-[[data-slot][aria-invalid=true]]:ring-destructive/20
+          group/input-group outline-none border-2 border-input rounded-md bg-background flex h-11
+          min-w-0 w-full shadow-xs transition-[color,box-shadow] items-center relative
           has-[[data-slot][aria-invalid=true]]:border-destructive
-          dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40
-          relative flex w-full items-center border-2 transition-[color,box-shadow] outline-none
+          has-[[data-slot][aria-invalid=true]]:ring-destructive/20
+          has-[[data-slot=input-group-control]:focus-visible]:border-ring
           has-[[data-slot=input-group-control]:focus-visible]:ring-[3px]
-          has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col
-          has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col
+          has-[[data-slot=input-group-control]:focus-visible]:ring-ring
+          dark:bg-input/30
+          has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:h-auto
+          has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:h-auto
           has-[>textarea]:h-auto
+          [&>[data-slot=input-control]>input]:has-[>[data-align=block-end]]:pt-3
+          [&>[data-slot=input-control]>input]:has-[>[data-align=block-start]]:pb-3
+          [&>[data-slot=input-control]>input]:has-[>[data-align=inline-end]]:pr-2
+          [&>[data-slot=input-control]>input]:has-[>[data-align=inline-start]]:pl-2
+          dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40
         `,
 
         className,
@@ -114,9 +114,8 @@ export const InputGroupText: React.FC<InputGroupTextProps> = ({ className, ...pr
     <span
       className={cn(
         `
-          text-muted-foreground gap-2 text-sm
+          text-sm text-muted-foreground flex gap-2 items-center
           [&_svg:not-[class*='size-']]:size-4
-          flex items-center
           [&_svg]:pointer-events-none
         `,
 
@@ -136,9 +135,9 @@ export const InputGroupInput: React.FC<InputGroupInputProps> = ({ className, ...
       data-slot="input-group-control"
       className={cn(
         `
-          flex-1 rounded-none border-0 bg-transparent shadow-none
-          focus-visible:ring-0
+          border-0 rounded-none bg-transparent flex-1 shadow-none
           dark:bg-transparent
+          focus-visible:ring-0
         `,
 
         className,
@@ -156,9 +155,9 @@ export const InputGroupTextarea: React.FC<InputGroupTextareaProps> = ({ classNam
       data-slot="input-group-control"
       className={cn(
         `
-          py-3 flex-1 resize-none rounded-none border-0 bg-transparent shadow-none
-          focus-visible:ring-0
+          py-3 border-0 rounded-none bg-transparent flex-1 resize-none shadow-none
           dark:bg-transparent
+          focus-visible:ring-0
         `,
 
         className,

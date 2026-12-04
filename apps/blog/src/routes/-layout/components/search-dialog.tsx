@@ -103,7 +103,7 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({ posts }) => {
                     key={post.slug}
                     value={post}
                     onClick={() => openPost(post)}
-                    className="gap-0.5 flex-col items-start"
+                    className="flex-col gap-0.5 items-start"
                   >
                     <span className="font-medium">{post.title}</span>
 

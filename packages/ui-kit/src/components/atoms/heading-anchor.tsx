@@ -11,7 +11,7 @@ export const HeadingAnchor: React.FC<HeadingAnchorProps> = ({ className, childre
     <a
       data-slot="heading-anchor"
       className={cn(
-        "group/heading-anchor [font-weight:inherit] text-inherit no-underline",
+        "group/heading-anchor text-inherit no-underline [font-weight:inherit]",
         className,
       )}
       {...props}
@@ -21,9 +21,9 @@ export const HeadingAnchor: React.FC<HeadingAnchorProps> = ({ className, childre
       <span
         aria-hidden="true"
         className={cn(`
-          ml-2 text-muted-foreground opacity-0 transition-opacity
-          group-hover/heading-anchor:opacity-100
+          text-muted-foreground ml-2 opacity-0 transition-opacity
           group-focus-visible/heading-anchor:opacity-100
+          group-hover/heading-anchor:opacity-100
         `)}
       >
         #

@@ -17,7 +17,7 @@ export const DefaultTimerRingExample: React.FC = () => {
 
   return (
     <TimerRing secondsLeft={secondsLeft} totalSeconds={TOTAL_SECONDS}>
-      <span className="text-sm font-semibold text-foreground relative tabular-nums">
+      <span className="text-sm text-foreground font-semibold relative tabular-nums">
         {secondsLeft}
       </span>
     </TimerRing>

@@ -12,19 +12,16 @@ export default function Page() {
   return (
     <div
       className={cn(`
-        pt-4 gap-8
-        lg:gap-10
-        max-w-7xl px-4
+        mx-auto px-4 pb-10 pt-4 flex flex-col gap-8 max-w-7xl w-full relative
+        lg:px-8 lg:gap-10
         md:px-6
-        lg:px-8
-        pb-10 relative mx-auto flex w-full flex-col
       `)}
     >
       {/* Header Section */}
       <div className="pt-6 text-center">
         <h1 className="text-4xl font-bold mb-4">Bitcart Directory</h1>
 
-        <p className="text-muted-foreground text-xl mb-8 max-w-3xl mx-auto">
+        <p className="text-xl text-muted-foreground mx-auto mb-8 max-w-3xl">
           <Trans>
             Discover apps, hosting providers, and merchants using Bitcart for cryptocurrency
             payments. Join the growing ecosystem of businesses accepting Bitcoin and other
@@ -32,8 +29,8 @@ export default function Page() {
           </Trans>
         </p>
 
-        <div className="md:flex-row gap-4 py-4 flex flex-col items-center justify-center">
-          <div className="max-w-lg lg:max-w-md w-full">
+        <div className="py-4 flex flex-col gap-4 items-center justify-center md:flex-row">
+          <div className="max-w-lg w-full lg:max-w-md">
             <SearchField
               value={catalogLookup.searchTerm}
               onChange={catalogLookup.setSearchTerm}
@@ -41,7 +38,7 @@ export default function Page() {
             />
           </div>
 
-          <div className="gap-3 max-md:w-full max-w-lg lg:max-w-md max-md:justify-between flex">
+          <div className="flex gap-3 max-w-lg lg:max-w-md max-md:w-full max-md:justify-between">
             <CatalogFilter state={catalogLookup.filters} controls={catalogLookup.filterControls} />
 
             <LinkButton href="/submit" size="lg">

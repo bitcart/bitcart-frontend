@@ -54,7 +54,7 @@ const WalletMark = ({ size, className }: WalletMarkProps) => (
     aria-hidden
     style={{ width: size, height: size }}
     className={cn(
-      "rounded-lg bg-muted text-muted-foreground flex shrink-0 items-center justify-center",
+      "text-muted-foreground rounded-lg bg-muted flex shrink-0 items-center justify-center",
       className,
     )}
   >

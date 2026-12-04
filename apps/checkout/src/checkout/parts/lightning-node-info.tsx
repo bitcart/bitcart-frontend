@@ -27,15 +27,20 @@ export const LightningNodeInfo = ({
         <CollapsibleTrigger
           className={cn(
             `
-              group gap-1 text-xs text-muted-foreground font-medium
+              group text-xs text-muted-foreground font-medium flex gap-1 w-full cursor-pointer
+              items-center justify-center
               hover:text-foreground
-              flex w-full cursor-pointer items-center justify-center
             `,
-            isStartAlignedFromSm && "sm:justify-start",
+            { "sm:justify-start": isStartAlignedFromSm },
           )}
         >
           {t`Node info`}
-          <ChevronDownIcon className="size-3.5 transition-transform group-data-[panel-open]:rotate-180" />
+          <ChevronDownIcon
+            className={cn(`
+              size-3.5 transition-transform
+              group-data-[panel-open]:rotate-180
+            `)}
+          />
         </CollapsibleTrigger>
 
         <CollapsibleContent className="pt-2">

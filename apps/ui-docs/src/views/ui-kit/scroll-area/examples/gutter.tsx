@@ -7,8 +7,8 @@ const TRANSACTIONS = Array.from({ length: 16 }, (_value, index) => ({
 }))
 
 export const GutterScrollAreaExample: React.FC = () => (
-  <ScrollArea scrollbarGutter className="border-border rounded-md h-64 w-72 border">
-    <ul className="p-4 gap-2 text-sm flex flex-col">
+  <ScrollArea scrollbarGutter className="border border-border rounded-md h-64 w-72">
+    <ul className="text-sm p-4 flex flex-col gap-2">
       {TRANSACTIONS.map(({ id, hash, amount }) => (
         <li key={id} className="flex items-center justify-between">
           <span className="font-mono">{hash}</span>

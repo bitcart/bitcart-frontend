@@ -18,7 +18,7 @@ export const AutocompleteEmpty: React.FC<AutocompleteEmptyProps> = ({ className,
   return (
     <AutocompletePrimitive.Empty
       className={cn(
-        "not-empty:p-2 text-base text-muted-foreground sm:text-sm text-center",
+        "text-base text-muted-foreground text-center sm:text-sm not-empty:p-2",
         className,
       )}
       data-slot="autocomplete-empty"
@@ -47,7 +47,7 @@ export const AutocompleteGroupLabel: React.FC<AutocompleteGroupLabelProps> = ({
 }) => {
   return (
     <AutocompletePrimitive.GroupLabel
-      className={cn("px-2 py-1.5 font-medium text-muted-foreground text-xs", className)}
+      className={cn("text-xs text-muted-foreground font-medium px-2 py-1.5", className)}
       data-slot="autocomplete-group-label"
       {...props}
     />
@@ -65,11 +65,11 @@ export const AutocompleteItem: React.FC<AutocompleteItemProps> = ({
     <AutocompletePrimitive.Item
       className={cn(
         `
-          min-h-8 rounded-sm px-2 py-1 text-base
-          data-highlighted:bg-accent data-highlighted:text-accent-foreground
-          sm:min-h-7 sm:text-sm
-          flex cursor-default items-center outline-none select-none
-          data-disabled:pointer-events-none data-disabled:opacity-64
+          text-base px-2 py-1 outline-none rounded-sm flex min-h-8 cursor-default select-none
+          items-center
+          sm:text-sm sm:min-h-7
+          data-highlighted:text-accent-foreground data-highlighted:bg-accent
+          data-disabled:opacity-64 data-disabled:pointer-events-none
         `,
 
         className,
@@ -109,7 +109,7 @@ export const AutocompleteStatus: React.FC<AutocompleteStatusProps> = ({ classNam
   return (
     <AutocompletePrimitive.Status
       className={cn(
-        "px-3 py-2 font-medium text-muted-foreground text-xs empty:m-0 empty:p-0",
+        "text-xs text-muted-foreground font-medium px-3 py-2 empty:m-0 empty:p-0",
         className,
       )}
       data-slot="autocomplete-status"

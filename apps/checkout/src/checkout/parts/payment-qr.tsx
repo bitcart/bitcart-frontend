@@ -17,8 +17,7 @@ export const PaymentQr = ({ className }: { className?: string }) => {
 
       //! The QR quiet zone must stay white in both themes: scanners need the contrast.
       className={cn(
-        // oxlint-disable-next-line better-tailwindcss/no-restricted-classes -- see above
-        "rounded-2xl border-border bg-white p-4 shadow-sm border",
+        "p-4 border border-border rounded-2xl bg-white shadow-sm",
         environment.terminal ? "w-full" : "w-fit",
         className,
       )}
@@ -27,7 +26,7 @@ export const PaymentQr = ({ className }: { className?: string }) => {
         value={payment.qrValue}
         level="M"
         aria-hidden
-        className={environment.terminal ? "h-auto w-full" : "sm:size-[200px] size-[150px]"}
+        className={cn(environment.terminal ? "h-auto w-full" : "size-[150px] sm:size-[200px]")}
       />
     </div>
   )

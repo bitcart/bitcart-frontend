@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { Button } from "@bitcart/ui-kit/components"
 import { cn } from "@bitcart/ui-kit/utils"
 import { DynamicCodeBlock } from "@fumadocs/base-ui/components/dynamic-codeblock"
@@ -69,7 +70,7 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
       size="sm"
       aria-expanded
       aria-controls={codeRegionId}
-      className="border-fd-border text-fd-muted-foreground w-full rounded-none border-t"
+      className="border-fd-border text-fd-muted-foreground border-t rounded-none w-full"
       onClick={toggleCode}
     >
       {t`Collapse`}
@@ -77,9 +78,9 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
   )
 
   return (
-    <figure className={cn("not-prose my-6 gap-3 flex flex-col", classNames?.root)}>
+    <figure className={cn("not-prose my-6 flex flex-col gap-3", classNames?.root)}>
       {(title || description) && (
-        <figcaption className="gap-1 flex flex-col">
+        <figcaption className="flex flex-col gap-1">
           {title && <span className="text-fd-foreground font-semibold">{title}</span>}
           {description && <span className="text-fd-muted-foreground text-sm">{description}</span>}
         </figcaption>
@@ -87,18 +88,18 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
 
       <div
         className={cn(`
-          border-fd-border bg-fd-background rounded-xl flex flex-col overflow-hidden border
+          bg-fd-background border-fd-border border rounded-xl flex flex-col overflow-hidden
         `)}
       >
         <div
           data-align={align}
           className={cn(
-            "min-h-72 p-10 flex w-full justify-center",
+            "p-10 flex min-h-72 w-full justify-center",
 
             `
-              data-[align=center]:items-center
-              data-[align=end]:items-end
               data-[align=start]:items-start
+              data-[align=end]:items-end
+              data-[align=center]:items-center
             `,
 
             classNames?.previewContainer,
@@ -114,19 +115,20 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
               code={isCodeVisible ? code : collapsedCode}
               codeblock={{
                 //* The card already draws the frame, so the code block only keeps its top border.
-                className: "my-0 rounded-none border-x-0 border-b-0 shadow-none",
+                className:
+                  "my-0 border-x-0 border-b-0 rounded-none shadow-none" satisfies ClassName,
                 allowCopy: isCodeVisible,
-                viewportProps: { id: codeRegionId, className: "max-h-120" },
+                viewportProps: { id: codeRegionId, className: "max-h-120" satisfies ClassName },
               }}
             />
 
             {isCodeVisible ? (
               collapseTrigger
             ) : (
-              <div className="inset-0 absolute flex items-center justify-center">
+              <div className="flex items-center inset-0 justify-center absolute">
                 <div
                   className={cn(`
-                    from-fd-card via-fd-card/60 inset-0 absolute bg-linear-to-t to-transparent
+                    from-fd-card via-fd-card/60 inset-0 absolute to-transparent bg-linear-to-t
                   `)}
                 />
 

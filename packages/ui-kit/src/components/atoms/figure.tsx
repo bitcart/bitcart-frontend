@@ -40,7 +40,7 @@ export const FigureCaption: React.FC<FigureCaptionProps> = ({ className, ...prop
   return (
     <figcaption
       data-slot="figure-caption"
-      className={cn("mt-3 text-sm text-muted-foreground text-center text-pretty", className)}
+      className={cn("text-sm text-muted-foreground mt-3 text-center text-pretty", className)}
       {...props}
     />
   )
@@ -61,7 +61,7 @@ export const FigureSource: React.FC<FigureSourceProps> = ({ href, className, chi
       href={href}
       a11yHint={getTargetBlankA11yHint(i18n)}
       className={cn(
-        "gap-1 text-primary-text inline-flex items-center whitespace-nowrap hover:underline",
+        "text-primary-text inline-flex gap-1 whitespace-nowrap items-center hover:underline",
         className,
       )}
     >

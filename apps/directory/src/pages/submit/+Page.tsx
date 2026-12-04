@@ -17,8 +17,8 @@ export default function Page() {
   const { t } = useLingui()
 
   return (
-    <div className="bg-background pt-4 min-h-screen">
-      <div className="gap-8 max-w-4xl px-4 md:px-6 lg:px-8 py-8 mx-auto flex flex-col">
+    <div className="pt-4 bg-background min-h-screen">
+      <div className="mx-auto px-4 py-8 flex flex-col gap-8 max-w-4xl lg:px-8 md:px-6">
         <div className="flex justify-between">
           <LinkButton href="/" variant="ghost">
             <ArrowLeft className="mr-2" aria-hidden="true" />
@@ -29,7 +29,7 @@ export default function Page() {
         <div className="text-center">
           <h1 className="text-3xl font-bold mb-4">{t`Submit New Entry`}</h1>
 
-          <p className="text-muted-foreground text-lg">
+          <p className="text-lg text-muted-foreground">
             {t`Add your app, hosting service, or merchant to the Bitcart Directory`}
           </p>
         </div>

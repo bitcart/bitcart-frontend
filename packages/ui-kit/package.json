@@ -12,10 +12,6 @@
       "types": "./dist/components/index.d.ts",
       "import": "./dist/components/index.js"
     },
-    "./fonts": {
-      "types": "./dist/fonts.d.ts",
-      "import": "./dist/fonts.js"
-    },
     "./hooks": {
       "types": "./dist/hooks/index.d.ts",
       "import": "./dist/hooks/index.js"
@@ -74,6 +70,7 @@
   },
   "devDependencies": {
     "@bitcart/configs": "workspace:*",
+    "@bitcart/oxlint-plugin-better-unocss": "workspace:*",
     "@bitcart/qa": "workspace:*",
     "@bitcart/unocss-kit": "workspace:*",
     "@lingui/cli": "catalog:devDependencies",
@@ -87,7 +84,6 @@
     "@vitejs/plugin-react": "catalog:devDependencies",
     "@web3icons/common": "catalog:devDependencies",
     "dependency-cruiser": "catalog:devDependencies",
-    "eslint-plugin-better-tailwindcss": "catalog:devDependencies",
     "jsdom": "catalog:devDependencies",
     "oxc-transform-react": "catalog:devDependencies",
     "oxlint": "catalog:devDependencies",

@@ -79,22 +79,27 @@ const FigureZoomViewer: React.FC<FigureZoomViewerProps> = ({ registry, openedId 
         finalFocus={() => slide?.trigger.current ?? true}
         onKeyDown={handleKeyDown}
         className={cn(`
-          inset-0 data-open:animate-in
-          data-open:fade-in-0 motion-safe:data-open:zoom-in-95 data-closed:animate-out
-          data-closed:fade-out-0 motion-safe:data-closed:zoom-out-95 pointer-events-none
-          fixed
-          z-50 flex flex-col duration-200 outline-none
+          outline-none flex flex-col pointer-events-none duration-200 inset-0 fixed z-50
+          data-closed:animate-out data-closed:fade-out-0
+          data-open:animate-in data-open:fade-in-0
+          motion-safe:data-open:zoom-in-95
+          motion-safe:data-closed:zoom-out-95
         `)}
       >
         <DialogTitle className="sr-only">{slide?.alt || t`Image`}</DialogTitle>
 
-        <div className="h-14 px-2 pointer-events-auto flex shrink-0 items-center justify-end">
+        <div className="px-2 flex shrink-0 h-14 pointer-events-auto items-center justify-end">
           <DialogClose render={<Button size="icon" variant="ghost" />} aria-label={t`Close`}>
             <X aria-hidden />
           </DialogClose>
         </div>
 
-        <div className="px-4 md:px-16 min-h-0 [container-type:size] flex flex-1 items-center justify-center">
+        <div
+          className={cn(`
+            px-4 flex flex-1 min-h-0 [container-type:size] items-center justify-center
+            md:px-16
+          `)}
+        >
           {slide && (
             <img
               key={slide.id}
@@ -105,13 +110,15 @@ const FigureZoomViewer: React.FC<FigureZoomViewerProps> = ({ registry, openedId 
               width={slide.width || undefined}
               height={slide.height || undefined}
               style={getSlideStyle(slide)}
-              className="rounded-lg shadow-lg pointer-events-auto h-auto max-h-full max-w-full bg-cover"
+              className={cn(`
+                rounded-lg h-auto max-h-full max-w-full pointer-events-auto shadow-lg bg-cover
+              `)}
             />
           )}
         </div>
 
         {count > 1 ? (
-          <div className="h-14 gap-4 pointer-events-auto flex shrink-0 items-center justify-center">
+          <div className="flex shrink-0 gap-4 h-14 pointer-events-auto items-center justify-center">
             <Button
               size="icon"
               variant="ghost"
@@ -137,7 +144,7 @@ const FigureZoomViewer: React.FC<FigureZoomViewerProps> = ({ registry, openedId 
             </Button>
           </div>
         ) : (
-          <div className="h-14 shrink-0" />
+          <div className="shrink-0 h-14" />
         )}
       </DialogPopup>
     </DialogPortal>

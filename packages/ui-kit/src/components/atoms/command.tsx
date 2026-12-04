@@ -52,13 +52,11 @@ export const CommandDialogBackdrop: React.FC<CommandDialogBackdropProps> = ({
   return (
     <CommandDialogPrimitive.Backdrop
       className={cn(
-        // oxlint-disable better-tailwindcss/no-restricted-classes -- a scrim dims the page the same way in every theme
         `
-          inset-0 bg-black/32 backdrop-blur-sm fixed z-50 transition-all duration-200
+          bg-black/32 transition-all duration-200 inset-0 fixed z-50 backdrop-blur-sm
           data-ending-style:opacity-0
           data-starting-style:opacity-0
         `,
-        // oxlint-enable better-tailwindcss/no-restricted-classes
 
         className,
       )}
@@ -87,9 +85,8 @@ export const CommandDialogViewport: React.FC<CommandDialogViewportProps> = ({
     <CommandDialogPrimitive.Viewport
       className={cn(
         `
-          inset-0 px-4
+          px-4 py-[max(calc(var(--spacing)*4),4vh)] flex flex-col items-center inset-0 fixed z-50
           sm:py-[10vh]
-          fixed z-50 flex flex-col items-center py-[max(calc(var(--spacing)*4),4vh)]
         `,
 
         className,
@@ -119,8 +116,8 @@ export const CommandFooter: React.FC<CommandFooterProps> = ({ className, ...prop
     <div
       className={cn(
         `
-          gap-2 px-5 py-3 text-muted-foreground text-xs flex items-center justify-between
-          rounded-b-[calc(var(--radius-2xl)-1px)] border-t
+          text-xs text-muted-foreground px-5 py-3 border-t rounded-b-[calc(var(--radius-2xl)-1px)]
+          flex gap-2 items-center justify-between
         `,
 
         className,
@@ -158,15 +155,14 @@ export const CommandPanel: React.FC<CommandPanelProps> = ({ className, ...props 
     <div
       className={cn(
         `
-          min-h-0 rounded-t-lg
+          border border-b-0 rounded-t-lg bg-popover min-h-0 shadow-xs/5 [clip-path:inset(0_1px)]
+          relative bg-clip-padding -mx-px
+          before:rounded-t-[calc(var(--radius-xl)-1px)] before:pointer-events-none before:inset-0
+          before:absolute
           not-has-[+[data-slot=command-footer]]:rounded-b-lg
-          bg-popover shadow-xs/5
-          before:inset-0
-          **:data-[slot=scroll-area-scrollbar]:mt-2
-          relative -mx-px border border-b-0 bg-clip-padding [clip-path:inset(0_1px)]
-          not-has-[+[data-slot=command-footer]]:-mb-px
           not-has-[+[data-slot=command-footer]]:[clip-path:inset(0_1px_1px_1px_round_0_0_calc(var(--radius-2xl)-1px)_calc(var(--radius-2xl)-1px))]
-          before:pointer-events-none before:absolute before:rounded-t-[calc(var(--radius-xl)-1px)]
+          not-has-[+[data-slot=command-footer]]:-mb-px
+          **:data-[slot=scroll-area-scrollbar]:mt-2
         `,
 
         className,
@@ -194,7 +190,7 @@ export const CommandShortcut: React.FC<CommandShortcutProps> = ({ className, ...
   return (
     <kbd
       className={cn(
-        "font-medium font-sans text-muted-foreground/72 text-xs tracking-widest ms-auto",
+        "text-xs text-muted-foreground/72 tracking-widest font-medium font-sans ms-auto",
         className,
       )}
       data-slot="command-shortcut"

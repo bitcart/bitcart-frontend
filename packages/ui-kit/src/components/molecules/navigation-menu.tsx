@@ -25,7 +25,7 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({
       data-slot="navigation-menu"
       data-viewport={viewport}
       className={cn(
-        "group/navigation-menu relative flex h-full max-w-max flex-1 items-center justify-center",
+        "group/navigation-menu flex flex-1 h-full max-w-max items-center justify-center relative",
         className,
       )}
       {...props}
@@ -52,7 +52,7 @@ export const NavigationMenuTrigger: React.FC<NavigationMenuTriggerProps> = ({
       {children}{" "}
       <ChevronDownIcon
         className={cn(`
-          ml-1 size-3 relative top-px transition duration-200
+          ml-1 size-3 transition duration-200 top-px relative
           group-data-open:rotate-180
           group-data-popup-open:rotate-180
         `)}

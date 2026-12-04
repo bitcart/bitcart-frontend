@@ -16,6 +16,7 @@ Bitcart frontend monorepo containing web applications, shared packages and app t
 - **packages/core** — Foundational utilities, types, Zod schemas, i18n utilities, document metadata, Plausible telemetry
 - **packages/form-kit** — Form utilities using TanStack React Form
 - **packages/hooks** — Framework- and presentation-agnostic, SSR-safe React hooks
+- **packages/oxlint-plugin-better-unocss** — Oxlint plugin formatting UnoCSS class strings and reporting conflicting, restricted or dynamic classes
 - **packages/qa** — Shared Playwright E2E utilities, test templates, testid constants, and unit test mocks
 - **packages/tanstack-start-kit** — Shared TanStack Start head metadata, navigation, i18n activation, route error handling, 404 tracking, Fumadocs page preloading
 - **packages/ui-kit** — Reusable React component library (atomic design: atoms/molecules/organisms/templates) with shadcn/ui + UnoCSS
@@ -34,7 +35,7 @@ just build                  # Build every workspace member
 just build-packages         # Build library packages only, excluding apps
 just format                 # Auto-format code (oxfmt)
 just lint                   # Lint with autofix (oxlint)
-just fix                    # Format + lint (auto-fix)
+just fix                    # Lint + format (auto-fix)
 just format-check           # Verify formatting without fixing
 just lint-check             # Verify linting without fixing
 just typecheck              # Type checking
@@ -91,6 +92,8 @@ just add-dev <ws-member> <package>   # Add dev dependency to a workspace package
 UnoCSS with a custom preset from `@bitcart/unocss-kit/preset`. Every app declares its own stylesheet destination under `cli.entry.outFile` in `apps/<app>/uno.config.ts`: the Vike apps emit `src/pages/uno.generated.css`, the TanStack Start apps `src/routes/-layout/uno.generated.css` (auto-generated, do not edit). UI Docs also runs Tailwind through `@tailwindcss/vite`, which backs the Fumadocs stylesheets imported in `apps/ui-docs/src/routes/-layout/app.css`. The UI Kit uses shadcn/ui patterns with Base UI primitives and Class Variance Authority (CVA) for variants.
 
 Classes copied from shadcn/ui, coss or the Tailwind docs can compile differently under UnoCSS's `presetWind4`: run them through `just unocss-check "<classes>"` (adding `--app <name>` for colors and tokens only that app defines), read the CSS it prints, and act on its warnings.
+
+The `better-unocss` Oxlint plugin in `packages/oxlint-plugin-better-unocss` orders class strings in UnoCSS's utility order, removes duplicates and wraps long strings into a line per variant, laid out for oxfmt's layout of the file. Write class strings on one line and let `just fix` lay them out. Lint bans `?:`, `&&`, `||` and `${}` in class values: toggle classes through `cn()` object keys, as in `cn("p-2", { "bg-muted": isActive })`, choose between two class strings with a `?:` inside `cn()`, as in `cn("p-2", isOpen ? "bg-muted" : "bg-card")`, and use `cva()` variants for anything more. Lint reads classes in JSX class attributes, `cn()` and `cva()` only: type any other value holding classes with `ClassName` from `@bitcart/core/types`, as in `const PANEL_CLASS_NAME: ClassName = "…"`, `{ … } satisfies Record<Size, ClassName>` or `{ className: "…" satisfies ClassName }` in a props object, or lint skips it. The plugin's README describes its rules and options.
 
 ### Route Tree
 

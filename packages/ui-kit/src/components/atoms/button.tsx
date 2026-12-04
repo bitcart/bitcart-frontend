@@ -22,7 +22,7 @@ export const Button: React.FC<ButtonProps> = ({
   return (
     <ButtonPrimitive
       className={cn(buttonVariants({ variant, size, className }), {
-        "sm:hover:scale-105 hover:scale-102": expandOnHover,
+        "hover:scale-102 sm:hover:scale-105": expandOnHover,
       })}
       data-slot="button"
       {...props}

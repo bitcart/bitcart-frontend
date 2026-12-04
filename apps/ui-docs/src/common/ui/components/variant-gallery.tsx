@@ -5,7 +5,7 @@ export type VariantGalleryProps = {
 }
 
 export const VariantGalleryRoot: React.FC<VariantGalleryProps> = ({ children }) => {
-  return <section className="gap-4 pt-4 flex flex-col"> {children}</section>
+  return <section className="pt-4 flex flex-col gap-4"> {children}</section>
 }
 
 export type VariantGalleryItemProps = {
@@ -16,6 +16,6 @@ export type VariantGalleryItemProps = {
 
 export const VariantGalleryItem: React.FC<VariantGalleryItemProps> = ({ children, ...props }) => (
   <Card {...props}>
-    <div className="gap-4 p-8 flex flex-col items-center">{children}</div>
+    <div className="p-8 flex flex-col gap-4 items-center">{children}</div>
   </Card>
 )

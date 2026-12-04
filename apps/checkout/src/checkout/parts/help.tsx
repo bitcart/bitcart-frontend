@@ -32,13 +32,13 @@ const StoreContact = ({
     <ExternalLink
       href={support.href}
       newTab={support.kind === "url"}
-      className="font-medium text-foreground"
+      className="text-foreground font-medium"
       linkClassName="underline underline-offset-2 hover:text-primary-text"
     >
       {children}
     </ExternalLink>
   ) : (
-    <span className="font-medium text-foreground">{children}</span>
+    <span className="text-foreground font-medium">{children}</span>
   )
 
 const HelpContact = ({ className }: { className?: string }) => {

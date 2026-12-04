@@ -12,9 +12,9 @@ export const Empty: React.FC<EmptyProps> = ({ className, ...props }) => {
       data-slot="empty"
       className={cn(
         `
-          min-w-0 gap-6 rounded-lg p-6
+          p-6 text-center rounded-lg border-dashed flex flex-1 flex-col gap-6 min-w-0 text-balance
+          items-center justify-center
           md:p-12
-          flex flex-1 flex-col items-center justify-center border-dashed text-center text-balance
         `,
 
         className,
@@ -30,14 +30,14 @@ export const EmptyHeader: React.FC<EmptyHeaderProps> = ({ className, ...props })
   return (
     <div
       data-slot="empty-header"
-      className={cn("max-w-sm gap-2 flex flex-col items-center text-center", className)}
+      className={cn("text-center flex flex-col gap-2 max-w-sm items-center", className)}
       {...props}
     />
   )
 }
 
 const emptyMediaVariants = cva(
-  "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "mb-2 flex shrink-0 items-center justify-center [&_svg]:shrink-0 [&_svg]:pointer-events-none",
 
   {
     variants: {
@@ -45,9 +45,8 @@ const emptyMediaVariants = cva(
         default: "bg-transparent",
 
         icon: `
-          bg-muted text-foreground size-10 rounded-lg
+          text-foreground rounded-lg bg-muted flex shrink-0 size-10 items-center justify-center
           [&_svg:not-[class*='size-']]:size-6
-          flex shrink-0 items-center justify-center
         `,
       },
     },
@@ -82,7 +81,7 @@ export const EmptyTitle: React.FC<EmptyTitleProps> = ({ className, ...props }) =
   return (
     <div
       data-slot="empty-title"
-      className={cn("text-lg font-medium tracking-tight", className)}
+      className={cn("text-lg tracking-tight font-medium", className)}
       {...props}
     />
   )
@@ -96,7 +95,7 @@ export const EmptyDescription: React.FC<EmptyDescriptionProps> = ({ className, .
       data-slot="empty-description"
       className={cn(
         `
-          text-muted-foreground text-sm/relaxed
+          text-sm/relaxed text-muted-foreground
           [&>a:hover]:text-primary-text
           [&>a]:underline [&>a]:underline-offset-4
         `,
@@ -115,7 +114,7 @@ export const EmptyContent: React.FC<EmptyContentProps> = ({ className, ...props 
     <div
       data-slot="empty-content"
       className={cn(
-        "max-w-sm min-w-0 gap-4 text-sm flex w-full flex-col items-center text-balance",
+        "text-sm flex flex-col gap-4 max-w-sm min-w-0 w-full text-balance items-center",
         className,
       )}
       {...props}

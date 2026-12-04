@@ -9,7 +9,7 @@ export const AppControls = () => {
   const isClient = useIsClient()
 
   return (
-    <div className="gap-2 flex items-center">
+    <div className="flex gap-2 items-center">
       <LayoutLocaleSelector abbreviateOnSmallScreens handleSelect={setClientLocaleId} />
       {isClient ? <ThemeToggle /> : <ThemeToggleFallback />}
     </div>

@@ -14,11 +14,11 @@ export const ExpiringSoonNotice = ({ className }: { className?: string }) => {
       {isExpiringSoon && !isExpired && (
         <p
           className={cn(
-            "gap-2 bg-destructive/10 text-destructive text-xs font-medium flex items-center",
+            "text-xs text-destructive font-medium bg-destructive/10 flex gap-2 items-center",
             className,
           )}
         >
-          <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0" />
+          <TriangleAlertIcon aria-hidden className="shrink-0 size-3.5" />
           {t`This invoice is about to expire. Complete your payment soon.`}
         </p>
       )}

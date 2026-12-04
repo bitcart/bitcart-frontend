@@ -1,4 +1,5 @@
 import { ScrollArea, SearchField } from "@bitcart/ui-kit/components"
+import { cn } from "@bitcart/ui-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
@@ -22,7 +23,7 @@ export const FlowSelect = () => {
   return (
     <FlowCard>
       <div className="px-5 py-5">
-        <p className="mb-3 text-sm font-semibold">{t`Choose how to pay`}</p>
+        <p className="text-sm font-semibold mb-3">{t`Choose how to pay`}</p>
 
         <div className="space-y-2" data-testid={CHECKOUT_METHOD_SELECTOR_TESTID}>
           {methods.length >= SEARCHABLE_FROM && (
@@ -40,14 +41,17 @@ export const FlowSelect = () => {
                   key={method.id}
                   type="button"
                   onClick={() => selectMethod(method.id)}
-                  className="gap-3 rounded-xl px-3 py-2 hover:bg-muted flex w-full cursor-pointer items-center text-left"
+                  className={cn(`
+                    px-3 py-2 text-left rounded-xl flex gap-3 w-full cursor-pointer items-center
+                    hover:bg-muted
+                  `)}
                 >
                   <MethodSummary method={method} />
                 </button>
               ))}
 
               {results.length === 0 && (
-                <p className="py-6 text-sm text-muted-foreground text-center">
+                <p className="text-sm text-muted-foreground py-6 text-center">
                   {t`No matching method`}
                 </p>
               )}

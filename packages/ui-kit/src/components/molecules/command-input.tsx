@@ -13,7 +13,7 @@ export const CommandInput: React.FC<CommandInputProps> = ({ className, placehold
     <div className="p-2.5">
       <AutocompleteInput
         className={cn(
-          "border-transparent! bg-transparent! shadow-none before:hidden has-focus-visible:ring-0",
+          "shadow-none border-transparent! bg-transparent! before:hidden has-focus-visible:ring-0",
           className,
         )}
         placeholder={placeholder}

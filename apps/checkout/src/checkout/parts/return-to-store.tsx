@@ -34,7 +34,7 @@ const CountdownFill = () => {
     <span
       ref={ref}
       aria-hidden
-      className="inset-0 bg-primary-foreground/25 absolute origin-left scale-x-0"
+      className="bg-primary-foreground/25 origin-left scale-x-0 inset-0 absolute"
     />
   )
 }
@@ -52,7 +52,7 @@ const Countdown = ({ url }: { url: HttpHref }) => {
     <>
       <CountdownFill />
 
-      <span aria-hidden className="relative tabular-nums opacity-70">
+      <span aria-hidden className="opacity-70 relative tabular-nums">
         · {secondsLeft}
       </span>
     </>

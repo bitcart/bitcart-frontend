@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import {
   Badge,
   Card,
@@ -14,7 +15,7 @@ import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } fro
 import { defineStory } from "@/common/ui/story-factory"
 
 const DEFAULT_PROPS = {
-  className: "w-full max-w-sm",
+  className: "max-w-sm w-full" satisfies ClassName,
 
   children: (
     <>
@@ -32,7 +33,7 @@ const DEFAULT_PROPS = {
       </CardContent>
 
       <CardFooter>
-        <p className="text-muted-foreground text-xs">Updated 5 minutes ago</p>
+        <p className="text-xs text-muted-foreground">Updated 5 minutes ago</p>
       </CardFooter>
     </>
   ),

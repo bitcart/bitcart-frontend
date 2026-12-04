@@ -15,12 +15,12 @@ export const PoweredBy = ({ className }: { className?: string }) => {
         href="https://bitcart.ai"
         aria-label={t`Powered by Bitcart`}
         className={cn(
-          "gap-1.5 text-xs text-muted-foreground flex shrink-0 items-center whitespace-nowrap",
+          "text-xs text-muted-foreground flex shrink-0 gap-1.5 whitespace-nowrap items-center",
           className,
         )}
       >
         <span>{t`Powered by`}</span>
-        <BitcartWordmarkIcon className="h-4 sm:h-5 w-auto" />
+        <BitcartWordmarkIcon className="h-4 w-auto sm:h-5" />
       </ExternalLink>
     )
   )

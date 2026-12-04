@@ -1,3 +1,4 @@
+import type { ClassName } from "@bitcart/core/types"
 import { ScrollArea, type ScrollAreaProps } from "@bitcart/ui-kit/components"
 import { values } from "remeda"
 
@@ -11,10 +12,10 @@ const TRANSACTIONS = Array.from({ length: 16 }, (_value, index) => ({
 }))
 
 const DEFAULT_PROPS = {
-  className: "border-border rounded-md h-64 w-72 border",
+  className: "border border-border rounded-md h-64 w-72" satisfies ClassName,
 
   children: (
-    <ul className="p-4 gap-2 text-sm flex flex-col">
+    <ul className="text-sm p-4 flex flex-col gap-2">
       {TRANSACTIONS.map(({ id, hash, amount }) => (
         <li key={id} className="flex items-center justify-between">
           <span className="font-mono">{hash}</span>
@@ -48,7 +49,10 @@ export const VARIANT_PRESET_MAP: StoryComponentVariantPresetMap<typeof ScrollAre
   maxHeight: {
     variant: "Maximum height",
     description: "Grows with short content and scrolls once it reaches the maximum",
-    initial: { ...DEFAULT_PROPS, className: "border-border rounded-md max-h-64 w-72 border" },
+    initial: {
+      ...DEFAULT_PROPS,
+      className: "border border-border rounded-md max-h-64 w-72" satisfies ClassName,
+    },
   },
 }
 

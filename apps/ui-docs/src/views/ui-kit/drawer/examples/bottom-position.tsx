@@ -27,9 +27,9 @@ export const BottomPositionDrawerExample: React.FC = () => (
       </DrawerHeader>
 
       <DrawerPanel>
-        <ul className="gap-2 text-sm flex flex-col">
+        <ul className="text-sm flex flex-col gap-2">
           {PAYMENT_METHODS.map((method) => (
-            <li key={method} className="border-border rounded-md px-4 py-2 border">
+            <li key={method} className="px-4 py-2 border border-border rounded-md">
               {method}
             </li>
           ))}

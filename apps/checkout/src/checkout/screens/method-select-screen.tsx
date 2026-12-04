@@ -16,10 +16,10 @@ export const CheckoutMethodSelectScreen = () => {
 
   return (
     <CheckoutCard>
-      <StoreBrandRow className="px-5 py-4 border-border border-b" />
+      <StoreBrandRow className="px-5 py-4 border-b border-border" />
       <ExtensionSlot name="checkout:header-extra" className="px-5 pt-5" />
 
-      <div className="p-5 gap-4 flex flex-col">
+      <div className="p-5 flex flex-col gap-4">
         <p className="text-base font-semibold">{t`Choose a payment method`}</p>
 
         <div className="gap-2 grid grid-cols-2" data-testid={CHECKOUT_METHOD_SELECTOR_TESTID}>
