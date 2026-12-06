@@ -1,6 +1,6 @@
 import type { ClassName } from "@bitcart/core/types"
 import { LinkButton } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { Link } from "@bitcart/vike-kit/navigation"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowRight, Coins, Rocket, Shield, Zap } from "lucide-react"

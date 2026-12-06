@@ -1,6 +1,5 @@
+import { cn } from "@bitcart/unocss-kit/utils"
 import { clamp } from "remeda"
-
-import { cn } from "@/utils"
 
 const RADIUS = 22
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS

@@ -1,8 +1,7 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export type NavigationMenuListProps = React.ComponentPropsWithRef<
   typeof NavigationMenuPrimitive.List

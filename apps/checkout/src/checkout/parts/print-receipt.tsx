@@ -1,5 +1,5 @@
 import { Button } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"

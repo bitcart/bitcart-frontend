@@ -62,7 +62,7 @@
 <!-- @bitcart/core -->
 <g id="node1" class="node">
 <title>@bitcart/core</title>
-<g id="a_node1"><a xlink:title="core">
+<g id="a_node1"><a xlink:href="https://www.npmjs.com/package/@bitcart/core" xlink:title="core">
 <polygon fill="#ffffcc" stroke="black" points="536.15,-1330 486.15,-1330 482.15,-1326 482.15,-1276 532.15,-1276 536.15,-1280 536.15,-1330"/>
 <polyline fill="none" stroke="black" points="532.15,-1326 482.15,-1326"/>
 <polyline fill="none" stroke="black" points="532.15,-1326 532.15,-1276"/>
@@ -74,7 +74,7 @@
 <!-- @bitcart/ui&#45;kit -->
 <g id="node2" class="node">
 <title>@bitcart/ui&#45;kit</title>
-<g id="a_node2"><a xlink:title="ui&#45;kit">
+<g id="a_node2"><a xlink:href="https://www.npmjs.com/package/@bitcart/ui-kit" xlink:title="ui&#45;kit">
 <polygon fill="#ffffcc" stroke="black" points="1222.55,-1330 1172.55,-1330 1168.55,-1326 1168.55,-1276 1218.55,-1276 1222.55,-1280 1222.55,-1330"/>
 <polyline fill="none" stroke="black" points="1218.55,-1326 1168.55,-1326"/>
 <polyline fill="none" stroke="black" points="1218.55,-1326 1218.55,-1276"/>
@@ -86,25 +86,31 @@
 <!-- node_modules/@lingui/core -->
 <g id="node3" class="node">
 <title>node_modules/@lingui/core</title>
-<g id="a_node3"><a xlink:title="core">
-<path fill="#ffffcc" stroke="black" d="M549.74,-331C549.74,-331 468.57,-331 468.57,-331 462.57,-331 456.57,-325 456.57,-319 456.57,-319 456.57,-289 456.57,-289 456.57,-283 462.57,-277 468.57,-277 468.57,-277 549.74,-277 549.74,-277 555.74,-277 561.74,-283 561.74,-289 561.74,-289 561.74,-319 561.74,-319 561.74,-325 555.74,-331 549.74,-331"/>
-<text xml:space="preserve" text-anchor="start" x="464.57" y="-297.6" font-family="Helvetica,sans-Serif" font-size="16.00">@lingui/core</text>
+<g id="a_node3"><a xlink:href="https://www.npmjs.com/package/@lingui/core" xlink:title="core">
+<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="561.74,-331 460.57,-331 456.57,-327 456.57,-277 557.74,-277 561.74,-281 561.74,-331"/>
+<polyline fill="none" stroke="black" points="557.74,-327 456.57,-327"/>
+<polyline fill="none" stroke="black" points="557.74,-327 557.74,-277"/>
+<polyline fill="none" stroke="black" points="557.74,-327 561.74,-331"/>
+<text xml:space="preserve" text-anchor="start" x="464.57" y="-297.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">@lingui/core</text>
 </a>
 </g>
 </g>
 <!-- node_modules/@lingui/react -->
 <g id="node4" class="node">
 <title>node_modules/@lingui/react</title>
-<g id="a_node4"><a xlink:title="react">
-<path fill="#ffffcc" stroke="black" d="M551.96,-71C551.96,-71 466.34,-71 466.34,-71 460.34,-71 454.34,-65 454.34,-59 454.34,-59 454.34,-29 454.34,-29 454.34,-23 460.34,-17 466.34,-17 466.34,-17 551.96,-17 551.96,-17 557.96,-17 563.96,-23 563.96,-29 563.96,-29 563.96,-59 563.96,-59 563.96,-65 557.96,-71 551.96,-71"/>
-<text xml:space="preserve" text-anchor="start" x="462.34" y="-37.6" font-family="Helvetica,sans-Serif" font-size="16.00">@lingui/react</text>
+<g id="a_node4"><a xlink:href="https://www.npmjs.com/package/@lingui/react" xlink:title="react">
+<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="563.96,-71 458.34,-71 454.34,-67 454.34,-17 559.96,-17 563.96,-21 563.96,-71"/>
+<polyline fill="none" stroke="black" points="559.96,-67 454.34,-67"/>
+<polyline fill="none" stroke="black" points="559.96,-67 559.96,-17"/>
+<polyline fill="none" stroke="black" points="559.96,-67 563.96,-71"/>
+<text xml:space="preserve" text-anchor="start" x="462.34" y="-37.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">@lingui/react</text>
 </a>
 </g>
 </g>
 <!-- node_modules/@tanstack/react&#45;form -->
 <g id="node5" class="node">
 <title>node_modules/@tanstack/react&#45;form</title>
-<g id="a_node5"><a xlink:href="https://www.npmjs.com/package/@tanstack/react-form" xlink:title="@tanstack+react&#45;form@1.33.5_@tanstack+react&#45;start@1.169.3_esbuild@0.28.2_react&#45;dom@19.3_0f32ecb1aef5c3ab2f5baedcedbad3ee">
+<g id="a_node5"><a xlink:href="https://www.npmjs.com/package/@tanstack/react-form" xlink:title="react&#45;form">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="1470.12,-331 1304.95,-331 1300.95,-327 1300.95,-277 1466.12,-277 1470.12,-281 1470.12,-331"/>
 <polyline fill="none" stroke="black" points="1466.12,-327 1300.95,-327"/>
 <polyline fill="none" stroke="black" points="1466.12,-327 1466.12,-277"/>
@@ -116,7 +122,7 @@
 <!-- node_modules/@testing&#45;library/react -->
 <g id="node6" class="node">
 <title>node_modules/@testing&#45;library/react</title>
-<g id="a_node6"><a xlink:href="https://www.npmjs.com/package/@testing-library/react" xlink:title="@testing&#45;library+react@16.3.3_@testing&#45;library+dom@10.4.2_@types+react&#45;dom@19.3.0_@type_caf0c89dcd807677af52e2a43e70eff8">
+<g id="a_node6"><a xlink:href="https://www.npmjs.com/package/@testing-library/react" xlink:title="react">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="593.3,-136 429.01,-136 425.01,-132 425.01,-82 589.3,-82 593.3,-86 593.3,-136"/>
 <polyline fill="none" stroke="black" points="589.3,-132 425.01,-132"/>
 <polyline fill="none" stroke="black" points="589.3,-132 589.3,-82"/>
@@ -128,7 +134,7 @@
 <!-- node_modules/react -->
 <g id="node7" class="node">
 <title>node_modules/react</title>
-<g id="a_node7"><a xlink:href="https://www.npmjs.com/package/react" xlink:title="react@19.3.1">
+<g id="a_node7"><a xlink:href="https://www.npmjs.com/package/react" xlink:title="react">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="1222.55,-331 1172.55,-331 1168.55,-327 1168.55,-277 1218.55,-277 1222.55,-281 1222.55,-331"/>
 <polyline fill="none" stroke="black" points="1218.55,-327 1168.55,-327"/>
 <polyline fill="none" stroke="black" points="1218.55,-327 1218.55,-277"/>
@@ -140,7 +146,7 @@
 <!-- node_modules/vitest -->
 <g id="node8" class="node">
 <title>node_modules/vitest</title>
-<g id="a_node8"><a xlink:href="https://www.npmjs.com/package/vitest" xlink:title="vitest@5.0.5_@types+node@26.6.5_jsdom@30.1.3_@noble+hashes@1.8.0__msw@3.0.3_@types+node_9237f06bb841adf479588d39d6da595f">
+<g id="a_node8"><a xlink:href="https://www.npmjs.com/package/vitest" xlink:title="vitest">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="536.15,-266 486.15,-266 482.15,-262 482.15,-212 532.15,-212 536.15,-216 536.15,-266"/>
 <polyline fill="none" stroke="black" points="532.15,-262 482.15,-262"/>
 <polyline fill="none" stroke="black" points="532.15,-262 532.15,-212"/>
@@ -152,7 +158,7 @@
 <!-- node_modules/zod -->
 <g id="node9" class="node">
 <title>node_modules/zod</title>
-<g id="a_node9"><a xlink:href="https://www.npmjs.com/package/zod" xlink:title="zod@4.6.7">
+<g id="a_node9"><a xlink:href="https://www.npmjs.com/package/zod" xlink:title="zod">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="536.15,-201 486.15,-201 482.15,-197 482.15,-147 532.15,-147 536.15,-151 536.15,-201"/>
 <polyline fill="none" stroke="black" points="532.15,-197 482.15,-197"/>
 <polyline fill="none" stroke="black" points="532.15,-197 532.15,-147"/>
@@ -173,20 +179,20 @@
 <!-- src/components/controls/submit&#45;button.spec.tsx&#45;&gt;@bitcart/core -->
 <g id="edge2" class="edge">
 <title>src/components/controls/submit&#45;button.spec.tsx&#45;&gt;@bitcart/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M273.02,-452.37C293.74,-532.84 353.01,-763 353.01,-763 353.01,-763 417.01,-1272 417.01,-1272 417.01,-1272 438.53,-1279.32 460.66,-1286.85"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="479.48,-1293.25 457.65,-1295.33 472.16,-1291.29 460.39,-1287.28 460.55,-1286.81 460.71,-1286.34 472.48,-1290.34 463.45,-1278.29 479.48,-1293.25"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M273.02,-452.37C293.74,-532.84 353.01,-763 353.01,-763 353.01,-763 417.01,-1272 417.01,-1272 417.01,-1272 439.43,-1279.63 462.03,-1287.31"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="480.64,-1293.64 458.8,-1295.72 472.32,-1290.81 461.7,-1287.2 461.7,-1287.2 461.7,-1287.2 472.32,-1290.81 464.6,-1278.68 480.64,-1293.64"/>
 </g>
 <!-- src/components/controls/submit&#45;button.spec.tsx&#45;&gt;node_modules/@lingui/core -->
 <g id="edge3" class="edge">
 <title>src/components/controls/submit&#45;button.spec.tsx&#45;&gt;node_modules/@lingui/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M320.93,-397.54C355.11,-380.46 399.44,-358.31 436.39,-339.86"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="454.14,-330.99 440.27,-347.98 447.6,-334.82 436.47,-340.37 436.25,-339.93 436.02,-339.48 447.15,-333.92 432.22,-331.88 454.14,-330.99"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M320.93,-397.54C355.43,-380.3 400.27,-357.9 437.41,-339.34"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="455.23,-330.44 441.36,-347.43 447.37,-334.37 437.34,-339.38 437.34,-339.38 437.34,-339.38 447.37,-334.37 433.31,-331.33 455.23,-330.44"/>
 </g>
 <!-- src/components/controls/submit&#45;button.spec.tsx&#45;&gt;node_modules/@lingui/react -->
 <g id="edge4" class="edge">
 <title>src/components/controls/submit&#45;button.spec.tsx&#45;&gt;node_modules/@lingui/react</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M277.82,-397.69C313.43,-315.66 417.01,-77 417.01,-77 417.01,-77 423.49,-74.65 432.99,-71.21"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="451.79,-64.41 436.05,-79.68 444.85,-67.45 433.15,-71.69 432.98,-71.22 432.81,-70.75 444.51,-66.51 429.92,-62.75 451.79,-64.41"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M277.82,-397.69C313.43,-315.66 417.01,-77 417.01,-77 417.01,-77 424.17,-74.41 434.47,-70.68"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="452.93,-63.99 437.19,-79.26 444.68,-66.98 434.13,-70.8 434.13,-70.8 434.13,-70.8 444.68,-66.98 431.06,-62.34 452.93,-63.99"/>
 </g>
 <!-- src/components/controls/submit&#45;button.spec.tsx&#45;&gt;node_modules/@testing&#45;library/react -->
 <g id="edge5" class="edge">
@@ -254,8 +260,8 @@
 <!-- src/components/controls/submit&#45;button.tsx&#45;&gt;@bitcart/ui&#45;kit -->
 <g id="edge10" class="edge">
 <title>src/components/controls/submit&#45;button.tsx&#45;&gt;@bitcart/ui&#45;kit</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M1048.89,-452.27C1072.24,-471.18 1099.16,-493 1099.16,-493 1099.16,-493 1167.96,-1077.19 1188.7,-1253.33"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="1191.04,-1273.17 1179.76,-1254.36 1189.66,-1265.71 1188.2,-1253.36 1188.7,-1253.3 1189.2,-1253.24 1190.65,-1265.6 1197.64,-1252.25 1191.04,-1273.17"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M1048.89,-452.27C1072.24,-471.18 1099.16,-493 1099.16,-493 1099.16,-493 1168.31,-1080.18 1188.86,-1254.67"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="1191.18,-1274.38 1179.91,-1255.57 1190.16,-1265.65 1188.84,-1254.51 1188.84,-1254.51 1188.84,-1254.51 1190.16,-1265.65 1197.78,-1253.46 1191.18,-1274.38"/>
 </g>
 <!-- src/components/controls/submit&#45;button.tsx&#45;&gt;node_modules/@tanstack/react&#45;form -->
 <g id="edge11" class="edge">
@@ -302,8 +308,8 @@
 <!-- src/components/fields/select.tsx&#45;&gt;@bitcart/ui&#45;kit -->
 <g id="edge14" class="edge">
 <title>src/components/fields/select.tsx&#45;&gt;@bitcart/ui&#45;kit</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M1022.83,-687.22C1050.38,-786.02 1145.36,-1126.59 1180.95,-1254.2"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="1186.31,-1273.43 1172.27,-1256.58 1183.79,-1266.28 1180.45,-1254.3 1180.94,-1254.16 1181.42,-1254.03 1184.76,-1266.01 1189.6,-1251.75 1186.31,-1273.43"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M1022.83,-687.22C1050.47,-786.32 1145.95,-1128.72 1181.28,-1255.39"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="1186.64,-1274.6 1172.59,-1257.75 1184.28,-1266.14 1181.26,-1255.34 1181.26,-1255.34 1181.26,-1255.34 1184.28,-1266.14 1189.93,-1252.92 1186.64,-1274.6"/>
 </g>
 <!-- src/components/fields/select.tsx&#45;&gt;node_modules/react -->
 <g id="edge15" class="edge">
@@ -329,8 +335,8 @@
 <!-- src/components/fields/text.tsx&#45;&gt;@bitcart/ui&#45;kit -->
 <g id="edge17" class="edge">
 <title>src/components/fields/text.tsx&#45;&gt;@bitcart/ui&#45;kit</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M1038.62,-557.3C1063.45,-586.3 1099.16,-628 1099.16,-628 1099.16,-628 1165.55,-1097.81 1187.56,-1253.53"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="1190.36,-1273.29 1178.65,-1254.75 1188.8,-1265.87 1187.06,-1253.56 1187.56,-1253.49 1188.05,-1253.42 1189.79,-1265.73 1196.47,-1252.23 1190.36,-1273.29"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M1038.62,-557.3C1063.45,-586.3 1099.16,-628 1099.16,-628 1099.16,-628 1165.97,-1100.71 1187.77,-1254.96"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="1190.53,-1274.5 1178.82,-1255.95 1189.3,-1265.8 1187.73,-1254.69 1187.73,-1254.69 1187.73,-1254.69 1189.3,-1265.8 1196.64,-1253.43 1190.53,-1274.5"/>
 </g>
 <!-- src/components/fields/text.tsx&#45;&gt;node_modules/react -->
 <g id="edge18" class="edge">
@@ -356,8 +362,8 @@
 <!-- src/components/fields/textarea.tsx&#45;&gt;@bitcart/ui&#45;kit -->
 <g id="edge20" class="edge">
 <title>src/components/fields/textarea.tsx&#45;&gt;@bitcart/ui&#45;kit</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M1022.16,-622.32C1049.12,-728.75 1147.32,-1116.52 1182.18,-1254.14"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="1187.06,-1273.4 1173.42,-1256.22 1184.72,-1266.19 1181.66,-1254.13 1182.15,-1254.01 1182.63,-1253.89 1185.69,-1265.94 1190.87,-1251.8 1187.06,-1273.4"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M1022.16,-622.32C1049.2,-729.08 1147.93,-1118.92 1182.5,-1255.41"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="1187.36,-1274.58 1173.72,-1257.4 1185.2,-1266.07 1182.45,-1255.19 1182.45,-1255.19 1182.45,-1255.19 1185.2,-1266.07 1191.17,-1252.98 1187.36,-1274.58"/>
 </g>
 <!-- src/components/fields/textarea.tsx&#45;&gt;node_modules/react -->
 <g id="edge21" class="edge">
@@ -497,8 +503,8 @@
 <!-- src/i18n/index.ts&#45;&gt;@bitcart/core -->
 <g id="edge36" class="edge">
 <title>src/i18n/index.ts&#45;&gt;@bitcart/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M300.87,-945.27C325.09,-964.18 353.01,-986 353.01,-986 353.01,-986 417.01,-1272 417.01,-1272 417.01,-1272 438.53,-1279.32 460.66,-1286.85"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="479.48,-1293.25 457.65,-1295.33 472.16,-1291.29 460.39,-1287.28 460.55,-1286.81 460.71,-1286.34 472.48,-1290.34 463.45,-1278.29 479.48,-1293.25"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M300.87,-945.27C325.09,-964.18 353.01,-986 353.01,-986 353.01,-986 417.01,-1272 417.01,-1272 417.01,-1272 439.43,-1279.63 462.03,-1287.31"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="480.64,-1293.64 458.8,-1295.72 472.32,-1290.81 461.7,-1287.2 461.7,-1287.2 461.7,-1287.2 472.32,-1290.81 464.6,-1278.68 480.64,-1293.64"/>
 </g>
 <!-- src/i18n/index.ts&#45;&gt;src/i18n/_generated -->
 <g id="edge35" class="edge">
@@ -548,8 +554,8 @@
 <!-- src/validation/l10n.ts&#45;&gt;@bitcart/core -->
 <g id="edge39" class="edge">
 <title>src/validation/l10n.ts&#45;&gt;@bitcart/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M290.24,-1128.47C332.93,-1176.81 417.01,-1272 417.01,-1272 417.01,-1272 438.53,-1279.32 460.66,-1286.85"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="479.48,-1293.25 457.65,-1295.33 472.16,-1291.29 460.39,-1287.28 460.55,-1286.81 460.71,-1286.34 472.48,-1290.34 463.45,-1278.29 479.48,-1293.25"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M290.24,-1128.47C332.93,-1176.81 417.01,-1272 417.01,-1272 417.01,-1272 439.43,-1279.63 462.03,-1287.31"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="480.64,-1293.64 458.8,-1295.72 472.32,-1290.81 461.7,-1287.2 461.7,-1287.2 461.7,-1287.2 472.32,-1290.81 464.6,-1278.68 480.64,-1293.64"/>
 </g>
 <!-- src/validation/l10n.ts&#45;&gt;node_modules/@lingui/core -->
 <g id="edge40" class="edge">

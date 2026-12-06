@@ -1,8 +1,7 @@
 //* Originally ported from: https://coss.com/ui
 
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 import { ScrollArea } from "./scroll-area"
 

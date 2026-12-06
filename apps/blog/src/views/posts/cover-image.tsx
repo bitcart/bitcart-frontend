@@ -1,5 +1,5 @@
 import { BitcartWordmarkIcon } from "@bitcart/ui-kit/icons"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 import { getResponsiveImage } from "#/common/content/media"
 import type { PostSummary } from "#/common/content/posts"

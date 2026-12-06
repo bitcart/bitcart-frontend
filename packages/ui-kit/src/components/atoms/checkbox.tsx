@@ -1,9 +1,8 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { CheckIcon } from "lucide-react"
-
-import { cn } from "@/utils"
 
 export type CheckboxProps = CheckboxPrimitive.Root.Props & {}
 

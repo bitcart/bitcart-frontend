@@ -1,11 +1,11 @@
 import { getLocaleDisplayName, type LocaleId, type PseudoLocaleId } from "@bitcart/core/i18n"
 import { LOCALE_SELECTOR_TRIGGER_TESTID } from "@bitcart/qa"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { Globe } from "lucide-react"
 import { useCallback } from "react"
 
 import { useLayoutContext } from "@/hooks"
-import { cn } from "@/utils"
 
 import { Button, type ButtonProps } from "../atoms/button"
 import {

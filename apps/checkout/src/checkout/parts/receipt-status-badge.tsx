@@ -1,6 +1,6 @@
 import type { ClassName } from "@bitcart/core/types"
 import { Badge } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react"
 
 import { useCheckout } from "../hooks"

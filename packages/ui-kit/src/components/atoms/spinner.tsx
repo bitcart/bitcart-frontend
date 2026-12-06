@@ -1,10 +1,10 @@
 //* Originally ported from: https://coss.com/ui
 
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon } from "lucide-react"
 
 import type { LucideIconProps } from "@/types"
-import { cn } from "@/utils"
 
 export const Spinner: React.FC<LucideIconProps> = ({ className, ...props }) => {
   const { t } = useLingui()

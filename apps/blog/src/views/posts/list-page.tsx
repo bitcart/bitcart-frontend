@@ -1,5 +1,5 @@
 import { Button, ScrollArea } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { Plural, useLingui } from "@lingui/react/macro"
 import { RssIcon } from "lucide-react"
 import { useMemo } from "react"

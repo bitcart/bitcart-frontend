@@ -1,8 +1,7 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export type AvatarProps = AvatarPrimitive.Root.Props & {
   size?: "default" | "sm" | "lg"

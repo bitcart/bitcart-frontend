@@ -1,7 +1,7 @@
 import type { ClassName } from "@bitcart/core/types"
 import { BitcartWordmarkIcon } from "@bitcart/ui-kit/icons"
 import type { BasicThemeMode } from "@bitcart/ui-kit/types"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 import { useCheckout } from "../hooks"
 import type { CheckoutLogo } from "../model"

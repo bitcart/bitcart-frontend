@@ -1,10 +1,9 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { useCopyStatus } from "@bitcart/hooks"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, CopyIcon } from "lucide-react"
-
-import { cn } from "@/utils"
 
 import { Button, type ButtonProps } from "../atoms/button"
 

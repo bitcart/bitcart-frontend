@@ -2,8 +2,7 @@
 
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 import { DrawerContent } from "../atoms/drawer"
 import { ScrollArea } from "./scroll-area"

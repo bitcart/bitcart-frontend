@@ -1,10 +1,9 @@
 //* Originally ported from: https://ui.shadcn.com
 
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { type VariantProps } from "class-variance-authority"
 import { useMemo } from "react"
-
-import { cn } from "@/utils"
 
 import { fieldVariants } from "./field-variants"
 import { Label } from "./label"

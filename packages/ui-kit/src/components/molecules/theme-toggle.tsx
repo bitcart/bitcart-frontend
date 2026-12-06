@@ -5,13 +5,14 @@ import {
   UI_THEME_ICON_LIGHT_TESTID,
   UI_THEME_ICON_SYSTEM_TESTID,
 } from "@bitcart/qa"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { Loader, Monitor, Moon, Sun } from "lucide-react"
 import { useCallback, useMemo } from "react"
 
 import { useTheme } from "@/hooks"
 import type { ThemeMode } from "@/types"
-import { cn, isThemeMode } from "@/utils"
+import { isThemeMode } from "@/utils"
 
 import { Button, type ButtonProps } from "../atoms/button"
 

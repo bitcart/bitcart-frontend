@@ -1,7 +1,7 @@
 import type { HttpHref } from "@bitcart/core/navigation"
 import { useCountdown } from "@bitcart/hooks"
 import { Button } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { useEffect, useEffectEvent, useRef } from "react"
 

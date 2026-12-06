@@ -1,9 +1,8 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { type VariantProps } from "class-variance-authority"
-
-import { cn } from "@/utils"
 
 import { buttonVariants } from "./button-variants"
 

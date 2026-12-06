@@ -1,5 +1,5 @@
 import { CHECKOUT_SENDER_ADDRESS_TESTID } from "@bitcart/qa"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 
 import { useCheckout } from "../hooks"

@@ -1,4 +1,4 @@
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 import { ExtensionSlot } from "../runtime/slot"
 import { CheckoutControls } from "./controls"

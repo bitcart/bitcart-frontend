@@ -1,6 +1,6 @@
 //* Originally ported from: https://coss.com/ui
 
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 import { AutocompleteList, type AutocompleteListProps } from "./autocomplete-list"
 

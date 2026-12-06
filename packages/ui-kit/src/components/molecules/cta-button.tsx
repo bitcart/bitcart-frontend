@@ -1,5 +1,6 @@
+import { cn } from "@bitcart/unocss-kit/utils"
+
 import type { ActionDescriptor } from "@/types"
-import { cn } from "@/utils"
 
 import { Button } from "../atoms/button"
 import { LinkButton } from "../atoms/link-button"

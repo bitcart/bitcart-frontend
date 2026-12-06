@@ -1,5 +1,5 @@
 import { CHECKOUT_METHOD_HINT_TESTID } from "@bitcart/qa"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { InfoIcon } from "lucide-react"
 
 import { useCheckout } from "../hooks"

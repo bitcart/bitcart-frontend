@@ -1,9 +1,8 @@
 //* Originally ported from: https://coss.com/ui
 
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { ChevronsUpDownIcon, XIcon } from "lucide-react"
-
-import { cn } from "@/utils"
 
 import { AutocompleteTrigger } from "../atoms/autocomplete"
 import { Input } from "../atoms/input"

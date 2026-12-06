@@ -1,10 +1,11 @@
 import { NAVBAR_TESTID, NAV_DROPDOWN_CONTENT_TESTID, NAV_DROPDOWN_TOGGLE_TESTID } from "@bitcart/qa"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { MoreHorizontal } from "lucide-react"
 import { useCallback, useMemo } from "react"
 
 import { useCurrentBreakpoint, useLayoutContext } from "@/hooks"
-import { cn, getTargetBlankA11yHint } from "@/utils"
+import { getTargetBlankA11yHint } from "@/utils"
 
 import { Button } from "../atoms/button"
 import {

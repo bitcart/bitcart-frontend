@@ -1,10 +1,9 @@
 //* Originally ported from: https://coss.com/ui
 
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { type VariantProps } from "class-variance-authority"
 import { createContext, use } from "react"
-
-import { cn } from "@/utils"
 
 import { Toggle, type ToggleProps } from "../atoms/toggle"
 import { type toggleVariants } from "../atoms/toggle-variants"

@@ -1,8 +1,7 @@
 //* Originally ported from: https://coss.com/ui
 
+import { cn } from "@bitcart/unocss-kit/utils"
 import { SearchIcon } from "lucide-react"
-
-import { cn } from "@/utils"
 
 import { AutocompleteInput, type AutocompleteInputProps } from "./autocomplete-input"
 

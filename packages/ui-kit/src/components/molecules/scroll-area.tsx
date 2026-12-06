@@ -1,8 +1,7 @@
 //* Originally ported from: https://coss.com/ui
 
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export type ScrollBarProps = ScrollAreaPrimitive.Scrollbar.Props & {}
 

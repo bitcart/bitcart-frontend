@@ -5,12 +5,13 @@ import {
   type InternalHref,
   type MailtoHref,
 } from "@bitcart/core/navigation"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react"
 import { type VariantProps } from "class-variance-authority"
 import { createElement } from "react"
 
 import { useLayoutContext } from "@/hooks"
-import { cn, getTargetBlankA11yHint } from "@/utils"
+import { getTargetBlankA11yHint } from "@/utils"
 
 import { buttonVariants } from "./button-variants"
 

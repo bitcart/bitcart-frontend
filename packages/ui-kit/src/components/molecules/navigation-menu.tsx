@@ -1,9 +1,8 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { ChevronDownIcon } from "lucide-react"
-
-import { cn } from "@/utils"
 
 import { NavigationMenuPositioner } from "../atoms/navigation-menu"
 import { navigationMenuTriggerStyle } from "./navigation-menu-styles"

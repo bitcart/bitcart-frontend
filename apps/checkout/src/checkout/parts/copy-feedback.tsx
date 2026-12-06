@@ -1,5 +1,5 @@
 import type { CopyOutcome } from "@bitcart/hooks"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, CopyIcon } from "lucide-react"
 

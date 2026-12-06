@@ -1,9 +1,8 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { XIcon } from "lucide-react"
-
-import { cn } from "@/utils"
 
 import { DialogOverlay, DialogPortal } from "../atoms/dialog"
 

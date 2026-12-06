@@ -1,8 +1,7 @@
+import { cn } from "@bitcart/unocss-kit/utils"
 import type { IconComponentProps } from "@web3icons/react"
 import { WalletIcon } from "lucide-react"
 import { createElement, Suspense, use, type ComponentType } from "react"
-
-import { cn } from "@/utils"
 
 type WalletLogoComponent = ComponentType<IconComponentProps>
 

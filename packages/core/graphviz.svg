@@ -67,16 +67,19 @@
 <!-- node_modules/@plausible&#45;analytics/tracker -->
 <g id="node1" class="node">
 <title>node_modules/@plausible&#45;analytics/tracker</title>
-<g id="a_node1"><a xlink:title="tracker">
-<path fill="#ffffcc" stroke="black" d="M551.93,-70C551.93,-70 359.61,-70 359.61,-70 353.61,-70 347.61,-64 347.61,-58 347.61,-58 347.61,-28 347.61,-28 347.61,-22 353.61,-16 359.61,-16 359.61,-16 551.93,-16 551.93,-16 557.93,-16 563.93,-22 563.93,-28 563.93,-28 563.93,-58 563.93,-58 563.93,-64 557.93,-70 551.93,-70"/>
-<text xml:space="preserve" text-anchor="start" x="355.61" y="-36.6" font-family="Helvetica,sans-Serif" font-size="16.00">@plausible&#45;analytics/tracker</text>
+<g id="a_node1"><a xlink:href="https://www.npmjs.com/package/@plausible-analytics/tracker" xlink:title="tracker">
+<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="563.93,-70 351.61,-70 347.61,-66 347.61,-16 559.93,-16 563.93,-20 563.93,-70"/>
+<polyline fill="none" stroke="black" points="559.93,-66 347.61,-66"/>
+<polyline fill="none" stroke="black" points="559.93,-66 559.93,-16"/>
+<polyline fill="none" stroke="black" points="559.93,-66 563.93,-70"/>
+<text xml:space="preserve" text-anchor="start" x="355.61" y="-36.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">@plausible&#45;analytics/tracker</text>
 </a>
 </g>
 </g>
 <!-- node_modules/@testing&#45;library/user&#45;event -->
 <g id="node2" class="node">
 <title>node_modules/@testing&#45;library/user&#45;event</title>
-<g id="a_node2"><a xlink:href="https://www.npmjs.com/package/@testing-library/user-event" xlink:title="@testing&#45;library+user&#45;event@14.6.8_@testing&#45;library+dom@10.4.2">
+<g id="a_node2"><a xlink:href="https://www.npmjs.com/package/@testing-library/user-event" xlink:title="user&#45;event">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="844.24,-70 639.93,-70 635.93,-66 635.93,-16 840.24,-16 844.24,-20 844.24,-70"/>
 <polyline fill="none" stroke="black" points="840.24,-66 635.93,-66"/>
 <polyline fill="none" stroke="black" points="840.24,-66 840.24,-16"/>
@@ -88,7 +91,7 @@
 <!-- node_modules/culori -->
 <g id="node3" class="node">
 <title>node_modules/culori</title>
-<g id="a_node3"><a xlink:href="https://www.npmjs.com/package/culori" xlink:title="culori@4.0.2">
+<g id="a_node3"><a xlink:href="https://www.npmjs.com/package/culori" xlink:title="culori">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="482.89,-135 432.65,-135 428.65,-131 428.65,-81 478.89,-81 482.89,-85 482.89,-135"/>
 <polyline fill="none" stroke="black" points="478.89,-131 428.65,-131"/>
 <polyline fill="none" stroke="black" points="478.89,-131 478.89,-81"/>
@@ -100,7 +103,7 @@
 <!-- node_modules/remeda -->
 <g id="node4" class="node">
 <title>node_modules/remeda</title>
-<g id="a_node4"><a xlink:href="https://www.npmjs.com/package/remeda" xlink:title="remeda@2.52.0">
+<g id="a_node4"><a xlink:href="https://www.npmjs.com/package/remeda" xlink:title="remeda">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="1002.05,-135 935.8,-135 931.8,-131 931.8,-81 998.05,-81 1002.05,-85 1002.05,-135"/>
 <polyline fill="none" stroke="black" points="998.05,-131 931.8,-131"/>
 <polyline fill="none" stroke="black" points="998.05,-131 998.05,-81"/>
@@ -112,7 +115,7 @@
 <!-- node_modules/vitest -->
 <g id="node5" class="node">
 <title>node_modules/vitest</title>
-<g id="a_node5"><a xlink:href="https://www.npmjs.com/package/vitest" xlink:title="vitest@5.0.5_@types+node@26.6.5_jsdom@30.1.3_@noble+hashes@1.8.0__msw@3.0.3_@types+node_9237f06bb841adf479588d39d6da595f">
+<g id="a_node5"><a xlink:href="https://www.npmjs.com/package/vitest" xlink:title="vitest">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="767.09,-135 717.09,-135 713.09,-131 713.09,-81 763.09,-81 767.09,-85 767.09,-135"/>
 <polyline fill="none" stroke="black" points="763.09,-131 713.09,-131"/>
 <polyline fill="none" stroke="black" points="763.09,-131 763.09,-81"/>
@@ -124,7 +127,7 @@
 <!-- node_modules/zod -->
 <g id="node6" class="node">
 <title>node_modules/zod</title>
-<g id="a_node6"><a xlink:href="https://www.npmjs.com/package/zod" xlink:title="zod@4.6.7">
+<g id="a_node6"><a xlink:href="https://www.npmjs.com/package/zod" xlink:title="zod">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="993.93,-70 943.93,-70 939.93,-66 939.93,-16 989.93,-16 993.93,-20 993.93,-70"/>
 <polyline fill="none" stroke="black" points="989.93,-66 939.93,-66"/>
 <polyline fill="none" stroke="black" points="989.93,-66 989.93,-16"/>
@@ -874,8 +877,8 @@
 <!-- src/telemetry/effects.ts&#45;&gt;node_modules/@plausible&#45;analytics/tracker -->
 <g id="edge61" class="edge">
 <title>src/telemetry/effects.ts&#45;&gt;node_modules/@plausible&#45;analytics/tracker</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M255.97,-193.73C279.05,-161.24 316.46,-108.58 341.15,-83.83"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="356.94,-71.94 346.37,-91.16 351.2,-76.89 341.26,-84.37 340.96,-83.97 340.66,-83.57 350.6,-76.09 335.55,-76.78 356.94,-71.94"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M255.97,-193.73C279.29,-160.91 317.22,-107.52 341.89,-83.09"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="357.91,-71.2 347.21,-90.35 350.86,-76.44 341.85,-83.12 341.85,-83.12 341.85,-83.12 350.86,-76.44 336.48,-75.9 357.91,-71.2"/>
 </g>
 <!-- src/telemetry/index.ts -->
 <g id="node49" class="node">

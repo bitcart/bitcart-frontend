@@ -12,7 +12,7 @@
   "iconLibrary": "lucide",
   "aliases": {
     "components": "@/components",
-    "utils": "@/utils",
+    "utils": "@bitcart/unocss-kit/utils",
     "ui": "@/components/atoms"
   },
   "registries": {

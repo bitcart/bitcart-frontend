@@ -2,7 +2,7 @@ import type { ClassName } from "@bitcart/core/types"
 import { formatDateTime } from "@bitcart/core/utils"
 import { CHECKOUT_RECEIPT_TESTID } from "@bitcart/qa"
 import { LinkButton } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 
 import {

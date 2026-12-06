@@ -1,8 +1,7 @@
 //* Originally ported from: https://coss.com/ui
 
 import { Dialog as CommandDialogPrimitive } from "@base-ui/react/dialog"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 import { CommandDialogBackdrop, CommandDialogPortal, CommandDialogViewport } from "../atoms/command"
 

@@ -4,7 +4,7 @@ import { defineConfig } from "unocss"
 export default defineConfig({
   cli: {
     entry: {
-      patterns: ["src/**/*.{ts,tsx}", "../../packages/ui-kit/src/**/*.{ts,tsx}"],
+      patterns: ["src/**/*.tsx", "../../packages/ui-kit/src/**/*.tsx"],
       outFile: "src/pages/uno.generated.css",
     },
   },

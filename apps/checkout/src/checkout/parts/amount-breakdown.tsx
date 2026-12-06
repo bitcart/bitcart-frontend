@@ -1,6 +1,6 @@
 import { CHECKOUT_AMOUNT_BREAKDOWN_TESTID } from "@bitcart/qa"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
 

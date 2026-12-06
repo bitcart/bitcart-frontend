@@ -9,7 +9,7 @@ import {
   LinkButton,
 } from "@bitcart/ui-kit/components"
 import type { IconComponent } from "@bitcart/ui-kit/types"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, ClockIcon, RotateCcwIcon, XIcon, ZapIcon } from "lucide-react"
 import { useEffect, useRef } from "react"

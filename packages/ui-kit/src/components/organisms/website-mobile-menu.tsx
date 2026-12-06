@@ -4,13 +4,13 @@ import {
   MOBILE_MENU_TOGGLE_TESTID,
   UI_THEME_MOBILE_TOGGLE_TESTID,
 } from "@bitcart/qa"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { Loader, Menu } from "lucide-react"
 import React, { useCallback, useMemo, useRef, useState } from "react"
 import { isEmptyish } from "remeda"
 
 import { useArrowKeyNavigation, useCurrentBreakpoint, useLayoutContext } from "@/hooks"
-import { cn } from "@/utils"
 
 import { Button } from "../atoms/button"
 import {

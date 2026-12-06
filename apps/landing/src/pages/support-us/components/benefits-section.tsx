@@ -1,4 +1,4 @@
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { Trans } from "@lingui/react/macro"
 
 export type BenefitsSectionProps = {

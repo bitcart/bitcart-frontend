@@ -1,6 +1,6 @@
 //* Originally ported from: https://ui.shadcn.com
 
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export type LabelProps = React.ComponentProps<"label"> & {}
 

@@ -4,7 +4,7 @@ import { getDocumentHead, getFontPreloadLink } from "@bitcart/tanstack-start-kit
 import { Link, useClientRoute } from "@bitcart/tanstack-start-kit/navigation"
 import { LayoutContainer, Toaster } from "@bitcart/ui-kit/components"
 import { LayoutContextProvider, ThemeProvider } from "@bitcart/ui-kit/providers"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import interLatinFont from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url"
 import { i18n as globalI18n } from "@lingui/core"
 import { useLingui } from "@lingui/react"

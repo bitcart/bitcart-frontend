@@ -58,6 +58,12 @@ const NEW_WALK: TypeWalk = { expanded: new Set(), keysElsewhere: false, namedEls
 
 type ValueKind = "object" | "array" | "function" | "string" | "number" | "boolean"
 
+/**
+ * Values taken by the class type in `mayHold`: strings and values of a kind unknown in the file
+ * for `"string"`, every value for `"any"`.
+ */
+type ClassTypeKinds = "string" | "any"
+
 //* Kinds of the values held by primitive types, `null` for types holding none of the kinds told
 //* by `getValueKind`.
 const PRIMITIVE_KINDS: Partial<Record<ESTree.TSType["type"], ValueKind | null>> = {
@@ -585,30 +591,41 @@ export const createClassValueVisitor = (
    * or the literal value of `value` rules `type` out, or where `value` is an object literal
    * lacking a required property of an object type or holding a property ruled out by its declared
    * type. Either branch of a conditional or logical expression may stand for the value. The class
-   * type takes every value, letting a value of another kind reach it and get reported.
+   * type takes the values admitted by `classTypeKinds`.
    */
   function mayHold(
     type: ESTree.TSType,
     node: ESTree.Node,
+    classTypeKinds: ClassTypeKinds,
     expanded: ReadonlySet<ESTree.Node> = new Set(),
   ): boolean {
     const value = unwrapTsExpression(node)
     const kind = getValueKind(value)
 
     if (value.type === "ConditionalExpression") {
-      return [value.consequent, value.alternate].some((branch) => mayHold(type, branch, expanded))
+      return [value.consequent, value.alternate].some((branch) =>
+        mayHold(type, branch, classTypeKinds, expanded),
+      )
     } else if (value.type === "LogicalExpression") {
-      return [value.left, value.right].some((operand) => mayHold(type, operand, expanded))
+      return [value.left, value.right].some((operand) =>
+        mayHold(type, operand, classTypeKinds, expanded),
+      )
     } else if (type.type === "TSUnionType") {
-      return type.types.some((member) => mayHold(member, value, expanded))
+      return type.types.some((member) => mayHold(member, value, classTypeKinds, expanded))
     } else if (type.type === "TSIntersectionType") {
-      return type.types.every((member) => mayHold(member, value, expanded))
+      return type.types.every((member) => mayHold(member, value, classTypeKinds, expanded))
     } else if (type.type === "TSTypeOperator" && type.operator === "readonly") {
-      return mayHold(type.typeAnnotation, value, expanded)
+      return mayHold(type.typeAnnotation, value, classTypeKinds, expanded)
     } else if (type.type === "TSTypeReference" && type.typeName.type === "Identifier") {
-      return mayHoldReferenced(type.typeName, type.typeArguments?.params ?? [], value, expanded)
+      return mayHoldReferenced(
+        type.typeName,
+        type.typeArguments?.params ?? [],
+        value,
+        classTypeKinds,
+        expanded,
+      )
     } else if (type.type === "TSTypeLiteral") {
-      return mayHoldMembers(type.members, value)
+      return mayHoldMembers(type.members, value, classTypeKinds)
     } else if (type.type === "TSMappedType") {
       return kind === undefined || kind === "object"
     } else if (type.type === "TSArrayType" || type.type === "TSTupleType") {
@@ -639,30 +656,39 @@ export const createClassValueVisitor = (
     typeName: ESTree.IdentifierReference,
     [first]: ESTree.TSType[],
     value: ESTree.Node,
+    classTypeKinds: ClassTypeKinds,
     expanded: ReadonlySet<ESTree.Node>,
   ): boolean {
     const resolved = resolveTypeName(typeName, expanded)
     const isGlobal = resolved === undefined
     const kind = getValueKind(value)
 
-    if (resolved?.kind === "alias") {
+    if (resolved?.kind === "classType") {
+      return classTypeKinds === "any" || kind === undefined || kind === "string"
+    } else if (resolved?.kind === "alias") {
       const { declaration } = resolved
 
       return (
         expanded.has(declaration) ||
-        mayHold(declaration.typeAnnotation, value, new Set(expanded).add(declaration))
+        mayHold(
+          declaration.typeAnnotation,
+          value,
+          classTypeKinds,
+          new Set(expanded).add(declaration),
+        )
       )
     } else if (resolved?.kind === "interface") {
       return mayHoldMembers(
         resolved.declarations.flatMap(({ body }) => body.body),
         value,
+        classTypeKinds,
       )
     } else if (isGlobal && typeName.name === "Record") {
       return kind === undefined || kind === "object"
     } else if (isGlobal && ["Array", "ReadonlyArray"].includes(typeName.name)) {
       return kind === undefined || kind === "array"
     } else if (isGlobal && ["NonNullable", "Readonly"].includes(typeName.name) && first) {
-      return mayHold(first, value, expanded)
+      return mayHold(first, value, classTypeKinds, expanded)
     } else return true
   }
 
@@ -670,9 +696,14 @@ export const createClassValueVisitor = (
    * Tells whether a value of an object type with `members` may be `value`: an object literal
    * setting every required property declared in `members`, unless a spread or a computed key may
    * set it, to a value its declared type may hold, a function where `members` declare a call or
-   * construct signature, or a value of a kind unknown in the file.
+   * construct signature, or a value of a kind unknown in the file. The class type takes the values
+   * admitted by `classTypeKinds`.
    */
-  function mayHoldMembers(members: ESTree.TSSignature[], value: ESTree.Node): boolean {
+  function mayHoldMembers(
+    members: ESTree.TSSignature[],
+    value: ESTree.Node,
+    classTypeKinds: ClassTypeKinds,
+  ): boolean {
     const kind = getValueKind(value)
 
     if (value.type === "ObjectExpression") {
@@ -695,7 +726,7 @@ export const createClassValueVisitor = (
         if (member.type !== "TSPropertySignature" || name === undefined) {
           return true
         } else if (propertyValue && member.typeAnnotation) {
-          return mayHold(member.typeAnnotation.typeAnnotation, propertyValue)
+          return mayHold(member.typeAnnotation.typeAnnotation, propertyValue, classTypeKinds)
         } else return propertyValues.has(name) || member.optional || setsUnknownKeys
       })
     } else if (kind === "function") {
@@ -779,14 +810,27 @@ export const createClassValueVisitor = (
 
   /**
    * Adds the class strings selected through every member of `type`, a union, able to hold
-   * `value`, as `mayHold` tells it, each member read apart. A value outside every member is left
-   * untouched, as are the parts of a value held by several members unless all of them select
+   * `value`, as `mayHold` tells it, each member read apart. The class type takes strings and
+   * values of a kind unknown in the file, and every value where no member takes `value` otherwise,
+   * letting a value of another kind reach it and get reported. A value outside every member is
+   * left untouched, as are the parts of a value held by several members unless all of them select
    * those parts. Nullish members are skipped: a nullish value carries none of the class strings.
    */
   function addUnionValue({ types }: ESTree.TSUnionType, value: ESTree.Node, walk: TypeWalk): void {
-    const selections = types
-      .filter((member) => !isNullishType(member) && mayHold(member, value, walk.expanded))
-      .map((member) => selectApart(() => addTypedValue(member, value, walk)))
+    const members = types.filter((member) => !isNullishType(member))
+
+    const stringHolders = members.filter((member) =>
+      mayHold(member, value, "string", walk.expanded),
+    )
+
+    const holders =
+      stringHolders.length > 0
+        ? stringHolders
+        : members.filter((member) => mayHold(member, value, "any", walk.expanded))
+
+    const selections = holders.map((member) =>
+      selectApart(() => addTypedValue(member, value, walk)),
+    )
 
     addShared(
       selections.map(({ classStrings }) => classStrings),

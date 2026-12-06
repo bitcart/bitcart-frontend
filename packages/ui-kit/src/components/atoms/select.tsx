@@ -1,9 +1,8 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Select as SelectPrimitive } from "@base-ui/react/select"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
-
-import { cn } from "@/utils"
 
 export type SelectProps<
   Value,

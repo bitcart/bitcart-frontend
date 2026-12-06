@@ -1,9 +1,8 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
-
-import { cn } from "@/utils"
 
 import { DropdownMenuBackdrop } from "../atoms/dropdown-menu"
 

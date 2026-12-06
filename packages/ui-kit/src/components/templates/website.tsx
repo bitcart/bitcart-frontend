@@ -1,10 +1,10 @@
 import type { LocaleId, PseudoLocaleId } from "@bitcart/core/i18n"
 import { useIsClient } from "@bitcart/hooks"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 
 import { useCurrentBreakpoint, useSoftKeyboardTracker } from "@/hooks"
 import { LayoutContextProvider, ThemeProvider, type LayoutContextProviderProps } from "@/providers"
-import { cn } from "@/utils"
 
 import { FloatingActionButton } from "../atoms/floating-action-button"
 import { LayoutContainer } from "../atoms/layout-container"

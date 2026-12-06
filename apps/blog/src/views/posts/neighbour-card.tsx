@@ -1,6 +1,6 @@
 import { Link } from "@bitcart/tanstack-start-kit/navigation"
 import { Card } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 

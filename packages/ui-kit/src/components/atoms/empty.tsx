@@ -1,8 +1,7 @@
 //* Originally ported from: https://ui.shadcn.com
 
+import { cn } from "@bitcart/unocss-kit/utils"
 import { cva, type VariantProps } from "class-variance-authority"
-
-import { cn } from "@/utils"
 
 export type EmptyProps = React.ComponentProps<"div"> & {}
 

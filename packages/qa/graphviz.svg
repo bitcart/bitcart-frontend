@@ -72,7 +72,7 @@
 <!-- @bitcart/core -->
 <g id="node1" class="node">
 <title>@bitcart/core</title>
-<g id="a_node1"><a xlink:title="core">
+<g id="a_node1"><a xlink:href="https://www.npmjs.com/package/@bitcart/core" xlink:title="core">
 <polygon fill="#ffffcc" stroke="black" points="998.44,-1341 948.44,-1341 944.44,-1337 944.44,-1287 994.44,-1287 998.44,-1291 998.44,-1341"/>
 <polyline fill="none" stroke="black" points="994.44,-1337 944.44,-1337"/>
 <polyline fill="none" stroke="black" points="994.44,-1337 994.44,-1287"/>
@@ -93,7 +93,7 @@
 <!-- node_modules/@playwright/test -->
 <g id="node3" class="node">
 <title>node_modules/@playwright/test</title>
-<g id="a_node3"><a xlink:href="https://www.npmjs.com/package/@playwright/test" xlink:title="@playwright+test@1.64.1">
+<g id="a_node3"><a xlink:href="https://www.npmjs.com/package/@playwright/test" xlink:title="test">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="1038.7,-70 908.19,-70 904.19,-66 904.19,-16 1034.7,-16 1038.7,-20 1038.7,-70"/>
 <polyline fill="none" stroke="black" points="1034.7,-66 904.19,-66"/>
 <polyline fill="none" stroke="black" points="1034.7,-66 1034.7,-16"/>
@@ -105,7 +105,7 @@
 <!-- node_modules/remeda -->
 <g id="node4" class="node">
 <title>node_modules/remeda</title>
-<g id="a_node4"><a xlink:href="https://www.npmjs.com/package/remeda" xlink:title="remeda@2.52.0">
+<g id="a_node4"><a xlink:href="https://www.npmjs.com/package/remeda" xlink:title="remeda">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="1557.91,-200 1491.66,-200 1487.66,-196 1487.66,-146 1553.91,-146 1557.91,-150 1557.91,-200"/>
 <polyline fill="none" stroke="black" points="1553.91,-196 1487.66,-196"/>
 <polyline fill="none" stroke="black" points="1553.91,-196 1553.91,-146"/>
@@ -468,8 +468,8 @@
 <!-- src/e2e/test&#45;templates/i18n.ts&#45;&gt;@bitcart/core -->
 <g id="edge15" class="edge">
 <title>src/e2e/test&#45;templates/i18n.ts&#45;&gt;@bitcart/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M417.03,-646.42C444.44,-696.35 499.68,-797 499.68,-797 499.68,-797 555.68,-1238 555.68,-1238 555.68,-1238 813.21,-1285.19 922.41,-1305.2"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="941.78,-1308.75 920.49,-1314 934.26,-1307.88 922.02,-1305.64 922.11,-1305.14 922.2,-1304.65 934.44,-1306.89 923.73,-1296.29 941.78,-1308.75"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M417.03,-646.42C444.44,-696.35 499.68,-797 499.68,-797 499.68,-797 555.68,-1238 555.68,-1238 555.68,-1238 814.83,-1285.49 923.44,-1305.39"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="942.98,-1308.97 921.69,-1314.22 934.35,-1307.39 923.31,-1305.36 923.31,-1305.36 923.31,-1305.36 934.35,-1307.39 924.93,-1296.51 942.98,-1308.97"/>
 </g>
 <!-- src/e2e/test&#45;templates/i18n.ts&#45;&gt;node_modules/@playwright/test -->
 <g id="edge16" class="edge">
@@ -690,8 +690,8 @@
 <!-- src/unit/test&#45;templates/colors.ts&#45;&gt;@bitcart/core -->
 <g id="edge50" class="edge">
 <title>src/unit/test&#45;templates/colors.ts&#45;&gt;@bitcart/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M793.44,-1104.19C827.55,-1144.62 892.01,-1221.03 933.01,-1269.63"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="945.9,-1284.9 926.12,-1275.42 940.64,-1279.45 932.62,-1269.94 933,-1269.62 933.38,-1269.29 941.4,-1278.8 939.88,-1263.81 945.9,-1284.9"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M793.44,-1104.19C827.77,-1144.88 892.86,-1222.04 933.82,-1270.59"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="946.68,-1285.83 926.91,-1276.35 941.02,-1279.12 933.78,-1270.55 933.78,-1270.55 933.78,-1270.55 941.02,-1279.12 940.66,-1264.74 946.68,-1285.83"/>
 </g>
 <!-- src/unit/test&#45;templates/colors.ts&#45;&gt;node_modules/fs -->
 <g id="edge51" class="edge">

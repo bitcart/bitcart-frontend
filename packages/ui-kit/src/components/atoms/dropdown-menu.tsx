@@ -1,8 +1,7 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export type DropdownMenuProps = MenuPrimitive.Root.Props & {}
 

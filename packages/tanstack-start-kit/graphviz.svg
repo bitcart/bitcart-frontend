@@ -11,8 +11,8 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-1220 688.39,-1220 688.39,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_@bitcart</title>
-<path fill="#ffffff" stroke="black" stroke-width="2" d="M551.16,-331C551.16,-331 607.66,-331 607.66,-331 613.66,-331 619.66,-337 619.66,-343 619.66,-343 619.66,-481 619.66,-481 619.66,-487 613.66,-493 607.66,-493 607.66,-493 551.16,-493 551.16,-493 545.16,-493 539.16,-487 539.16,-481 539.16,-481 539.16,-343 539.16,-343 539.16,-337 545.16,-331 551.16,-331"/>
-<text xml:space="preserve" text-anchor="start" x="547.16" y="-475.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">@bitcart</text>
+<path fill="#ffffff" stroke="black" stroke-width="2" d="M551.16,-246C551.16,-246 607.66,-246 607.66,-246 613.66,-246 619.66,-252 619.66,-258 619.66,-258 619.66,-396 619.66,-396 619.66,-402 613.66,-408 607.66,-408 607.66,-408 551.16,-408 551.16,-408 545.16,-408 539.16,-402 539.16,-396 539.16,-396 539.16,-258 539.16,-258 539.16,-252 545.16,-246 551.16,-246"/>
+<text xml:space="preserve" text-anchor="start" x="547.16" y="-390.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">@bitcart</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_node_modules</title>
@@ -26,18 +26,18 @@
 </g>
 <g id="clust4" class="cluster">
 <title>cluster_src/errors</title>
-<path fill="#ffffff" stroke="black" stroke-width="2" d="M82.26,-776C82.26,-776 380.51,-776 380.51,-776 386.51,-776 392.51,-782 392.51,-788 392.51,-788 392.51,-861 392.51,-861 392.51,-867 386.51,-873 380.51,-873 380.51,-873 82.26,-873 82.26,-873 76.26,-873 70.26,-867 70.26,-861 70.26,-861 70.26,-788 70.26,-788 70.26,-782 76.26,-776 82.26,-776"/>
-<text xml:space="preserve" text-anchor="start" x="208.26" y="-855.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">errors</text>
+<path fill="#ffffff" stroke="black" stroke-width="2" d="M82.26,-436C82.26,-436 380.51,-436 380.51,-436 386.51,-436 392.51,-442 392.51,-448 392.51,-448 392.51,-521 392.51,-521 392.51,-527 386.51,-533 380.51,-533 380.51,-533 82.26,-533 82.26,-533 76.26,-533 70.26,-527 70.26,-521 70.26,-521 70.26,-448 70.26,-448 70.26,-442 76.26,-436 82.26,-436"/>
+<text xml:space="preserve" text-anchor="start" x="208.26" y="-515.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">errors</text>
 </g>
 <g id="clust5" class="cluster">
 <title>cluster_src/fumadocs</title>
-<path fill="#ffffff" stroke="black" stroke-width="2" d="M28,-331C28,-331 413.42,-331 413.42,-331 419.42,-331 425.42,-337 425.42,-343 425.42,-343 425.42,-481 425.42,-481 425.42,-487 419.42,-493 413.42,-493 413.42,-493 28,-493 28,-493 22,-493 16,-487 16,-481 16,-481 16,-343 16,-343 16,-337 22,-331 28,-331"/>
-<text xml:space="preserve" text-anchor="start" x="182.93" y="-475.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">fumadocs</text>
+<path fill="#ffffff" stroke="black" stroke-width="2" d="M28,-711C28,-711 413.42,-711 413.42,-711 419.42,-711 425.42,-717 425.42,-723 425.42,-723 425.42,-861 425.42,-861 425.42,-867 419.42,-873 413.42,-873 413.42,-873 28,-873 28,-873 22,-873 16,-867 16,-861 16,-861 16,-723 16,-723 16,-717 22,-711 28,-711"/>
+<text xml:space="preserve" text-anchor="start" x="182.93" y="-855.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">fumadocs</text>
 </g>
 <g id="clust6" class="cluster">
 <title>cluster_src/i18n</title>
-<path fill="#ffffff" stroke="black" stroke-width="2" d="M48.46,-606C48.46,-606 392.96,-606 392.96,-606 398.96,-606 404.96,-612 404.96,-618 404.96,-618 404.96,-756 404.96,-756 404.96,-762 398.96,-768 392.96,-768 392.96,-768 48.46,-768 48.46,-768 42.46,-768 36.46,-762 36.46,-756 36.46,-756 36.46,-618 36.46,-618 36.46,-612 42.46,-606 48.46,-606"/>
-<text xml:space="preserve" text-anchor="start" x="204.7" y="-750.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">i18n</text>
+<path fill="#ffffff" stroke="black" stroke-width="2" d="M48.46,-541C48.46,-541 392.96,-541 392.96,-541 398.96,-541 404.96,-547 404.96,-553 404.96,-553 404.96,-691 404.96,-691 404.96,-697 398.96,-703 392.96,-703 392.96,-703 48.46,-703 48.46,-703 42.46,-703 36.46,-697 36.46,-691 36.46,-691 36.46,-553 36.46,-553 36.46,-547 42.46,-541 48.46,-541"/>
+<text xml:space="preserve" text-anchor="start" x="204.7" y="-685.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">i18n</text>
 </g>
 <g id="clust7" class="cluster">
 <title>cluster_src/metadata</title>
@@ -56,73 +56,85 @@
 </g>
 <g id="clust10" class="cluster">
 <title>cluster_src/telemetry</title>
-<path fill="#ffffff" stroke="black" stroke-width="2" d="M82.26,-501C82.26,-501 380.51,-501 380.51,-501 386.51,-501 392.51,-507 392.51,-513 392.51,-513 392.51,-586 392.51,-586 392.51,-592 386.51,-598 380.51,-598 380.51,-598 82.26,-598 82.26,-598 76.26,-598 70.26,-592 70.26,-586 70.26,-586 70.26,-513 70.26,-513 70.26,-507 76.26,-501 82.26,-501"/>
-<text xml:space="preserve" text-anchor="start" x="195.81" y="-580.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">telemetry</text>
+<path fill="#ffffff" stroke="black" stroke-width="2" d="M82.26,-331C82.26,-331 380.51,-331 380.51,-331 386.51,-331 392.51,-337 392.51,-343 392.51,-343 392.51,-416 392.51,-416 392.51,-422 386.51,-428 380.51,-428 380.51,-428 82.26,-428 82.26,-428 76.26,-428 70.26,-422 70.26,-416 70.26,-416 70.26,-343 70.26,-343 70.26,-337 76.26,-331 82.26,-331"/>
+<text xml:space="preserve" text-anchor="start" x="195.81" y="-410.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16.00">telemetry</text>
 </g>
 <!-- @bitcart/core -->
 <g id="node1" class="node">
 <title>@bitcart/core</title>
-<g id="a_node1"><a xlink:title="core">
-<polygon fill="#ffffcc" stroke="black" points="605.91,-393 555.91,-393 551.91,-389 551.91,-339 601.91,-339 605.91,-343 605.91,-393"/>
-<polyline fill="none" stroke="black" points="601.91,-389 551.91,-389"/>
-<polyline fill="none" stroke="black" points="601.91,-389 601.91,-339"/>
-<polyline fill="none" stroke="black" points="601.91,-389 605.91,-393"/>
-<text xml:space="preserve" text-anchor="start" x="563.34" y="-359.6" font-family="Helvetica,sans-Serif" font-size="16.00">core</text>
+<g id="a_node1"><a xlink:href="https://www.npmjs.com/package/@bitcart/core" xlink:title="core">
+<polygon fill="#ffffcc" stroke="black" points="605.91,-308 555.91,-308 551.91,-304 551.91,-254 601.91,-254 605.91,-258 605.91,-308"/>
+<polyline fill="none" stroke="black" points="601.91,-304 551.91,-304"/>
+<polyline fill="none" stroke="black" points="601.91,-304 601.91,-254"/>
+<polyline fill="none" stroke="black" points="601.91,-304 605.91,-308"/>
+<text xml:space="preserve" text-anchor="start" x="563.34" y="-274.6" font-family="Helvetica,sans-Serif" font-size="16.00">core</text>
 </a>
 </g>
 </g>
 <!-- @bitcart/hooks -->
 <g id="node2" class="node">
 <title>@bitcart/hooks</title>
-<g id="a_node2"><a xlink:title="hooks">
-<path fill="#ffffcc" stroke="black" d="M596.25,-458C596.25,-458 561.56,-458 561.56,-458 555.56,-458 549.56,-452 549.56,-446 549.56,-446 549.56,-416 549.56,-416 549.56,-410 555.56,-404 561.56,-404 561.56,-404 596.25,-404 596.25,-404 602.25,-404 608.25,-410 608.25,-416 608.25,-416 608.25,-446 608.25,-446 608.25,-452 602.25,-458 596.25,-458"/>
-<text xml:space="preserve" text-anchor="start" x="557.56" y="-424.6" font-family="Helvetica,sans-Serif" font-size="16.00">hooks</text>
+<g id="a_node2"><a xlink:href="https://www.npmjs.com/package/@bitcart/hooks" xlink:title="hooks">
+<polygon fill="#ffffcc" stroke="black" points="608.25,-373 553.56,-373 549.56,-369 549.56,-319 604.25,-319 608.25,-323 608.25,-373"/>
+<polyline fill="none" stroke="black" points="604.25,-369 549.56,-369"/>
+<polyline fill="none" stroke="black" points="604.25,-369 604.25,-319"/>
+<polyline fill="none" stroke="black" points="604.25,-369 608.25,-373"/>
+<text xml:space="preserve" text-anchor="start" x="557.56" y="-339.6" font-family="Helvetica,sans-Serif" font-size="16.00">hooks</text>
 </a>
 </g>
 </g>
 <!-- node_modules/@lingui/core -->
 <g id="node3" class="node">
 <title>node_modules/@lingui/core</title>
-<g id="a_node3"><a xlink:title="core">
-<path fill="#ffffcc" stroke="black" d="M387.3,-1043C387.3,-1043 306.13,-1043 306.13,-1043 300.13,-1043 294.13,-1037 294.13,-1031 294.13,-1031 294.13,-1001 294.13,-1001 294.13,-995 300.13,-989 306.13,-989 306.13,-989 387.3,-989 387.3,-989 393.3,-989 399.3,-995 399.3,-1001 399.3,-1001 399.3,-1031 399.3,-1031 399.3,-1037 393.3,-1043 387.3,-1043"/>
-<text xml:space="preserve" text-anchor="start" x="302.13" y="-1009.6" font-family="Helvetica,sans-Serif" font-size="16.00">@lingui/core</text>
+<g id="a_node3"><a xlink:href="https://www.npmjs.com/package/@lingui/core" xlink:title="core">
+<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="399.3,-978 298.13,-978 294.13,-974 294.13,-924 395.3,-924 399.3,-928 399.3,-978"/>
+<polyline fill="none" stroke="black" points="395.3,-974 294.13,-974"/>
+<polyline fill="none" stroke="black" points="395.3,-974 395.3,-924"/>
+<polyline fill="none" stroke="black" points="395.3,-974 399.3,-978"/>
+<text xml:space="preserve" text-anchor="start" x="302.13" y="-944.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">@lingui/core</text>
 </a>
 </g>
 </g>
 <!-- node_modules/@lingui/react -->
 <g id="node4" class="node">
 <title>node_modules/@lingui/react</title>
-<g id="a_node4"><a xlink:title="react">
-<path fill="#ffffcc" stroke="black" d="M621.71,-1173C621.71,-1173 536.1,-1173 536.1,-1173 530.1,-1173 524.1,-1167 524.1,-1161 524.1,-1161 524.1,-1131 524.1,-1131 524.1,-1125 530.1,-1119 536.1,-1119 536.1,-1119 621.71,-1119 621.71,-1119 627.71,-1119 633.71,-1125 633.71,-1131 633.71,-1131 633.71,-1161 633.71,-1161 633.71,-1167 627.71,-1173 621.71,-1173"/>
-<text xml:space="preserve" text-anchor="start" x="532.1" y="-1139.6" font-family="Helvetica,sans-Serif" font-size="16.00">@lingui/react</text>
-</a>
-</g>
-</g>
-<!-- node_modules/fumadocs&#45;core -->
-<g id="node5" class="node">
-<title>node_modules/fumadocs&#45;core</title>
-<g id="a_node5"><a xlink:title="slugs">
-<path fill="#ffffcc" stroke="black" d="M627.82,-978C627.82,-978 530,-978 530,-978 524,-978 518,-972 518,-966 518,-966 518,-936 518,-936 518,-930 524,-924 530,-924 530,-924 627.82,-924 627.82,-924 633.82,-924 639.82,-930 639.82,-936 639.82,-936 639.82,-966 639.82,-966 639.82,-972 633.82,-978 627.82,-978"/>
-<text xml:space="preserve" text-anchor="start" x="526" y="-944.6" font-family="Helvetica,sans-Serif" font-size="16.00">fumadocs&#45;core</text>
+<g id="a_node4"><a xlink:href="https://www.npmjs.com/package/@lingui/react" xlink:title="react">
+<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="633.71,-1108 528.1,-1108 524.1,-1104 524.1,-1054 629.71,-1054 633.71,-1058 633.71,-1108"/>
+<polyline fill="none" stroke="black" points="629.71,-1104 524.1,-1104"/>
+<polyline fill="none" stroke="black" points="629.71,-1104 629.71,-1054"/>
+<polyline fill="none" stroke="black" points="629.71,-1104 633.71,-1108"/>
+<text xml:space="preserve" text-anchor="start" x="532.1" y="-1074.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">@lingui/react</text>
 </a>
 </g>
 </g>
 <!-- node_modules/@tanstack/react&#45;router -->
-<g id="node6" class="node">
+<g id="node5" class="node">
 <title>node_modules/@tanstack/react&#45;router</title>
-<g id="a_node6"><a xlink:href="https://www.npmjs.com/package/@tanstack/react-router" xlink:title="@tanstack+react&#45;router@1.170.45_react&#45;dom@19.3.1_react@19.3.1__react@19.3.1">
-<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="668.39,-1108 493.42,-1108 489.42,-1104 489.42,-1054 664.39,-1054 668.39,-1058 668.39,-1108"/>
-<polyline fill="none" stroke="black" points="664.39,-1104 489.42,-1104"/>
-<polyline fill="none" stroke="black" points="664.39,-1104 664.39,-1054"/>
-<polyline fill="none" stroke="black" points="664.39,-1104 668.39,-1108"/>
-<text xml:space="preserve" text-anchor="start" x="497.42" y="-1074.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">@tanstack/react&#45;router</text>
+<g id="a_node5"><a xlink:href="https://www.npmjs.com/package/@tanstack/react-router" xlink:title="react&#45;router">
+<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="668.39,-978 493.42,-978 489.42,-974 489.42,-924 664.39,-924 668.39,-928 668.39,-978"/>
+<polyline fill="none" stroke="black" points="664.39,-974 489.42,-974"/>
+<polyline fill="none" stroke="black" points="664.39,-974 664.39,-924"/>
+<polyline fill="none" stroke="black" points="664.39,-974 668.39,-978"/>
+<text xml:space="preserve" text-anchor="start" x="497.42" y="-944.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">@tanstack/react&#45;router</text>
+</a>
+</g>
+</g>
+<!-- node_modules/fumadocs&#45;core -->
+<g id="node6" class="node">
+<title>node_modules/fumadocs&#45;core</title>
+<g id="a_node6"><a xlink:href="https://www.npmjs.com/package/fumadocs-core" xlink:title="fumadocs&#45;core">
+<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="639.82,-1173 522,-1173 518,-1169 518,-1119 635.82,-1119 639.82,-1123 639.82,-1173"/>
+<polyline fill="none" stroke="black" points="635.82,-1169 518,-1169"/>
+<polyline fill="none" stroke="black" points="635.82,-1169 635.82,-1119"/>
+<polyline fill="none" stroke="black" points="635.82,-1169 639.82,-1173"/>
+<text xml:space="preserve" text-anchor="start" x="526" y="-1139.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">fumadocs&#45;core</text>
 </a>
 </g>
 </g>
 <!-- node_modules/react -->
 <g id="node7" class="node">
 <title>node_modules/react</title>
-<g id="a_node7"><a xlink:href="https://www.npmjs.com/package/react" xlink:title="react@19.3.1">
+<g id="a_node7"><a xlink:href="https://www.npmjs.com/package/react" xlink:title="react">
 <polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="605.91,-1043 555.91,-1043 551.91,-1039 551.91,-989 601.91,-989 605.91,-993 605.91,-1043"/>
 <polyline fill="none" stroke="black" points="601.91,-1039 551.91,-1039"/>
 <polyline fill="none" stroke="black" points="601.91,-1039 601.91,-989"/>
@@ -134,12 +146,12 @@
 <!-- node_modules/vitest -->
 <g id="node8" class="node">
 <title>node_modules/vitest</title>
-<g id="a_node8"><a xlink:href="https://www.npmjs.com/package/vitest" xlink:title="vitest@5.0.5_@types+node@26.6.5_jsdom@30.1.3_@noble+hashes@1.8.0__msw@3.0.3_@types+node_9237f06bb841adf479588d39d6da595f">
-<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="373.71,-978 323.71,-978 319.71,-974 319.71,-924 369.71,-924 373.71,-928 373.71,-978"/>
-<polyline fill="none" stroke="black" points="369.71,-974 319.71,-974"/>
-<polyline fill="none" stroke="black" points="369.71,-974 369.71,-924"/>
-<polyline fill="none" stroke="black" points="369.71,-974 373.71,-978"/>
-<text xml:space="preserve" text-anchor="start" x="328.04" y="-944.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">vitest</text>
+<g id="a_node8"><a xlink:href="https://www.npmjs.com/package/vitest" xlink:title="vitest">
+<polygon fill="#c40b0a" fill-opacity="0.101961" stroke="black" points="373.71,-1043 323.71,-1043 319.71,-1039 319.71,-989 369.71,-989 373.71,-993 373.71,-1043"/>
+<polyline fill="none" stroke="black" points="369.71,-1039 319.71,-1039"/>
+<polyline fill="none" stroke="black" points="369.71,-1039 369.71,-989"/>
+<polyline fill="none" stroke="black" points="369.71,-1039 373.71,-1043"/>
+<text xml:space="preserve" text-anchor="start" x="328.04" y="-1009.6" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#c40b0a">vitest</text>
 </a>
 </g>
 </g>
@@ -147,44 +159,44 @@
 <g id="node9" class="node">
 <title>src/errors/hooks.ts</title>
 <g id="a_node9"><a xlink:href="src/errors/hooks.ts" xlink:title="hooks.ts">
-<path fill="#ddfeff" stroke="black" d="M372.51,-838C372.51,-838 320.92,-838 320.92,-838 314.92,-838 308.92,-832 308.92,-826 308.92,-826 308.92,-796 308.92,-796 308.92,-790 314.92,-784 320.92,-784 320.92,-784 372.51,-784 372.51,-784 378.51,-784 384.51,-790 384.51,-796 384.51,-796 384.51,-826 384.51,-826 384.51,-832 378.51,-838 372.51,-838"/>
-<text xml:space="preserve" text-anchor="start" x="316.92" y="-804.6" font-family="Helvetica,sans-Serif" font-size="16.00">hooks.ts</text>
+<path fill="#ddfeff" stroke="black" d="M372.51,-498C372.51,-498 320.92,-498 320.92,-498 314.92,-498 308.92,-492 308.92,-486 308.92,-486 308.92,-456 308.92,-456 308.92,-450 314.92,-444 320.92,-444 320.92,-444 372.51,-444 372.51,-444 378.51,-444 384.51,-450 384.51,-456 384.51,-456 384.51,-486 384.51,-486 384.51,-492 378.51,-498 372.51,-498"/>
+<text xml:space="preserve" text-anchor="start" x="316.92" y="-464.6" font-family="Helvetica,sans-Serif" font-size="16.00">hooks.ts</text>
 </a>
 </g>
 </g>
 <!-- src/errors/hooks.ts&#45;&gt;node_modules/@tanstack/react&#45;router -->
 <g id="edge1" class="edge">
 <title>src/errors/hooks.ts&#45;&gt;node_modules/@tanstack/react&#45;router</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M370.46,-838.33C395.85,-868.85 433.42,-914 433.42,-914 433.42,-914 468.81,-999.31 489.69,-1036.6"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="501.38,-1052.6 482.32,-1041.76 496.2,-1045.51 489.58,-1036.45 489.58,-1036.45 489.58,-1036.45 496.2,-1045.51 496.85,-1031.14 501.38,-1052.6"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-498.27C405.93,-517.18 433.42,-539 433.42,-539 433.42,-539 523.43,-795.66 561.36,-903.83"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="567.91,-922.5 552.8,-906.6 565,-914.21 561.29,-903.63 561.29,-903.63 561.29,-903.63 565,-914.21 569.79,-900.65 567.91,-922.5"/>
 </g>
 <!-- src/errors/hooks.ts&#45;&gt;node_modules/react -->
 <g id="edge2" class="edge">
 <title>src/errors/hooks.ts&#45;&gt;node_modules/react</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M370.46,-838.33C395.85,-868.85 433.42,-914 433.42,-914 433.42,-914 489.42,-984 489.42,-984 489.42,-984 510.49,-991.62 532.07,-999.42"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-498.27C405.93,-517.18 433.42,-539 433.42,-539 433.42,-539 489.42,-984 489.42,-984 489.42,-984 510.49,-991.62 532.07,-999.42"/>
 <polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="550.69,-1006.16 528.82,-1007.82 542.43,-1003.17 531.88,-999.36 531.88,-999.36 531.88,-999.36 542.43,-1003.17 534.94,-990.89 550.69,-1006.16"/>
 </g>
 <!-- src/errors/index.ts -->
 <g id="node10" class="node">
 <title>src/errors/index.ts</title>
 <g id="a_node10"><a xlink:href="src/errors/index.ts" xlink:title="index.ts">
-<path fill="#ddfeff" stroke="black" d="M137.4,-838C137.4,-838 90.26,-838 90.26,-838 84.26,-838 78.26,-832 78.26,-826 78.26,-826 78.26,-796 78.26,-796 78.26,-790 84.26,-784 90.26,-784 90.26,-784 137.4,-784 137.4,-784 143.4,-784 149.4,-790 149.4,-796 149.4,-796 149.4,-826 149.4,-826 149.4,-832 143.4,-838 137.4,-838"/>
-<text xml:space="preserve" text-anchor="start" x="86.26" y="-804.6" font-family="Helvetica,sans-Serif" font-size="16.00">index.ts</text>
+<path fill="#ddfeff" stroke="black" d="M137.4,-498C137.4,-498 90.26,-498 90.26,-498 84.26,-498 78.26,-492 78.26,-486 78.26,-486 78.26,-456 78.26,-456 78.26,-450 84.26,-444 90.26,-444 90.26,-444 137.4,-444 137.4,-444 143.4,-444 149.4,-450 149.4,-456 149.4,-456 149.4,-486 149.4,-486 149.4,-492 143.4,-498 137.4,-498"/>
+<text xml:space="preserve" text-anchor="start" x="86.26" y="-464.6" font-family="Helvetica,sans-Serif" font-size="16.00">index.ts</text>
 </a>
 </g>
 </g>
 <!-- src/errors/index.ts&#45;&gt;src/errors/hooks.ts -->
 <g id="edge3" class="edge">
 <title>src/errors/index.ts&#45;&gt;src/errors/hooks.ts</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-811C186.42,-811 244.25,-811 287.62,-811"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="307.79,-818 287.79,-811 307.79,-804 307.79,-818"/>
+<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-471C186.42,-471 244.25,-471 287.62,-471"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="307.79,-478 287.79,-471 307.79,-464 307.79,-478"/>
 </g>
 <!-- src/fumadocs/index.ts -->
 <g id="node11" class="node">
 <title>src/fumadocs/index.ts</title>
 <g id="a_node11"><a xlink:href="src/fumadocs/index.ts" xlink:title="index.ts">
-<path fill="#ddfeff" stroke="black" d="M137.4,-393C137.4,-393 90.26,-393 90.26,-393 84.26,-393 78.26,-387 78.26,-381 78.26,-381 78.26,-351 78.26,-351 78.26,-345 84.26,-339 90.26,-339 90.26,-339 137.4,-339 137.4,-339 143.4,-339 149.4,-345 149.4,-351 149.4,-351 149.4,-381 149.4,-381 149.4,-387 143.4,-393 137.4,-393"/>
-<text xml:space="preserve" text-anchor="start" x="86.26" y="-359.6" font-family="Helvetica,sans-Serif" font-size="16.00">index.ts</text>
+<path fill="#ddfeff" stroke="black" d="M137.4,-773C137.4,-773 90.26,-773 90.26,-773 84.26,-773 78.26,-767 78.26,-761 78.26,-761 78.26,-731 78.26,-731 78.26,-725 84.26,-719 90.26,-719 90.26,-719 137.4,-719 137.4,-719 143.4,-719 149.4,-725 149.4,-731 149.4,-731 149.4,-761 149.4,-761 149.4,-767 143.4,-773 137.4,-773"/>
+<text xml:space="preserve" text-anchor="start" x="86.26" y="-739.6" font-family="Helvetica,sans-Serif" font-size="16.00">index.ts</text>
 </a>
 </g>
 </g>
@@ -192,139 +204,139 @@
 <g id="node12" class="node">
 <title>src/fumadocs/page&#45;preloader.ts</title>
 <g id="a_node12"><a xlink:href="src/fumadocs/page-preloader.ts" xlink:title="page&#45;preloader.ts">
-<path fill="#ddfeff" stroke="black" d="M405.42,-458C405.42,-458 288.01,-458 288.01,-458 282.01,-458 276.01,-452 276.01,-446 276.01,-446 276.01,-416 276.01,-416 276.01,-410 282.01,-404 288.01,-404 288.01,-404 405.42,-404 405.42,-404 411.42,-404 417.42,-410 417.42,-416 417.42,-416 417.42,-446 417.42,-446 417.42,-452 411.42,-458 405.42,-458"/>
-<text xml:space="preserve" text-anchor="start" x="284.01" y="-424.6" font-family="Helvetica,sans-Serif" font-size="16.00">page&#45;preloader.ts</text>
+<path fill="#ddfeff" stroke="black" d="M405.42,-838C405.42,-838 288.01,-838 288.01,-838 282.01,-838 276.01,-832 276.01,-826 276.01,-826 276.01,-796 276.01,-796 276.01,-790 282.01,-784 288.01,-784 288.01,-784 405.42,-784 405.42,-784 411.42,-784 417.42,-790 417.42,-796 417.42,-796 417.42,-826 417.42,-826 417.42,-832 411.42,-838 405.42,-838"/>
+<text xml:space="preserve" text-anchor="start" x="284.01" y="-804.6" font-family="Helvetica,sans-Serif" font-size="16.00">page&#45;preloader.ts</text>
 </a>
 </g>
 </g>
 <!-- src/fumadocs/index.ts&#45;&gt;src/fumadocs/page&#45;preloader.ts -->
 <g id="edge4" class="edge">
 <title>src/fumadocs/index.ts&#45;&gt;src/fumadocs/page&#45;preloader.ts</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-375.87C177.93,-383.76 218.52,-395.19 255.49,-405.6"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="272.97,-417.79 255.62,-405.64 276.77,-404.32 272.97,-417.79"/>
+<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-755.87C177.93,-763.76 218.52,-775.19 255.49,-785.6"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="272.97,-797.79 255.62,-785.64 276.77,-784.32 272.97,-797.79"/>
 </g>
 <!-- src/fumadocs/page&#45;preloader.ts&#45;&gt;node_modules/fumadocs&#45;core -->
 <g id="edge7" class="edge">
 <title>src/fumadocs/page&#45;preloader.ts&#45;&gt;node_modules/fumadocs&#45;core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M382.08,-458.27C405.93,-477.18 433.42,-499 433.42,-499 433.42,-499 525.11,-785.82 562.4,-902.5"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="568.45,-921.42 553.79,-905.11 565.67,-914.37 561.89,-902.52 562.36,-902.37 562.84,-902.22 566.62,-914.07 570.93,-899.63 568.45,-921.42"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M370.46,-838.33C395.85,-868.85 433.42,-914 433.42,-914 433.42,-914 489.42,-1114 489.42,-1114 489.42,-1114 492.8,-1115.22 498.23,-1117.19"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="516.76,-1123.89 494.89,-1125.55 508.5,-1120.9 497.95,-1117.08 497.95,-1117.08 497.95,-1117.08 508.5,-1120.9 501.01,-1108.62 516.76,-1123.89"/>
 </g>
 <!-- src/fumadocs/page&#45;preloader.spec.ts -->
 <g id="node13" class="node">
 <title>src/fumadocs/page&#45;preloader.spec.ts</title>
 <g id="a_node13"><a xlink:href="src/fumadocs/page-preloader.spec.ts" xlink:title="page&#45;preloader.spec.ts">
-<path fill="#ddfeff" stroke="black" d="M191.66,-458C191.66,-458 36,-458 36,-458 30,-458 24,-452 24,-446 24,-446 24,-416 24,-416 24,-410 30,-404 36,-404 36,-404 191.66,-404 191.66,-404 197.66,-404 203.66,-410 203.66,-416 203.66,-416 203.66,-446 203.66,-446 203.66,-452 197.66,-458 191.66,-458"/>
-<text xml:space="preserve" text-anchor="start" x="32" y="-424.6" font-family="Helvetica,sans-Serif" font-size="16.00">page&#45;preloader.spec.ts</text>
+<path fill="#ddfeff" stroke="black" d="M191.66,-838C191.66,-838 36,-838 36,-838 30,-838 24,-832 24,-826 24,-826 24,-796 24,-796 24,-790 30,-784 36,-784 36,-784 191.66,-784 191.66,-784 197.66,-784 203.66,-790 203.66,-796 203.66,-796 203.66,-826 203.66,-826 203.66,-832 197.66,-838 191.66,-838"/>
+<text xml:space="preserve" text-anchor="start" x="32" y="-804.6" font-family="Helvetica,sans-Serif" font-size="16.00">page&#45;preloader.spec.ts</text>
 </a>
 </g>
 </g>
 <!-- src/fumadocs/page&#45;preloader.spec.ts&#45;&gt;node_modules/vitest -->
 <g id="edge6" class="edge">
 <title>src/fumadocs/page&#45;preloader.spec.ts&#45;&gt;node_modules/vitest</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M150.7,-458.46C175.35,-477.33 203.66,-499 203.66,-499 203.66,-499 276.01,-875 276.01,-875 276.01,-875 290.56,-890.87 306.37,-908.1"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="319.73,-922.66 299.57,-914.01 313.79,-916.19 306.21,-907.93 306.21,-907.93 306.21,-907.93 313.79,-916.19 312.84,-901.84 319.73,-922.66"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M140.37,-838.41C185.82,-887.19 276.01,-984 276.01,-984 276.01,-984 286.92,-989.01 300.1,-995.06"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="318.25,-1003.39 296.32,-1003.23 310.27,-999.73 300.08,-995.05 300.08,-995.05 300.08,-995.05 310.27,-999.73 303.83,-986.87 318.25,-1003.39"/>
 </g>
 <!-- src/fumadocs/page&#45;preloader.spec.ts&#45;&gt;src/fumadocs/page&#45;preloader.ts -->
 <g id="edge5" class="edge">
 <title>src/fumadocs/page&#45;preloader.spec.ts&#45;&gt;src/fumadocs/page&#45;preloader.ts</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M204.09,-431C220.22,-431 237.07,-431 253.29,-431"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="273.22,-431 253.22,-440 265.65,-431.5 253.22,-431.5 253.22,-431 253.22,-430.5 265.65,-430.5 253.22,-422 273.22,-431"/>
+<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M204.09,-811C220.22,-811 237.07,-811 253.29,-811"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="273.22,-811 253.22,-820 265.65,-811.5 253.22,-811.5 253.22,-811 253.22,-810.5 265.65,-810.5 253.22,-802 273.22,-811"/>
 </g>
 <!-- src/i18n/activation.spec.ts -->
 <g id="node14" class="node">
 <title>src/i18n/activation.spec.ts</title>
 <g id="a_node14"><a xlink:href="src/i18n/activation.spec.ts" xlink:title="activation.spec.ts">
-<path fill="#ddfeff" stroke="black" d="M171.19,-733C171.19,-733 56.46,-733 56.46,-733 50.46,-733 44.46,-727 44.46,-721 44.46,-721 44.46,-691 44.46,-691 44.46,-685 50.46,-679 56.46,-679 56.46,-679 171.19,-679 171.19,-679 177.19,-679 183.19,-685 183.19,-691 183.19,-691 183.19,-721 183.19,-721 183.19,-727 177.19,-733 171.19,-733"/>
-<text xml:space="preserve" text-anchor="start" x="52.46" y="-699.6" font-family="Helvetica,sans-Serif" font-size="16.00">activation.spec.ts</text>
+<path fill="#ddfeff" stroke="black" d="M171.19,-668C171.19,-668 56.46,-668 56.46,-668 50.46,-668 44.46,-662 44.46,-656 44.46,-656 44.46,-626 44.46,-626 44.46,-620 50.46,-614 56.46,-614 56.46,-614 171.19,-614 171.19,-614 177.19,-614 183.19,-620 183.19,-626 183.19,-626 183.19,-656 183.19,-656 183.19,-662 177.19,-668 171.19,-668"/>
+<text xml:space="preserve" text-anchor="start" x="52.46" y="-634.6" font-family="Helvetica,sans-Serif" font-size="16.00">activation.spec.ts</text>
 </a>
 </g>
 </g>
 <!-- src/i18n/activation.spec.ts&#45;&gt;node_modules/@lingui/core -->
 <g id="edge9" class="edge">
 <title>src/i18n/activation.spec.ts&#45;&gt;node_modules/@lingui/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M150.7,-733.46C175.35,-752.33 203.66,-774 203.66,-774 203.66,-774 254.45,-921.43 281.48,-974.08"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="292.58,-990.23 273.83,-978.85 287.88,-984.28 280.84,-974.03 281.25,-973.75 281.66,-973.47 288.71,-983.72 288.67,-968.65 292.58,-990.23"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M150.7,-668.46C175.35,-687.33 203.66,-709 203.66,-709 203.66,-709 276.01,-875 276.01,-875 276.01,-875 290.56,-890.87 306.37,-908.1"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="319.73,-922.66 299.57,-914.01 313.79,-916.19 306.21,-907.93 306.21,-907.93 306.21,-907.93 313.79,-916.19 312.84,-901.84 319.73,-922.66"/>
 </g>
 <!-- src/i18n/activation.spec.ts&#45;&gt;node_modules/vitest -->
 <g id="edge10" class="edge">
 <title>src/i18n/activation.spec.ts&#45;&gt;node_modules/vitest</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M150.7,-733.46C175.35,-752.33 203.66,-774 203.66,-774 203.66,-774 276.01,-875 276.01,-875 276.01,-875 290.56,-890.87 306.37,-908.1"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="319.73,-922.66 299.57,-914.01 313.79,-916.19 306.21,-907.93 306.21,-907.93 306.21,-907.93 313.79,-916.19 312.84,-901.84 319.73,-922.66"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M150.7,-668.46C175.35,-687.33 203.66,-709 203.66,-709 203.66,-709 276.01,-984 276.01,-984 276.01,-984 286.92,-989.01 300.1,-995.06"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="318.25,-1003.39 296.32,-1003.23 310.27,-999.73 300.08,-995.05 300.08,-995.05 300.08,-995.05 310.27,-999.73 303.83,-986.87 318.25,-1003.39"/>
 </g>
 <!-- src/i18n/activation.ts -->
 <g id="node15" class="node">
 <title>src/i18n/activation.ts</title>
 <g id="a_node15"><a xlink:href="src/i18n/activation.ts" xlink:title="activation.ts">
-<path fill="#ddfeff" stroke="black" d="M384.96,-668C384.96,-668 308.47,-668 308.47,-668 302.47,-668 296.47,-662 296.47,-656 296.47,-656 296.47,-626 296.47,-626 296.47,-620 302.47,-614 308.47,-614 308.47,-614 384.96,-614 384.96,-614 390.96,-614 396.96,-620 396.96,-626 396.96,-626 396.96,-656 396.96,-656 396.96,-662 390.96,-668 384.96,-668"/>
-<text xml:space="preserve" text-anchor="start" x="304.47" y="-634.6" font-family="Helvetica,sans-Serif" font-size="16.00">activation.ts</text>
+<path fill="#ddfeff" stroke="black" d="M384.96,-603C384.96,-603 308.47,-603 308.47,-603 302.47,-603 296.47,-597 296.47,-591 296.47,-591 296.47,-561 296.47,-561 296.47,-555 302.47,-549 308.47,-549 308.47,-549 384.96,-549 384.96,-549 390.96,-549 396.96,-555 396.96,-561 396.96,-561 396.96,-591 396.96,-591 396.96,-597 390.96,-603 384.96,-603"/>
+<text xml:space="preserve" text-anchor="start" x="304.47" y="-569.6" font-family="Helvetica,sans-Serif" font-size="16.00">activation.ts</text>
 </a>
 </g>
 </g>
 <!-- src/i18n/activation.spec.ts&#45;&gt;src/i18n/activation.ts -->
 <g id="edge8" class="edge">
 <title>src/i18n/activation.spec.ts&#45;&gt;src/i18n/activation.ts</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M183.48,-686.67C212.29,-678.56 245.78,-669.13 274.83,-660.96"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="293.68,-655.65 276.87,-669.73 286.53,-658.18 274.56,-661.55 274.43,-661.07 274.29,-660.59 286.26,-657.22 271.99,-652.41 293.68,-655.65"/>
+<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M183.48,-621.67C212.29,-613.56 245.78,-604.13 274.83,-595.96"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="293.68,-590.65 276.87,-604.73 286.53,-593.18 274.56,-596.55 274.43,-596.07 274.29,-595.59 286.26,-592.22 271.99,-587.41 293.68,-590.65"/>
 </g>
 <!-- src/i18n/activation.ts&#45;&gt;@bitcart/core -->
 <g id="edge11" class="edge">
 <title>src/i18n/activation.ts&#45;&gt;@bitcart/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M397.07,-617.39C416.13,-608.27 433.42,-600 433.42,-600 433.42,-600 489.42,-399 489.42,-399 489.42,-399 509.85,-391.38 531.07,-383.47"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="549.55,-376.57 533.96,-392 542.64,-379.69 530.99,-384.03 530.81,-383.56 530.64,-383.09 542.29,-378.75 527.67,-375.13 549.55,-376.57"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M397.07,-552.39C416.13,-543.27 433.42,-535 433.42,-535 433.42,-535 489.42,-314 489.42,-314 489.42,-314 510.49,-306.14 532.07,-298.1"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="550.69,-291.15 535.1,-306.57 542.47,-294.22 531.96,-298.14 531.96,-298.14 531.96,-298.14 542.47,-294.22 528.81,-289.7 550.69,-291.15"/>
 </g>
 <!-- src/i18n/hooks.ts -->
 <g id="node16" class="node">
 <title>src/i18n/hooks.ts</title>
 <g id="a_node16"><a xlink:href="src/i18n/hooks.ts" xlink:title="hooks.ts">
-<path fill="#ddfeff" stroke="black" d="M372.51,-733C372.51,-733 320.92,-733 320.92,-733 314.92,-733 308.92,-727 308.92,-721 308.92,-721 308.92,-691 308.92,-691 308.92,-685 314.92,-679 320.92,-679 320.92,-679 372.51,-679 372.51,-679 378.51,-679 384.51,-685 384.51,-691 384.51,-691 384.51,-721 384.51,-721 384.51,-727 378.51,-733 372.51,-733"/>
-<text xml:space="preserve" text-anchor="start" x="316.92" y="-699.6" font-family="Helvetica,sans-Serif" font-size="16.00">hooks.ts</text>
+<path fill="#ddfeff" stroke="black" d="M372.51,-668C372.51,-668 320.92,-668 320.92,-668 314.92,-668 308.92,-662 308.92,-656 308.92,-656 308.92,-626 308.92,-626 308.92,-620 314.92,-614 320.92,-614 320.92,-614 372.51,-614 372.51,-614 378.51,-614 384.51,-620 384.51,-626 384.51,-626 384.51,-656 384.51,-656 384.51,-662 378.51,-668 372.51,-668"/>
+<text xml:space="preserve" text-anchor="start" x="316.92" y="-634.6" font-family="Helvetica,sans-Serif" font-size="16.00">hooks.ts</text>
 </a>
 </g>
 </g>
 <!-- src/i18n/hooks.ts&#45;&gt;@bitcart/hooks -->
 <g id="edge12" class="edge">
 <title>src/i18n/hooks.ts&#45;&gt;@bitcart/hooks</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M384.56,-692.24C407.79,-683.57 433.42,-674 433.42,-674 433.42,-674 508.31,-548.05 550.26,-477.5"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="560.37,-460.5 557.88,-482.29 556.93,-467.25 550.58,-477.94 550.15,-477.69 549.72,-477.43 556.07,-466.74 542.41,-473.09 560.37,-460.5"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M384.56,-627.24C407.79,-618.57 433.42,-609 433.42,-609 433.42,-609 511.5,-466.89 552.86,-391.59"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="562.4,-374.22 560.66,-396.09 558.17,-381.92 552.77,-391.75 552.77,-391.75 552.77,-391.75 558.17,-381.92 544.88,-387.42 562.4,-374.22"/>
 </g>
 <!-- src/i18n/hooks.ts&#45;&gt;node_modules/@lingui/react -->
 <g id="edge13" class="edge">
 <title>src/i18n/hooks.ts&#45;&gt;node_modules/@lingui/react</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M382.08,-733.27C405.93,-752.18 433.42,-774 433.42,-774 433.42,-774 489.42,-1114 489.42,-1114 489.42,-1114 494.73,-1115.92 502.76,-1118.82"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="521.34,-1125.54 499.47,-1127.2 514.06,-1123.44 502.36,-1119.21 502.53,-1118.74 502.7,-1118.27 514.4,-1122.5 505.59,-1110.28 521.34,-1125.54"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-668.27C405.93,-687.18 433.42,-709 433.42,-709 433.42,-709 489.42,-1049 489.42,-1049 489.42,-1049 495.17,-1051.08 503.74,-1054.18"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="522.49,-1060.96 500.62,-1062.62 514.23,-1057.97 503.68,-1054.16 503.68,-1054.16 503.68,-1054.16 514.23,-1057.97 506.74,-1045.69 522.49,-1060.96"/>
 </g>
 <!-- src/i18n/hooks.ts&#45;&gt;node_modules/@tanstack/react&#45;router -->
 <g id="edge14" class="edge">
 <title>src/i18n/hooks.ts&#45;&gt;node_modules/@tanstack/react&#45;router</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-733.27C405.93,-752.18 433.42,-774 433.42,-774 433.42,-774 473.66,-971.59 493.64,-1034.59"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="501.6,-1052.47 485.25,-1037.86 498.03,-1044.45 493.47,-1034.2 493.47,-1034.2 493.47,-1034.2 498.03,-1044.45 501.69,-1030.54 501.6,-1052.47"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-668.27C405.93,-687.18 433.42,-709 433.42,-709 433.42,-709 508.96,-835.51 550.8,-905.59"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="560.99,-922.66 543.01,-910.11 556.49,-915.12 550.74,-905.49 550.74,-905.49 550.74,-905.49 556.49,-915.12 558.46,-900.88 560.99,-922.66"/>
 </g>
 <!-- src/i18n/hooks.ts&#45;&gt;node_modules/react -->
 <g id="edge15" class="edge">
 <title>src/i18n/hooks.ts&#45;&gt;node_modules/react</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-733.27C405.93,-752.18 433.42,-774 433.42,-774 433.42,-774 489.42,-984 489.42,-984 489.42,-984 510.49,-991.62 532.07,-999.42"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-668.27C405.93,-687.18 433.42,-709 433.42,-709 433.42,-709 489.42,-984 489.42,-984 489.42,-984 510.49,-991.62 532.07,-999.42"/>
 <polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="550.69,-1006.16 528.82,-1007.82 542.43,-1003.17 531.88,-999.36 531.88,-999.36 531.88,-999.36 542.43,-1003.17 534.94,-990.89 550.69,-1006.16"/>
 </g>
 <!-- src/i18n/index.ts -->
 <g id="node17" class="node">
 <title>src/i18n/index.ts</title>
 <g id="a_node17"><a xlink:href="src/i18n/index.ts" xlink:title="index.ts">
-<path fill="#ddfeff" stroke="black" d="M137.4,-668C137.4,-668 90.26,-668 90.26,-668 84.26,-668 78.26,-662 78.26,-656 78.26,-656 78.26,-626 78.26,-626 78.26,-620 84.26,-614 90.26,-614 90.26,-614 137.4,-614 137.4,-614 143.4,-614 149.4,-620 149.4,-626 149.4,-626 149.4,-656 149.4,-656 149.4,-662 143.4,-668 137.4,-668"/>
-<text xml:space="preserve" text-anchor="start" x="86.26" y="-634.6" font-family="Helvetica,sans-Serif" font-size="16.00">index.ts</text>
+<path fill="#ddfeff" stroke="black" d="M137.4,-603C137.4,-603 90.26,-603 90.26,-603 84.26,-603 78.26,-597 78.26,-591 78.26,-591 78.26,-561 78.26,-561 78.26,-555 84.26,-549 90.26,-549 90.26,-549 137.4,-549 137.4,-549 143.4,-549 149.4,-555 149.4,-561 149.4,-561 149.4,-591 149.4,-591 149.4,-597 143.4,-603 137.4,-603"/>
+<text xml:space="preserve" text-anchor="start" x="86.26" y="-569.6" font-family="Helvetica,sans-Serif" font-size="16.00">index.ts</text>
 </a>
 </g>
 </g>
 <!-- src/i18n/index.ts&#45;&gt;src/i18n/activation.ts -->
 <g id="edge16" class="edge">
 <title>src/i18n/index.ts&#45;&gt;src/i18n/activation.ts</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-641C183.01,-641 233.65,-641 275.14,-641"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="295.16,-648 275.16,-641 295.16,-634 295.16,-648"/>
+<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-576C183.01,-576 233.65,-576 275.14,-576"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="295.16,-583 275.16,-576 295.16,-569 295.16,-583"/>
 </g>
 <!-- src/i18n/index.ts&#45;&gt;src/i18n/hooks.ts -->
 <g id="edge17" class="edge">
 <title>src/i18n/index.ts&#45;&gt;src/i18n/hooks.ts</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-650.87C186.67,-661.23 245.05,-677.66 288.51,-689.9"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="305.93,-702.07 288.57,-689.91 309.72,-688.59 305.93,-702.07"/>
+<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-585.87C186.67,-596.23 245.05,-612.66 288.51,-624.9"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="305.93,-637.07 288.57,-624.91 309.72,-623.59 305.93,-637.07"/>
 </g>
 <!-- src/metadata/head.ts -->
 <g id="node18" class="node">
@@ -338,8 +350,8 @@
 <!-- src/metadata/head.ts&#45;&gt;@bitcart/core -->
 <g id="edge18" class="edge">
 <title>src/metadata/head.ts&#45;&gt;@bitcart/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M378.66,-78.44C403.21,-100.21 433.42,-127 433.42,-127 433.42,-127 507.94,-250.27 549.95,-319.75"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="560.07,-336.5 542.02,-324.04 555.73,-330.28 549.3,-319.64 549.72,-319.38 550.15,-319.12 556.59,-329.77 557.43,-314.73 560.07,-336.5"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M378.66,-78.44C403.21,-100.21 433.42,-127 433.42,-127 433.42,-127 495.17,-192.82 537.93,-238.4"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="551.57,-252.93 531.33,-244.51 545.57,-246.53 537.89,-238.35 537.89,-238.35 537.89,-238.35 545.57,-246.53 544.45,-232.19 551.57,-252.93"/>
 </g>
 <!-- src/metadata/index.ts -->
 <g id="node19" class="node">
@@ -368,14 +380,14 @@
 <!-- src/navigation/components/link.tsx&#45;&gt;@bitcart/core -->
 <g id="edge20" class="edge">
 <title>src/navigation/components/link.tsx&#45;&gt;@bitcart/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M379.63,-175.54C404,-184.36 433.42,-195 433.42,-195 433.42,-195 497.5,-270.84 540.31,-321.5"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="553.12,-336.66 533.34,-327.2 547.86,-331.21 539.83,-321.71 540.21,-321.39 540.59,-321.06 548.62,-330.56 547.09,-315.58 553.12,-336.66"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M379.63,-175.54C404,-184.36 433.42,-195 433.42,-195 433.42,-195 491.09,-229.32 533.56,-254.6"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="550.69,-264.8 528.9,-262.31 543.15,-260.31 533.51,-254.57 533.51,-254.57 533.51,-254.57 543.15,-260.31 538.11,-246.84 550.69,-264.8"/>
 </g>
 <!-- src/navigation/components/link.tsx&#45;&gt;node_modules/@tanstack/react&#45;router -->
 <g id="edge21" class="edge">
 <title>src/navigation/components/link.tsx&#45;&gt;node_modules/@tanstack/react&#45;router</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M379.63,-175.54C404,-184.36 433.42,-195 433.42,-195 433.42,-195 479.81,-902.44 497.71,-1033.02"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="501.84,-1052.39 488.87,-1034.71 500.01,-1043.81 497.67,-1032.83 497.67,-1032.83 497.67,-1032.83 500.01,-1043.81 506.47,-1030.95 501.84,-1052.39"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M379.63,-175.54C404,-184.36 433.42,-195 433.42,-195 433.42,-195 536.93,-736.57 568.73,-902.96"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="572.45,-922.45 559.86,-904.5 570.8,-913.82 568.7,-902.81 568.7,-902.81 568.7,-902.81 570.8,-913.82 577.54,-901.12 572.45,-922.45"/>
 </g>
 <!-- src/navigation/components/link.tsx&#45;&gt;node_modules/react -->
 <g id="edge22" class="edge">
@@ -395,14 +407,14 @@
 <!-- src/navigation/hooks.ts&#45;&gt;@bitcart/hooks -->
 <g id="edge23" class="edge">
 <title>src/navigation/hooks.ts&#45;&gt;@bitcart/hooks</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M382.08,-288.27C405.93,-307.18 433.42,-329 433.42,-329 433.42,-329 489.42,-399 489.42,-399 489.42,-399 508.22,-405.8 528.49,-413.13"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="547.13,-419.87 525.26,-421.53 539.85,-417.77 528.15,-413.54 528.32,-413.07 528.49,-412.6 540.19,-416.83 531.38,-404.6 547.13,-419.87"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M384.95,-274.93C426.93,-290.63 489.42,-314 489.42,-314 489.42,-314 509.02,-321.09 529.78,-328.59"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="548.28,-335.28 526.41,-336.95 540.02,-332.3 529.47,-328.48 529.47,-328.48 529.47,-328.48 540.02,-332.3 532.53,-320.02 548.28,-335.28"/>
 </g>
 <!-- src/navigation/hooks.ts&#45;&gt;node_modules/@tanstack/react&#45;router -->
 <g id="edge24" class="edge">
 <title>src/navigation/hooks.ts&#45;&gt;node_modules/@tanstack/react&#45;router</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-288.27C405.93,-307.18 433.42,-329 433.42,-329 433.42,-329 479.02,-915.24 497.24,-1033.11"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="501.82,-1052.4 488.44,-1035.02 499.79,-1043.86 497.2,-1032.94 497.2,-1032.94 497.2,-1032.94 499.79,-1043.86 505.95,-1030.86 501.82,-1052.4"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-288.27C405.93,-307.18 433.42,-329 433.42,-329 433.42,-329 533.08,-758 566.86,-903.44"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="571.33,-922.69 558.04,-905.24 569.34,-914.13 566.8,-903.21 566.8,-903.21 566.8,-903.21 569.34,-914.13 575.57,-901.17 571.33,-922.69"/>
 </g>
 <!-- src/navigation/hooks.ts&#45;&gt;node_modules/react -->
 <g id="edge25" class="edge">
@@ -435,43 +447,43 @@
 <g id="node23" class="node">
 <title>src/telemetry/hooks.ts</title>
 <g id="a_node23"><a xlink:href="src/telemetry/hooks.ts" xlink:title="hooks.ts">
-<path fill="#ddfeff" stroke="black" d="M372.51,-563C372.51,-563 320.92,-563 320.92,-563 314.92,-563 308.92,-557 308.92,-551 308.92,-551 308.92,-521 308.92,-521 308.92,-515 314.92,-509 320.92,-509 320.92,-509 372.51,-509 372.51,-509 378.51,-509 384.51,-515 384.51,-521 384.51,-521 384.51,-551 384.51,-551 384.51,-557 378.51,-563 372.51,-563"/>
-<text xml:space="preserve" text-anchor="start" x="316.92" y="-529.6" font-family="Helvetica,sans-Serif" font-size="16.00">hooks.ts</text>
+<path fill="#ddfeff" stroke="black" d="M372.51,-393C372.51,-393 320.92,-393 320.92,-393 314.92,-393 308.92,-387 308.92,-381 308.92,-381 308.92,-351 308.92,-351 308.92,-345 314.92,-339 320.92,-339 320.92,-339 372.51,-339 372.51,-339 378.51,-339 384.51,-345 384.51,-351 384.51,-351 384.51,-381 384.51,-381 384.51,-387 378.51,-393 372.51,-393"/>
+<text xml:space="preserve" text-anchor="start" x="316.92" y="-359.6" font-family="Helvetica,sans-Serif" font-size="16.00">hooks.ts</text>
 </a>
 </g>
 </g>
 <!-- src/telemetry/hooks.ts&#45;&gt;@bitcart/core -->
 <g id="edge28" class="edge">
 <title>src/telemetry/hooks.ts&#45;&gt;@bitcart/core</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M384.56,-518.37C407.79,-507.26 433.42,-495 433.42,-495 433.42,-495 489.42,-399 489.42,-399 489.42,-399 509.85,-391.38 531.07,-383.47"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="549.55,-376.57 533.96,-392 542.64,-379.69 530.99,-384.03 530.81,-383.56 530.64,-383.09 542.29,-378.75 527.67,-375.13 549.55,-376.57"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M384.95,-352.25C425,-337.46 488.7,-313.94 531.86,-298"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="550.34,-291.18 534.69,-306.55 542.1,-294.22 531.58,-298.11 531.58,-298.11 531.58,-298.11 542.1,-294.22 528.46,-289.66 550.34,-291.18"/>
 </g>
 <!-- src/telemetry/hooks.ts&#45;&gt;node_modules/@tanstack/react&#45;router -->
 <g id="edge29" class="edge">
 <title>src/telemetry/hooks.ts&#45;&gt;node_modules/@tanstack/react&#45;router</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-563.27C405.93,-582.18 433.42,-604 433.42,-604 433.42,-604 476.49,-946.23 495.64,-1033.54"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="501.73,-1052.43 487.02,-1036.15 499.03,-1044.07 495.59,-1033.39 495.59,-1033.39 495.59,-1033.39 499.03,-1044.07 504.16,-1030.63 501.73,-1052.43"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-393.27C405.93,-412.18 433.42,-434 433.42,-434 433.42,-434 528.79,-775.27 564.57,-903.27"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="569.91,-922.4 555.86,-905.56 567.55,-913.94 564.53,-903.13 564.53,-903.13 564.53,-903.13 567.55,-913.94 573.2,-900.71 569.91,-922.4"/>
 </g>
 <!-- src/telemetry/hooks.ts&#45;&gt;node_modules/react -->
 <g id="edge30" class="edge">
 <title>src/telemetry/hooks.ts&#45;&gt;node_modules/react</title>
-<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-563.27C405.93,-582.18 433.42,-604 433.42,-604 433.42,-604 489.42,-984 489.42,-984 489.42,-984 510.49,-991.62 532.07,-999.42"/>
+<path fill="none" stroke="#666666" stroke-opacity="0.458824" d="M382.08,-393.27C405.93,-412.18 433.42,-434 433.42,-434 433.42,-434 489.42,-984 489.42,-984 489.42,-984 510.49,-991.62 532.07,-999.42"/>
 <polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-opacity="0.458824" points="550.69,-1006.16 528.82,-1007.82 542.43,-1003.17 531.88,-999.36 531.88,-999.36 531.88,-999.36 542.43,-1003.17 534.94,-990.89 550.69,-1006.16"/>
 </g>
 <!-- src/telemetry/index.ts -->
 <g id="node24" class="node">
 <title>src/telemetry/index.ts</title>
 <g id="a_node24"><a xlink:href="src/telemetry/index.ts" xlink:title="index.ts">
-<path fill="#ddfeff" stroke="black" d="M137.4,-563C137.4,-563 90.26,-563 90.26,-563 84.26,-563 78.26,-557 78.26,-551 78.26,-551 78.26,-521 78.26,-521 78.26,-515 84.26,-509 90.26,-509 90.26,-509 137.4,-509 137.4,-509 143.4,-509 149.4,-515 149.4,-521 149.4,-521 149.4,-551 149.4,-551 149.4,-557 143.4,-563 137.4,-563"/>
-<text xml:space="preserve" text-anchor="start" x="86.26" y="-529.6" font-family="Helvetica,sans-Serif" font-size="16.00">index.ts</text>
+<path fill="#ddfeff" stroke="black" d="M137.4,-393C137.4,-393 90.26,-393 90.26,-393 84.26,-393 78.26,-387 78.26,-381 78.26,-381 78.26,-351 78.26,-351 78.26,-345 84.26,-339 90.26,-339 90.26,-339 137.4,-339 137.4,-339 143.4,-339 149.4,-345 149.4,-351 149.4,-351 149.4,-381 149.4,-381 149.4,-387 143.4,-393 137.4,-393"/>
+<text xml:space="preserve" text-anchor="start" x="86.26" y="-359.6" font-family="Helvetica,sans-Serif" font-size="16.00">index.ts</text>
 </a>
 </g>
 </g>
 <!-- src/telemetry/index.ts&#45;&gt;src/telemetry/hooks.ts -->
 <g id="edge31" class="edge">
 <title>src/telemetry/index.ts&#45;&gt;src/telemetry/hooks.ts</title>
-<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-536C186.42,-536 244.25,-536 287.62,-536"/>
-<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="307.79,-543 287.79,-536 307.79,-529 307.79,-543"/>
+<path fill="none" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" d="M149.89,-366C186.42,-366 244.25,-366 287.62,-366"/>
+<polygon fill="#666666" fill-opacity="0.458824" stroke="#666666" stroke-width="2" stroke-opacity="0.458824" points="307.79,-373 287.79,-366 307.79,-359 307.79,-373"/>
 </g>
 </g>
 </svg>

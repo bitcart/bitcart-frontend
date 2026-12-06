@@ -1,10 +1,9 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { cva } from "class-variance-authority"
 import { createContext, useContext } from "react"
-
-import { cn } from "@/utils"
 
 const accordionItemVariants = cva("break-inside-avoid", {
   variants: {

@@ -127,16 +127,11 @@ minimumReleaseAgeExclude:
   - tsrs
   - "@base-ui/*"
 
-  # TODO: Remove after 2026-12-03
-  - pnpm@12.24.0
-  - "@pnpm/exe.*"
-
-  # TODO: Remove after 2026-12-04
-  - nx@24.1.0
-  - "@nx/nx-*"
-
   # TODO: Remove after 2026-12-06
   - cross-spawn@7.1.2
+
+  # TODO: Remove after 2026-12-07
+  - minimatch@11.0.10
 
 overrides:
   # TODO: Remove once eslint and execa bump their cross-spawn floor to 7.1.2.
@@ -150,6 +145,13 @@ overrides:
 
   # TODO: Remove once css-tree and @tailwindcss/node bump their source-map-js floor to 1.2.2.
   source-map-js: ^1.2.2
+
+  # TODO: Remove once eslint and @eslint/config-array bump their minimatch floor to 11.0.10.
+  "eslint>minimatch": ^11.0.10
+  "@eslint/config-array>minimatch": ^11.0.10
+
+  # TODO: Remove once nx bumps its minimatch pin to 11.0.10.
+  "nx>minimatch": ^11.0.10
 
   #* react-error-boundary 6 drops its @babel/runtime dependency. vike-react-query imports only
   #* `ErrorBoundary`, which v6 keeps.

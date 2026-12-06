@@ -1,9 +1,8 @@
 import type { HttpHref } from "@bitcart/core/navigation"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { Play } from "lucide-react"
 import { useState } from "react"
-
-import { cn } from "@/utils"
 
 import { DialogTrigger } from "../atoms/dialog"
 import { FIGURE_FRAME_CLASS_NAME } from "../atoms/figure-styles"

@@ -1,8 +1,7 @@
 //* Originally ported from: https://coss.com/ui
 
 import { Input as InputPrimitive } from "@base-ui/react/input"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export type InputProps = Omit<
   InputPrimitive.Props & React.RefAttributes<HTMLInputElement>,

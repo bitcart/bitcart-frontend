@@ -1,6 +1,6 @@
 import { Badge } from "@bitcart/ui-kit/components"
 import type { WithChildren } from "@bitcart/ui-kit/types"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import type { CatalogEntryBadgeVariant } from "../types"

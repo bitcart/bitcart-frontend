@@ -1,6 +1,6 @@
 //* Originally ported from: https://github.com/shadcn-ui/ui/blob/main/apps/v4/mdx-components.tsx
 
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export type HeadingAnchorProps = Omit<React.ComponentProps<"a">, "href"> & {
   href: `#${string}`

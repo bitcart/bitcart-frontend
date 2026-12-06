@@ -1,6 +1,5 @@
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLayoutEffect, useRef } from "react"
-
-import { cn } from "@/utils"
 
 export type FittedTextStep = {
   fontSize?: string

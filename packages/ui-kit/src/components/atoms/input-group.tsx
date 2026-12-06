@@ -1,9 +1,8 @@
 //* Originally ported from: https://ui.shadcn.com
 
+import { cn } from "@bitcart/unocss-kit/utils"
 import { type VariantProps } from "class-variance-authority"
 import { useCallback } from "react"
-
-import { cn } from "@/utils"
 
 import { Button } from "./button"
 import { Input, type InputProps } from "./input"

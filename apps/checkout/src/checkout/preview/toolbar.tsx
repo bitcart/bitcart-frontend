@@ -1,5 +1,5 @@
 import { ToggleGroup, type ToggleGroupProps } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export const PreviewToggleGroup = ({ className, ...props }: ToggleGroupProps) => (
   <ToggleGroup

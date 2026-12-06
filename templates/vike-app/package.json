@@ -22,6 +22,7 @@
   "dependencies": {
     "@bitcart/core": "workspace:*",
     "@bitcart/ui-kit": "workspace:*",
+    "@bitcart/unocss-kit": "workspace:*",
     "@bitcart/vike-kit": "workspace:*",
     "@fontsource-variable/inter": "catalog:dependencies",
     "@lingui/core": "catalog:dependencies",
@@ -39,7 +40,6 @@
     "@bitcart/configs": "workspace:*",
     "@bitcart/oxlint-plugin-better-unocss": "workspace:*",
     "@bitcart/qa": "workspace:*",
-    "@bitcart/unocss-kit": "workspace:*",
     "@lingui/cli": "catalog:devDependencies",
     "@lingui/conf": "catalog:devDependencies",
     "@lingui/native-tools": "catalog:devDependencies",

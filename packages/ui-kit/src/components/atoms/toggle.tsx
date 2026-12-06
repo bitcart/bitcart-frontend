@@ -1,9 +1,8 @@
 //* Originally ported from: https://coss.com/ui
 
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { type VariantProps } from "class-variance-authority"
-
-import { cn } from "@/utils"
 
 import { toggleVariants } from "./toggle-variants"
 

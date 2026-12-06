@@ -1,8 +1,7 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export type DialogProps = DialogPrimitive.Root.Props & {}
 

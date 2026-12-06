@@ -1,9 +1,9 @@
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { AlertCircle, Home, Lock, RefreshCw, ShieldAlert } from "lucide-react"
 import { useMemo } from "react"
 
 import type { ErrorDisplayAttributes } from "@/types"
-import { cn } from "@/utils"
 
 import { Button } from "../atoms/button"
 import { LinkButton } from "../atoms/link-button"

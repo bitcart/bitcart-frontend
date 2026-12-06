@@ -1,6 +1,6 @@
 import type { ClassName } from "@bitcart/core/types"
 import { Button } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { DynamicCodeBlock } from "@fumadocs/base-ui/components/dynamic-codeblock"
 import { useLingui } from "@lingui/react/macro"
 import { useCallback, useId, useState } from "react"

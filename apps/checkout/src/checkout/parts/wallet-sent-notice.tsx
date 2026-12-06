@@ -1,6 +1,6 @@
 import { CHECKOUT_WALLET_SENT_TESTID } from "@bitcart/qa"
 import { Spinner } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 
 import { useCheckout } from "../hooks"

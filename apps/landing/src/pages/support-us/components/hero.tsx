@@ -1,5 +1,5 @@
 import { LinkButton } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowRight, Mail } from "lucide-react"
 

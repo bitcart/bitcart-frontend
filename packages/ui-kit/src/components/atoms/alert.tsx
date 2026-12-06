@@ -1,8 +1,7 @@
 //* Originally ported from: https://ui.shadcn.com
 
+import { cn } from "@bitcart/unocss-kit/utils"
 import { type VariantProps } from "class-variance-authority"
-
-import { cn } from "@/utils"
 
 import { alertVariants } from "./alert-variants"
 

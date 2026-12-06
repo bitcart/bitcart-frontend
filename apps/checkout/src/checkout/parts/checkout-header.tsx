@@ -1,5 +1,5 @@
 import { FittedText } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { Trans } from "@lingui/react/macro"
 
 import { useAmountFormat } from "../amount-format"

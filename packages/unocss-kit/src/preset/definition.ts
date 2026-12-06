@@ -20,6 +20,7 @@ import {
   createGetPaletteCSSVariables,
   createGetRadiusCSSVariables,
 } from "./preflights"
+import { SHORTCUTS } from "./shortcuts"
 import { getTheme } from "./theme"
 import type { PresetBitcart, PresetBitcartOptions } from "./types"
 import { getFontPreflights, getPresetTypographyConfig, getPresetWebFontsConfig } from "./typography"
@@ -103,15 +104,7 @@ export const presetBitcart: PresetBitcart = definePreset((options?: PresetBitcar
     ],
 
     safelist: ["sr-only", "dark:brightness-0", "dark:invert"],
-
-    shortcuts: {
-      "elevation-none": "shadow-none",
-      "elevation-1": "shadow-sm hover:shadow-md active:shadow-sm transition-shadow duration-200",
-      "elevation-2": "shadow-md hover:shadow-lg active:shadow-md transition-shadow duration-200",
-      "elevation-3": "shadow-lg hover:shadow-xl active:shadow-lg transition-shadow duration-200",
-      "elevation-4": "shadow-xl hover:shadow-2xl active:shadow-xl transition-shadow duration-200",
-      glassy: "bg-background/50 backdrop-blur-12",
-    },
+    shortcuts: SHORTCUTS,
 
     rules: [
       ["@container-inline-size", { "container-type": "inline-size" }],

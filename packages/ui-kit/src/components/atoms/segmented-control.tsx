@@ -3,9 +3,8 @@
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import type { ClassName } from "@bitcart/core/types"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { createContext, useContext, useLayoutEffect, useRef, useState } from "react"
-
-import { cn } from "@/utils"
 
 export type SegmentedControlSize = "default" | "lg" | "sm"
 

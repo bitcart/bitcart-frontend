@@ -1,9 +1,10 @@
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { useMemo } from "react"
 import { prop, sortBy } from "remeda"
 
 import { useLayoutContext } from "@/hooks"
-import { cn, getLayoutRegionNavigationDirectory, getTargetBlankA11yHint } from "@/utils"
+import { getLayoutRegionNavigationDirectory, getTargetBlankA11yHint } from "@/utils"
 
 export type WebsiteFooterProps = {
   classNames?: { root?: string }

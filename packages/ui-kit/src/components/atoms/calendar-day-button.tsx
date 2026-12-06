@@ -1,9 +1,8 @@
 //* Originally ported from: https://ui.shadcn.com
 
+import { cn } from "@bitcart/unocss-kit/utils"
 import { getDefaultClassNames, type DayButton } from "@daypicker/react"
 import { useEffect, useRef } from "react"
-
-import { cn } from "@/utils"
 
 import { Button } from "./button"
 

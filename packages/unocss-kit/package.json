@@ -6,6 +6,7 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": false,
   "imports": {
     "#/*": "./src/*"
   },
@@ -46,11 +47,14 @@
   },
   "dependencies": {
     "@bitcart/core": "workspace:*",
+    "class-variance-authority": "catalog:dependencies",
     "remeda": "catalog:dependencies",
+    "tailwind-merge": "catalog:dependencies",
     "unocss-preset-animations": "catalog:devDependencies"
   },
   "devDependencies": {
     "@bitcart/configs": "workspace:*",
+    "@bitcart/oxlint-plugin-better-unocss": "workspace:*",
     "@bitcart/qa": "workspace:*",
     "@stylistic/eslint-plugin": "catalog:devDependencies",
     "@types/node": "catalog:devDependencies",

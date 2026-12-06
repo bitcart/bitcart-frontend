@@ -285,6 +285,15 @@ export const field: Field = { value: "p-2 m-1" }
 export const slot: Slot = { className: "p-2 m-1" }
 `,
 
+        "union-kinds.ts": `import type { ClassName } from "@bitcart/core/types"
+
+type Shortcut = ClassName | ClassName[]
+type Slot = { value: ClassName } | { value: ClassName[] }
+
+export const SHORTCUT: Shortcut = ["p-2 m-1"]
+export const SLOT: Slot = { value: ["p-2 m-1"] }
+`,
+
         "keyed.ts": `import type { ClassName } from "@bitcart/core/types"
 
 import type { Size } from "./size"
@@ -581,6 +590,17 @@ export const slot: Slot = { className: "m-1 p-2" }
 `)
   })
 
+  it("rules the class type out of a union for a value of another kind held by another member", () => {
+    expect(run.files["union-kinds.ts"]).toBe(`import type { ClassName } from "@bitcart/core/types"
+
+type Shortcut = ClassName | ClassName[]
+type Slot = { value: ClassName } | { value: ClassName[] }
+
+export const SHORTCUT: Shortcut = ["m-1 p-2"]
+export const SLOT: Slot = { value: ["m-1 p-2"] }
+`)
+  })
+
   it("formats the values of record and mapped types on the keys admitted by their key type, leaving properties of unknown membership untouched", () => {
     expect(run.files["keyed.ts"]).toBe(`import type { ClassName } from "@bitcart/core/types"
 
@@ -751,6 +771,7 @@ export const SETTINGS: ClassName = { label: "Pay the the invoice" }
 export const CHOICE: ClassName | number = 42
 export const FLAG: ClassName | undefined = false
 export const pick = (wide: boolean): ClassName => (wide ? "p-2 m-1" : 0)
+export const TOGGLE: ClassName | number = false
 `,
 
         "renamed.ts": `import type { ClassName as Classes } from "@bitcart/core/types"
@@ -805,10 +826,11 @@ export const SETTINGS: ClassName = { label: "Pay the the invoice" }
 export const CHOICE: ClassName | number = 42
 export const FLAG: ClassName | undefined = false
 export const pick = (wide: boolean): ClassName => (wide ? "p-2 m-1" : 0)
+export const TOGGLE: ClassName | number = false
 `)
 
     expect(getReports("class-type.ts")).toEqual(
-      [4, 5, 7, 8].map((line) => ({ line, message: CLASS_TYPE_MESSAGE })),
+      [4, 5, 7, 8, 9].map((line) => ({ line, message: CLASS_TYPE_MESSAGE })),
     )
   })
 

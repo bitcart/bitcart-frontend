@@ -1,5 +1,5 @@
 import { Badge, Button, ButtonGroupText, ToggleGroupItem } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 import { PREVIEW_CONNECTIONS, type PreviewAction, type PreviewConnection } from "./simulation"
 import { PreviewToggleGroup } from "./toolbar"

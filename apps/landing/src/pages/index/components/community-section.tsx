@@ -1,6 +1,6 @@
 import type { HttpHref } from "@bitcart/core/navigation"
 import { LinkButton } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { Trans } from "@lingui/react/macro"
 import { DiscordLogoIcon } from "@phosphor-icons/react/dist/csr/DiscordLogo"
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo"

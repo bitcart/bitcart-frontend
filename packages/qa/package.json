@@ -26,11 +26,11 @@
   },
   "dependencies": {
     "@bitcart/core": "workspace:*",
-    "@playwright/test": "catalog:devDependencies",
     "remeda": "catalog:dependencies"
   },
   "devDependencies": {
     "@bitcart/configs": "workspace:*",
+    "@playwright/test": "catalog:devDependencies",
     "@stylistic/eslint-plugin": "catalog:devDependencies",
     "@types/node": "catalog:devDependencies",
     "dependency-cruiser": "catalog:devDependencies",
@@ -40,9 +40,13 @@
     "vitest": "catalog:devDependencies"
   },
   "peerDependencies": {
+    "@playwright/test": "catalog:devDependencies",
     "vitest": "catalog:devDependencies"
   },
   "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    },
     "vitest": {
       "optional": true
     }

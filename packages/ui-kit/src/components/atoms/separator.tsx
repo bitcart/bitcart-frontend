@@ -1,8 +1,7 @@
 //* Originally ported from: https://ui.shadcn.com
 
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
-
-import { cn } from "@/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 export type SeparatorProps = SeparatorPrimitive.Props & {}
 

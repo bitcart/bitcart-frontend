@@ -1,8 +1,7 @@
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { useState } from "react"
-
-import { cn } from "@/utils"
 
 import { Button } from "../atoms/button"
 import {

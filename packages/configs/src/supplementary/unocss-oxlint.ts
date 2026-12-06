@@ -60,11 +60,6 @@ const CLASS_STRING_SELECTION = {
   classAggregationUtils: ["cn"],
 }
 
-export const DEFAULT_CLASS_FORMAT_OPTIONS = {
-  ...CLASS_STRING_SELECTION,
-  printWidth: 100,
-}
-
 export const unocssOxlintConfig: OxlintConfig = defineConfig({
   jsPlugins: ["@bitcart/oxlint-plugin-better-unocss"],
 
@@ -73,8 +68,9 @@ export const unocssOxlintConfig: OxlintConfig = defineConfig({
       "error",
 
       {
-        ...DEFAULT_CLASS_FORMAT_OPTIONS,
-        classAggregatorFn: { import: "cn", from: "@bitcart/ui-kit/utils" },
+        ...CLASS_STRING_SELECTION,
+        printWidth: 100,
+        classAggregatorFn: { import: "cn", from: "@bitcart/unocss-kit/utils" },
       },
     ],
 

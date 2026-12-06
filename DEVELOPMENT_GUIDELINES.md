@@ -209,7 +209,7 @@ Lint enforces this rule for palette shades and arbitrary color values, such as `
 
 Library packages that don't have their own UnoCSS config (e.g. `packages/vike-kit`, `packages/core`, `packages/form-kit`) are **not scanned** by any app's UnoCSS pipeline. Apps only scan their own `src/**` and `packages/ui-kit/src/**` (see `apps/<app>/uno.config.ts`).
 
-Do **not** use Tailwind / UnoCSS utility classes inside such packages unless every class used is present in `presetBitcart`'s `safelist` (see [packages/unocss-kit/src/preset/definition.ts](packages/unocss-kit/src/preset/definition.ts)). Otherwise those classes won't be generated and the markup will render unstyled — which, for utilities like `sr-only` or visibility clips, can silently break accessibility or layout (e.g. unclipped screen-reader text causing horizontal overflow).
+Do **not** use Tailwind / UnoCSS utility classes inside such packages unless every class used is present in `presetBitcart`'s `safelist` (see [packages/unocss-kit/src/preset/definition.ts](packages/unocss-kit/src/preset/definition.ts)). Otherwise those classes won't be generated and the markup will render unstyled, which, for utilities like `sr-only` or visibility clips, can silently break accessibility or layout (e.g. unclipped screen-reader text causing horizontal overflow).
 
 If you need a utility that isn't safelisted, either add it to the safelist or move the component into `packages/ui-kit` (which is scanned).
 
@@ -222,6 +222,10 @@ If you need a utility that isn't safelisted, either add it to the safelist or mo
 // ✅ correct — `sr-only` is safelisted in presetBitcart
 <span className="sr-only">{" (opens in new tab)"}</span>
 ```
+
+### Class strings in `.tsx` modules
+
+Keep every class string in `.tsx` modules only, and ensure every `uno.config.ts` keeps `cli.entry.patterns` exclusively limited to `.tsx` files. This keeps prose fragments, IDs, arbitrary strings, and raw CSS defined in `.ts` sources out of the generated stylesheets. Modules located in `packages/unocss-kit/src/preset` and files containing test fixtures are the exceptions, because the preset defines classnames as part of its configuration and fixtures stay out of the build.
 
 ### UI Kit first
 

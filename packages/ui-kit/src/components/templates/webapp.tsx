@@ -1,6 +1,7 @@
+import { cn } from "@bitcart/unocss-kit/utils"
+
 import { ThemeProvider } from "@/providers"
 import type { BasicLinkComponent, LayoutConfig } from "@/types"
-import { cn } from "@/utils"
 
 import { Toaster } from "../molecules/toaster"
 

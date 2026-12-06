@@ -1,5 +1,5 @@
 import { BitcartWordmarkIcon } from "@bitcart/ui-kit/icons"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 
 import { useCheckout } from "../hooks"

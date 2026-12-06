@@ -5,7 +5,8 @@ export const baseDependencyCruiserConfig = {
     reporterOptions: {
       dot: {
         collapsePattern: [
-          "node_modules/[.]pnpm/[^/]+|@[^/]+/[^/]+",
+          //* Registry packages collapse to their `node_modules` path, and workspace packages to their bare names.
+          "node_modules/[.]pnpm/[^/]+|node_modules/(?!@bitcart/)(?:@[^/]+/[^/]+|[^/]+)|@[^/]+/[^/]+",
           "^(?:src|dist)/.+/_?generated(?=/)",
         ],
 

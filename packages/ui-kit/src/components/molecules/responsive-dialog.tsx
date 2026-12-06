@@ -1,12 +1,12 @@
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { XIcon } from "lucide-react"
 import { createContext, use, useCallback, useRef } from "react"
 
 import { useCurrentBreakpoint } from "@/hooks"
-import { cn } from "@/utils"
 
 import { Button } from "../atoms/button"
 import { DialogOverlay, DialogPortal } from "../atoms/dialog"

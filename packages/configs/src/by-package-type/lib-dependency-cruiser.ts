@@ -64,5 +64,14 @@ export const libDependencyCruiserConfig = {
     },
 
     doNotFollow: { path: "node_modules" },
+
+    //* Keeps pnpm's `node_modules` links, typing workspace packages from `package.json`.
+    preserveSymlinks: true,
+
+    //* Runtime conditions only, resolving imports to JavaScript.
+    enhancedResolveOptions: {
+      exportsFields: ["exports"],
+      conditionNames: ["import", "node", "default"],
+    },
   },
 } satisfies IConfiguration

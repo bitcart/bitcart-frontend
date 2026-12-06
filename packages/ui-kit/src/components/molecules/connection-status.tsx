@@ -1,9 +1,8 @@
 import type { SocketConnectionHandle } from "@bitcart/core/types"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, RefreshCwIcon, WifiOffIcon } from "lucide-react"
 import type React from "react"
-
-import { cn } from "@/utils"
 
 import { Button } from "../atoms/button"
 

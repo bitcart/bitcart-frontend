@@ -1,5 +1,5 @@
 import { CHECKOUT_PAYMENT_QR_TESTID } from "@bitcart/qa"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { QRCodeSVG } from "qrcode.react"
 

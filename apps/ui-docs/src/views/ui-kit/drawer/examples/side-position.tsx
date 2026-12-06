@@ -10,7 +10,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@bitcart/ui-kit/components"
-import { cn } from "@bitcart/ui-kit/utils"
+import { cn } from "@bitcart/unocss-kit/utils"
 
 const INVOICE_EVENTS = [
   { at: "12:04", label: "Invoice created", amount: "0.0125 BTC" },
