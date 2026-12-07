@@ -2,6 +2,10 @@
   "name": "@bitcart/ui-docs",
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./src/*",
+    "#package/*": "./*"
+  },
   "scripts": {
     "build:main": "vite build",
     "build:styles": "unocss",
@@ -18,7 +22,7 @@
   "dependencies": {
     "@bitcart/core": "workspace:*",
     "@bitcart/hooks": "workspace:*",
-    "@bitcart/tanstack-start-kit": "workspace:*",
+    "@bitcart/tanstack-app-sdk": "workspace:*",
     "@bitcart/ui-kit": "workspace:*",
     "@bitcart/unocss-kit": "workspace:*",
     "@fontsource-variable/geist-mono": "catalog:dependencies",

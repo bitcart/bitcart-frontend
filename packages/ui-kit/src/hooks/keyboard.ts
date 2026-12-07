@@ -1,7 +1,7 @@
 import { useIsClient } from "@bitcart/hooks"
 import { useCallback, useEffect } from "react"
 
-import type { ArrowKeyNavigationParams } from "@/types"
+import type { ArrowKeyNavigationParams } from "#/types"
 
 import { useCurrentBreakpoint } from "./breakpoints"
 

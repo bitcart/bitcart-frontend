@@ -1,4 +1,4 @@
-import { Link } from "@bitcart/tanstack-start-kit/navigation"
+import { Link } from "@bitcart/tanstack-app-sdk/navigation"
 import { Card } from "@bitcart/ui-kit/components"
 import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"

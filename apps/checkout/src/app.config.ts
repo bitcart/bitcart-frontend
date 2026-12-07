@@ -2,7 +2,8 @@ import { PSEUDO_LOCALE_ID, type PosixLocaleIdMap } from "@bitcart/core/i18n"
 import type { StaticDocumentMetadata } from "@bitcart/core/metadata"
 import { t } from "@lingui/core/macro"
 
-import { SUPPORTED_LOCALE_IDS } from "../constants"
+import { SUPPORTED_LOCALE_IDS } from "#package/constants"
+
 import { env } from "./env"
 
 export { SUPPORTED_LOCALE_IDS }

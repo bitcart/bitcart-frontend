@@ -13,7 +13,7 @@ import { XLogoIcon } from "@phosphor-icons/react/dist/csr/XLogo"
 import { BadgeCheck, ExternalLink } from "lucide-react"
 import { keys } from "remeda"
 
-import type { DirectoryEntry } from "@/common/data/bitcart/directory"
+import type { DirectoryEntry } from "#/common/data/bitcart/directory"
 
 import { CatalogEntryBadge } from "./badge"
 

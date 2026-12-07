@@ -12,7 +12,12 @@ import { fileURLToPath } from "node:url"
 
 import { tokens, type ITokenMetadata } from "@web3icons/common"
 
-import { getAddressShard, getSymbolShard, normalizeTokenAddress } from "../src/coin-icons/shards"
+import {
+  getAddressShard,
+  getSymbolShard,
+  normalizeTokenAddress,
+} from "#package/src/coin-icons/shards"
+
 import {
   COIN_ICON_NETWORKS,
   TRUST_WALLET_TOKENS_PATH,
@@ -183,7 +188,7 @@ const files = new Map<string, string>([
   [
     "icons.generated.ts",
     `${HEADER}
-import type { CoinIconShard } from "@/coin-icons/types"
+import type { CoinIconShard } from "#/coin-icons/types"
 
 export const iconShardLoaders: Record<string, () => Promise<CoinIconShard>> = ${toObjectLiteral(
       sorted(iconShards).map(([shard]) => [shard, `() => import("./icons/${shard}.generated")`]),
@@ -194,7 +199,7 @@ export const iconShardLoaders: Record<string, () => Promise<CoinIconShard>> = ${
   ...sorted(iconShards).map(([shard, entries]): [string, string] => [
     `icons/${shard}.generated.ts`,
     `${HEADER}
-import type { CoinIconModule } from "@/coin-icons/types"
+import type { CoinIconModule } from "#/coin-icons/types"
 
 export const iconLoadersBySymbol: Record<string, () => Promise<CoinIconModule>> = ${toObjectLiteral(
       entries.map(([symbol, iconModule]) => [
@@ -208,7 +213,7 @@ export const iconLoadersBySymbol: Record<string, () => Promise<CoinIconModule>> 
   [
     "networks.generated.ts",
     `${HEADER}
-import type { CoinIconAddressShard } from "@/coin-icons/types"
+import type { CoinIconAddressShard } from "#/coin-icons/types"
 
 export const addressShardLoadersByNetwork: Record<
   string,

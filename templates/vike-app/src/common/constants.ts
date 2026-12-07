@@ -1,6 +1,6 @@
 import type { AccountHandle } from "@bitcart/core/types"
 
-import { env } from "@/env"
+import { env } from "#/env"
 
 export const {
   BITCART_ENV: ENV_TAG,

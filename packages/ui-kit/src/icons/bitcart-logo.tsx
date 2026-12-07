@@ -1,4 +1,4 @@
-import type { CustomIconComponent } from "@/types"
+import type { CustomIconComponent } from "#/types"
 
 export const BitcartLogoIcon: CustomIconComponent = (props) => (
   <svg

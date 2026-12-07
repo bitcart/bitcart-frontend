@@ -7,7 +7,7 @@ import type {
   NavigationGroup,
   NavigationLink,
   RootLayoutRegionDesignation,
-} from "@/types"
+} from "#/types"
 
 const createNavigationGroupFilter =
   (targetLayoutRegion: RootLayoutRegionDesignation) =>

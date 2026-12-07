@@ -5,7 +5,7 @@ import { fileURLToPath } from "url"
 import { BitcartApiConfig } from "@bitcart/client-sdk/config"
 import { bitcartCryptos } from "@bitcart/client-sdk/endpoints"
 
-import { envConfig } from "../env.config.ts"
+import { envConfig } from "#package/env.config.ts"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 

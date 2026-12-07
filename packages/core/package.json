@@ -6,6 +6,11 @@
     "dist"
   ],
   "type": "module",
+  "imports": {
+    "#/*": "./src/*",
+    "#package/*": "./*",
+    "#tests/*": "./tests/*"
+  },
   "exports": {
     "./colors": {
       "types": "./dist/colors/index.d.ts",

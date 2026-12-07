@@ -1,7 +1,7 @@
 import { useContext } from "react"
 import { isNullish } from "remeda"
 
-import { LayoutContext, type LayoutContextValue } from "@/contexts/layout"
+import { LayoutContext, type LayoutContextValue } from "#/contexts/layout"
 
 export const useLayoutContext = (): LayoutContextValue => {
   const value = useContext(LayoutContext)

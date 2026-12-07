@@ -8,7 +8,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "outDir": "./dist",
-    "paths": { "@/*": ["./src/*"] }
+    "paths": { "#/*": ["./src/*"], "#package/*": ["./*"] }
   },
 
   "exclude": ["dist", "node_modules"],

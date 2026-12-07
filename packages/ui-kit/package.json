@@ -7,6 +7,11 @@
   ],
   "type": "module",
   "sideEffects": false,
+  "imports": {
+    "#/*": "./src/*",
+    "#package/*": "./*",
+    "#tests/*": "./tests/*"
+  },
   "exports": {
     "./components": {
       "types": "./dist/components/index.d.ts",

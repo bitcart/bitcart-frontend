@@ -2,8 +2,8 @@ import type { ClassName } from "@bitcart/core/types"
 import { ScrollArea, type ScrollAreaProps } from "@bitcart/ui-kit/components"
 import { values } from "remeda"
 
-import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } from "@/common/types"
-import { defineStory } from "@/common/ui/story-factory"
+import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } from "#/common/types"
+import { defineStory } from "#/common/ui/story-factory"
 
 const TRANSACTIONS = Array.from({ length: 16 }, (_value, index) => ({
   id: `tx-${index + 1}`,

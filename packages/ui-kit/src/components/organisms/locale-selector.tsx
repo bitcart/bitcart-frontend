@@ -5,7 +5,7 @@ import { useLingui } from "@lingui/react/macro"
 import { Globe } from "lucide-react"
 import { useCallback } from "react"
 
-import { useLayoutContext } from "@/hooks"
+import { useLayoutContext } from "#/hooks"
 
 import { Button, type ButtonProps } from "../atoms/button"
 import {

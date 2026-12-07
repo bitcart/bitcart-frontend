@@ -1,4 +1,4 @@
-import type { PageRoutePath } from "@/common"
+import type { PageRoutePath } from "#/common"
 
 import type { GenericE2ETestTemplate } from "../types"
 import {

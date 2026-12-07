@@ -8,8 +8,8 @@ import {
 import { ChevronsUpDownIcon } from "lucide-react"
 import { values } from "remeda"
 
-import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } from "@/common/types"
-import { defineStory } from "@/common/ui/story-factory"
+import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } from "#/common/types"
+import { defineStory } from "#/common/ui/story-factory"
 
 const DEFAULT_PROPS = {
   defaultOpen: false,

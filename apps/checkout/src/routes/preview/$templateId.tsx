@@ -9,7 +9,7 @@ import {
   CHECKOUT_PREVIEW_WALLETS,
   DEFAULT_CHECKOUT_PREVIEW_STATUS,
 } from "@bitcart/qa"
-import { useCatalogLoader } from "@bitcart/tanstack-start-kit/i18n"
+import { useCatalogLoader } from "@bitcart/tanstack-app-sdk/i18n"
 import { useCurrentBreakpoint } from "@bitcart/ui-kit/hooks"
 import { toast } from "@bitcart/ui-kit/utils"
 import type { BreakpointKey } from "@bitcart/unocss-kit/types"

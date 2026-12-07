@@ -14,7 +14,7 @@ import {
   type PageRegistryEntry,
   type PageRoutePath,
   type PageCatalog,
-} from "@/common"
+} from "#/common"
 
 /**
  * Window flag that distinguishes a client-side (SPA) transition,

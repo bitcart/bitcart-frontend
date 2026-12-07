@@ -1,7 +1,7 @@
 import { cn } from "@bitcart/unocss-kit/utils"
 import { useId } from "react"
 
-import type { ActionDescriptor } from "@/types"
+import type { ActionDescriptor } from "#/types"
 
 import { CtaButton } from "../molecules/cta-button"
 

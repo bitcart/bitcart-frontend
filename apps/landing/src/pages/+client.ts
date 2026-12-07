@@ -1,7 +1,7 @@
 import { configurePlausible } from "@bitcart/core/telemetry"
 
-import { IS_PLAUSIBLE_ENABLED, PRODUCTION_BASE_URL } from "@/common/constants"
-import { env } from "@/env"
+import { IS_PLAUSIBLE_ENABLED, PRODUCTION_BASE_URL } from "#/common/constants"
+import { env } from "#/env"
 
 configurePlausible({
   enabled: IS_PLAUSIBLE_ENABLED,

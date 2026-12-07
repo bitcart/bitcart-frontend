@@ -2,8 +2,8 @@ import { useIsClient } from "@bitcart/hooks"
 import { cn } from "@bitcart/unocss-kit/utils"
 import { useMemo } from "react"
 
-import { useCssRuntimeFeatureSupport, useLayoutContext, useWindowScrollThreshold } from "@/hooks"
-import type { WithChildren } from "@/types"
+import { useCssRuntimeFeatureSupport, useLayoutContext, useWindowScrollThreshold } from "#/hooks"
+import type { WithChildren } from "#/types"
 
 export type WebsiteHeaderProps = WithChildren & {
   className?: string

@@ -1,4 +1,4 @@
-import type { DirectoryCatalog, DirectoryEntryCategoryId } from "@/common/data/bitcart/directory"
+import type { DirectoryCatalog, DirectoryEntryCategoryId } from "#/common/data/bitcart/directory"
 
 export type CatalogEntryCategoryId = DirectoryEntryCategoryId
 

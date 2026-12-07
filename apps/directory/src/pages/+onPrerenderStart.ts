@@ -1,6 +1,6 @@
-import { createOnPrerenderStart } from "@bitcart/vike-kit/lifecycle/prerender-start"
+import { createOnPrerenderStart } from "@bitcart/vike-app-sdk/lifecycle/prerender-start"
 
-import { APP_LOCALE_IDS } from "@/app.config"
+import { APP_LOCALE_IDS } from "#/app.config"
 
 /**
  * https://vike.dev/i18n#pre-rendering

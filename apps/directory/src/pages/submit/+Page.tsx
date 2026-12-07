@@ -11,7 +11,7 @@ import {
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowLeft, Info } from "lucide-react"
 
-import { CatalogSubmissionForm } from "@/features/catalog-submission"
+import { CatalogSubmissionForm } from "#/features/catalog-submission"
 
 export default function Page() {
   const { t } = useLingui()

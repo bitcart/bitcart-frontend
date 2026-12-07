@@ -2,7 +2,7 @@ import { Button, Spinner, type ButtonProps } from "@bitcart/ui-kit/components"
 import { useSelector } from "@tanstack/react-form"
 import { useEffect, useRef } from "react"
 
-import { useFormContext } from "@/contexts/form"
+import { useFormContext } from "#/contexts/form"
 
 export type SubmitButtonProps = Omit<ButtonProps, "type" | "disabled"> & {
   icon?: React.ReactNode

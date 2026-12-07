@@ -6,7 +6,7 @@ import { useLingui } from "@lingui/react/macro"
 import { XIcon } from "lucide-react"
 import { createContext, use, useCallback, useRef } from "react"
 
-import { useCurrentBreakpoint } from "@/hooks"
+import { useCurrentBreakpoint } from "#/hooks"
 
 import { Button } from "../atoms/button"
 import { DialogOverlay, DialogPortal } from "../atoms/dialog"

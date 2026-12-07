@@ -6,8 +6,8 @@ import { act, cleanup, render, screen } from "@testing-library/react"
 import { useMemo } from "react"
 import { afterEach, describe, expect, test } from "vitest"
 
-import { useLayoutContext } from "@/hooks"
-import { defineGetLayoutConfig } from "@/utils"
+import { useLayoutContext } from "#/hooks"
+import { defineGetLayoutConfig } from "#/utils"
 
 import { LayoutContextProvider } from "./layout-context"
 

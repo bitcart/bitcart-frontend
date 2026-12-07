@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test"
 
-import type { WithRoute } from "@/common"
+import type { WithRoute } from "#/common"
 
 import type { GenericE2ETestTemplate } from "../types"
 import { waitUntilHydrated } from "../utils"

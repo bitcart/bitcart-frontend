@@ -1,4 +1,4 @@
-import { createPagePreloader } from "@bitcart/tanstack-start-kit/fumadocs"
+import { createPagePreloader } from "@bitcart/tanstack-app-sdk/fumadocs"
 import browserCollections from "collections/browser"
 
 import type { PostSummary } from "#/common/content/posts"

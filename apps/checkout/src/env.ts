@@ -1,6 +1,6 @@
 import type { InferEnv } from "@bitcart/core/env"
 
-import type { envConfig } from "../env.config"
+import type { envConfig } from "#package/env.config"
 
 declare global {
   interface Window {

@@ -22,11 +22,14 @@ const config: KnipConfig = {
   //* `.cjs`, `.mjs` and `.json` forms.
   "dependency-cruiser": { config: [".dependency-cruiser.ts"] },
 
+  vitest: { config: ["vitest.config.ts", "tests/unit/vitest.config.ts"] },
+
   ignoreBinaries: ["dot"],
   ignoreDependencies: ["remeda", "tsrs"],
 
   ignoreIssues: {
     "**/*.{ts,tsx}": ["exports", "types"],
+    "**/package.json": ["subpaths"],
   },
 
   workspaces: {

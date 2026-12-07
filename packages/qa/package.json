@@ -1,6 +1,10 @@
 {
   "name": "@bitcart/qa",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*",
+    "#package/*": "./*"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

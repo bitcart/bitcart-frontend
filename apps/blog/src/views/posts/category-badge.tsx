@@ -1,4 +1,4 @@
-import { Link } from "@bitcart/tanstack-start-kit/navigation"
+import { Link } from "@bitcart/tanstack-app-sdk/navigation"
 import { Badge } from "@bitcart/ui-kit/components"
 
 import { CATEGORIES, type CategoryKey } from "#/common/content/taxonomy"

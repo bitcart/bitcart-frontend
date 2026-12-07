@@ -11,9 +11,9 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@/components",
+    "components": "#/components",
     "utils": "@bitcart/unocss-kit/utils",
-    "ui": "@/components/atoms"
+    "ui": "#/components/atoms"
   },
   "registries": {
     "@coss": "https://coss.com/ui/r/{name}.json"

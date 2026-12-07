@@ -1,6 +1,6 @@
 import type { BaseLayoutProps } from "@fumadocs/base-ui/layouts/shared"
 
-import { APP_CANONICAL_NAME } from "@/common/constants"
+import { APP_CANONICAL_NAME } from "#/common/constants"
 
 export const getBaseLayoutProps = (): BaseLayoutProps => {
   return {

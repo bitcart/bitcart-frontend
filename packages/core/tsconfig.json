@@ -10,10 +10,12 @@
     "types": ["node"],
 
     "paths": {
-      "@/*": ["./src/*"]
+      "#/*": ["./src/*"],
+      "#package/*": ["./*"],
+      "#tests/*": ["./tests/*"]
     }
   },
 
   "exclude": ["dist", "node_modules"],
-  "include": ["src", "*.ts", ".*.ts"]
+  "include": ["src", "tests", "*.ts", ".*.ts"]
 }

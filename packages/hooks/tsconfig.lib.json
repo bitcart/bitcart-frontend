@@ -9,7 +9,7 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "isolatedDeclarations": true,
-    "paths": { "@/*": ["./src/*"] }
+    "paths": { "#/*": ["./src/*"] }
   },
 
   "include": ["src"]

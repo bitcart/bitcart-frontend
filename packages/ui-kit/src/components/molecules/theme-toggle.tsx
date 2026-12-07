@@ -10,9 +10,9 @@ import { useLingui } from "@lingui/react/macro"
 import { Loader, Monitor, Moon, Sun } from "lucide-react"
 import { useCallback, useMemo } from "react"
 
-import { useTheme } from "@/hooks"
-import type { ThemeMode } from "@/types"
-import { isThemeMode } from "@/utils"
+import { useTheme } from "#/hooks"
+import type { ThemeMode } from "#/types"
+import { isThemeMode } from "#/utils"
 
 import { Button, type ButtonProps } from "../atoms/button"
 

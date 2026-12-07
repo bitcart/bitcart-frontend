@@ -1,5 +1,5 @@
 import { getNormalizedErrorMessage, isNotFoundError } from "@bitcart/client-sdk/utils"
-import { useRouteErrorRetry } from "@bitcart/tanstack-start-kit/errors"
+import { useRouteErrorRetry } from "@bitcart/tanstack-app-sdk/errors"
 import { Button } from "@bitcart/ui-kit/components"
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"

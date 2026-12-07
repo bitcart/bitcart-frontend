@@ -1,7 +1,7 @@
 import defaultMdxComponents from "@fumadocs/base-ui/mdx"
 import type { MDXComponents } from "mdx/types"
 
-import { ComponentShowcase, VariantGalleryRoot } from "@/common/ui/components"
+import { ComponentShowcase, VariantGalleryRoot } from "#/common/ui/components"
 
 import { StoryLayoutContextProvider } from "../-story-layout/providers/story-layout-context"
 import { LayoutContextCallout } from "./components/layout-context-callout"

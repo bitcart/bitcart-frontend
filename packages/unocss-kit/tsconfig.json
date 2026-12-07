@@ -7,10 +7,12 @@
     "types": ["node"],
 
     "paths": {
-      "#/*": ["./src/*"]
+      "#/*": ["./src/*"],
+      "#package/*": ["./*"],
+      "#tests/*": ["./tests/*"]
     }
   },
 
   "exclude": ["dist", "node_modules"],
-  "include": ["src", "scripts", "*.ts", ".*.ts"]
+  "include": ["src", "tests", "scripts", "*.ts", ".*.ts"]
 }

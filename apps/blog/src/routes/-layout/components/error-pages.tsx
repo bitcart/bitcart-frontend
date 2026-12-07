@@ -1,6 +1,6 @@
 import type { ClassName } from "@bitcart/core/types"
-import { useRouteErrorRetry } from "@bitcart/tanstack-start-kit/errors"
-import { useNotFoundTracking } from "@bitcart/tanstack-start-kit/telemetry"
+import { useRouteErrorRetry } from "@bitcart/tanstack-app-sdk/errors"
+import { useNotFoundTracking } from "@bitcart/tanstack-app-sdk/telemetry"
 import { ErrorPageTemplate } from "@bitcart/ui-kit/components"
 import type { ErrorComponentProps } from "@tanstack/react-router"
 

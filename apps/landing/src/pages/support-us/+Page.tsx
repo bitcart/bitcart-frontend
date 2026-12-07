@@ -2,7 +2,7 @@ import { CtaSection, type CtaSectionProps } from "@bitcart/ui-kit/components"
 import { useLingui } from "@lingui/react/macro"
 import { ArrowRight, Building, Globe, Heart, Mail, Users } from "lucide-react"
 
-import supporters from "@/common/data/bitcart/raw/supporters.json"
+import supporters from "#/common/data/bitcart/raw/supporters.json"
 
 import { BenefitsSection } from "./components/benefits-section"
 import { Hero } from "./components/hero"

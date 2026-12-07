@@ -15,7 +15,7 @@ export type A11yAwareLinkProps =
       href: HttpHref
 
       /**
-       * Must be set to `_blank` by Vike Kit's Link component
+       * Must be set to `_blank` by Vike App SDK's Link component
        */
       target?: string
       a11yHint: string

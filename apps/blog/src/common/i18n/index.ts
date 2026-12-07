@@ -1,5 +1,5 @@
 import { createLocaleLoader, type LazyLocaleModuleCatalog } from "@bitcart/core/i18n"
-import { createLocaleActivation } from "@bitcart/tanstack-start-kit/i18n"
+import { createLocaleActivation } from "@bitcart/tanstack-app-sdk/i18n"
 import { UI_KIT_SOURCE_LOCALE_MESSAGES, loadUiKitMessages } from "@bitcart/ui-kit/i18n"
 import { i18n } from "@lingui/core"
 

@@ -6,7 +6,7 @@ import { z } from "zod"
 import {
   CATALOG_ENTRY_SELFCONTAINED_CATEGORY_IDS,
   CATALOG_ENTRY_SUPERCATEGORY_ID,
-} from "@/entities/catalog"
+} from "#/entities/catalog"
 
 import { FORM_CONFIG } from "../constants"
 

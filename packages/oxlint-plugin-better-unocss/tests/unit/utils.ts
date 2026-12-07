@@ -1,7 +1,10 @@
 import { unocssOxlintConfig } from "@bitcart/configs/supplementary/unocss-oxlint"
 
-import { DEFAULT_CLASS_AGGREGATION_UTILS, DEFAULT_CLASS_AGGREGATOR_FN } from "#/constants"
-import type { ClassFormatOptions, ClassStringSelection } from "#/types"
+import {
+  DEFAULT_CLASS_AGGREGATION_UTILS,
+  DEFAULT_CLASS_AGGREGATOR_FN,
+} from "#package/src/constants"
+import type { ClassFormatOptions, ClassStringSelection } from "#package/src/types"
 
 /**
  * Returns the options set for `rule` by the shared config, `unocssOxlintConfig`.

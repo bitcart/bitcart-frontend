@@ -13,8 +13,8 @@ import {
 } from "@bitcart/ui-kit/components"
 import { values } from "remeda"
 
-import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } from "@/common/types"
-import { defineStory } from "@/common/ui/story-factory"
+import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } from "#/common/types"
+import { defineStory } from "#/common/ui/story-factory"
 
 const DEFAULT_PROPS = {
   children: (

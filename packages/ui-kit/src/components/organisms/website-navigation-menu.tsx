@@ -4,8 +4,8 @@ import { useLingui } from "@lingui/react/macro"
 import { MoreHorizontal } from "lucide-react"
 import { useCallback, useMemo } from "react"
 
-import { useCurrentBreakpoint, useLayoutContext } from "@/hooks"
-import { getTargetBlankA11yHint } from "@/utils"
+import { useCurrentBreakpoint, useLayoutContext } from "#/hooks"
+import { getTargetBlankA11yHint } from "#/utils"
 
 import { Button } from "../atoms/button"
 import {

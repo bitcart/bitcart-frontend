@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 
 import { oklchTripletToHex } from "@bitcart/core/colors"
 
-import { extractHexAnnotatedOklchTriplets } from "@/common"
+import { extractHexAnnotatedOklchTriplets } from "#/common"
 
 import type { GenericUnitTestTemplate } from "../types"
 

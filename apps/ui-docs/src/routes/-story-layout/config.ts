@@ -1,6 +1,6 @@
 import { defineGetLayoutConfig } from "@bitcart/ui-kit/utils"
 
-import { APP_CANONICAL_NAME } from "@/common/constants"
+import { APP_CANONICAL_NAME } from "#/common/constants"
 
 export const getStoryLayoutConfig = defineGetLayoutConfig(() => ({
   i18n: {

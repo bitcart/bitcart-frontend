@@ -8,12 +8,12 @@ import { staticFunctionMiddleware } from "@tanstack/start-static-server-function
 import { useFumadocsLoader } from "fumadocs-core/source/client"
 import { Suspense } from "react"
 
-import { APP_SOURCE_PUBLIC_REPO_DIRECTORY } from "@/common/constants"
-import { LocaleSelector } from "@/common/ui/components"
-import { slugsToMarkdownPath } from "@/common/utils"
-import { contentSource } from "@/content"
-import { getBaseLayoutProps } from "@/routes/-layout/config"
-import { docPageLoader } from "@/routes/-layout/doc-page"
+import { APP_SOURCE_PUBLIC_REPO_DIRECTORY } from "#/common/constants"
+import { LocaleSelector } from "#/common/ui/components"
+import { slugsToMarkdownPath } from "#/common/utils"
+import { contentSource } from "#/content"
+import { getBaseLayoutProps } from "#/routes/-layout/config"
+import { docPageLoader } from "#/routes/-layout/doc-page"
 
 export const Route = createFileRoute("/$")({
   component: Page,

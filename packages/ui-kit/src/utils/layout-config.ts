@@ -1,4 +1,4 @@
-import type { LayoutConfig } from "@/types"
+import type { LayoutConfig } from "#/types"
 
 //* FIXME: Explore the possible solutions for eliminating the need for a config factory
 /**

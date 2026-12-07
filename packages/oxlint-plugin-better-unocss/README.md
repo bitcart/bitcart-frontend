@@ -33,7 +33,7 @@ export default defineConfig({
 
       {
         ...CLASS_STRING_SELECTION,
-        classAggregatorFn: { import: "cn", from: "@/utils" },
+        classAggregatorFn: { import: "cn", from: "#/utils" },
         printWidth: 100,
       },
     ],

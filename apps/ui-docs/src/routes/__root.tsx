@@ -1,11 +1,11 @@
-import { getFontPreloadLink } from "@bitcart/tanstack-start-kit/metadata"
+import { getFontPreloadLink } from "@bitcart/tanstack-app-sdk/metadata"
 import interLatinFont from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url"
 import { RootProvider } from "@fumadocs/base-ui/provider/tanstack"
 import { I18nProvider } from "@lingui/react"
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router"
 
-import { i18n } from "@/common/i18n"
-import { SearchDialog } from "@/common/ui/components"
+import { i18n } from "#/common/i18n"
+import { SearchDialog } from "#/common/ui/components"
 
 import appCss from "./-layout/app.css?url"
 import unoCss from "./-layout/uno.generated.css?url"

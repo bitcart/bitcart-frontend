@@ -18,10 +18,10 @@ Bitcart frontend monorepo containing web applications, shared packages and app t
 - **packages/hooks** — Framework- and presentation-agnostic, SSR-safe React hooks
 - **packages/oxlint-plugin-better-unocss** — Oxlint plugin formatting UnoCSS class strings and reporting conflicting, restricted or dynamic classes
 - **packages/qa** — Shared Playwright E2E utilities, test templates, testid constants, and unit test mocks
-- **packages/tanstack-start-kit** — Shared TanStack Start head metadata, navigation, i18n activation, route error handling, 404 tracking, Fumadocs page preloading
+- **packages/tanstack-app-sdk** — Shared TanStack Start head metadata, navigation, i18n activation, route error handling, 404 tracking, Fumadocs page preloading
 - **packages/ui-kit** — Reusable React component library (atomic design: atoms/molecules/organisms/templates) with shadcn/ui + UnoCSS
 - **packages/unocss-kit** — UnoCSS tooling, including the custom styling preset
-- **packages/vike-kit** — Shared Vike configuration, i18n, navigation, 404 tracking, metadata
+- **packages/vike-app-sdk** — Shared Vike configuration, i18n, navigation, 404 tracking, metadata
 - **templates/vike-app** — Minimal Vike application boilerplate
 
 ## Commands
@@ -111,10 +111,9 @@ TanStack Store (`@tanstack/store` with `@tanstack/react-store`) for client-only 
 
 - **Package manager:** pnpm (strict catalog mode for dependency versions in `pnpm-workspace.yaml`)
 - **Task runner:** Nx for caching and orchestration across workspace packages
-- **Path aliases:** `@/*` → `./src/*` per app; `@bitcart/*` → workspace packages
 - **Scripts and configs:** TypeScript only — the repo has no `.js`, `.mjs` or `.cjs`. Node runs `.ts` directly (`#!/usr/bin/env node`). Fall back to JS only when a caller cannot load TypeScript, and then use `.js`. Every package's root tsconfig `include` ends with `"*.ts", ".*.ts"`. Keep the second entry: TypeScript wildcards skip dotfiles, and a bare `"*.ts"` would silently drop `.dependency-cruiser.ts`
 - **Formatting:** oxfmt, the only formatter — it handles all file types, not just JS/TS, so pass it any path. JS/TS style: no semicolons, double quotes, 100 char width
-- **Imports:** Ordered by: builtin → external → internal (`@bitcart/*`) → siblings/parent
+- **Tests:** Each workspace member keeps its test tooling in `tests/`: Playwright specs in `tests/e2e/` with `playwright.config.ts` in the member root, the Vitest config and setup in `tests/unit/`, and the shared `PACKAGE_DIR_PATH` and `REPO_DIR_PATH` in `tests/common/`. Unit specs stay next to their sources as `*.spec.ts(x)`, and the root `vitest.config.ts` runs every `tests/unit/vitest.config.ts` as a project
 - **Validation:** Zod 4 with its classic API (`import { z } from "zod"`). Use Zod 4 APIs only: Zod 3 idioms, such as `[T, ...T[]]` casts for `z.enum`, are outdated ([migration guide](https://zod.dev/v4/changelog))
 - **Unused params:** Prefix with `_` (e.g., `_event`)
 - **Components:** Add new shadcn primitives via `just add-ui-kit-components <component>`

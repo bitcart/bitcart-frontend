@@ -9,10 +9,12 @@
     "types": ["node", "vite/client"],
 
     "paths": {
-      "@/*": ["./src/*"]
+      "#/*": ["./src/*"],
+      "#package/*": ["./*"],
+      "#tests/*": ["./tests/*"]
     }
   },
 
   "exclude": ["dist", "node_modules"],
-  "include": ["src", "e2e", "scripts", "*.ts", ".*.ts"]
+  "include": ["src", "tests", "scripts", "*.ts", ".*.ts"]
 }

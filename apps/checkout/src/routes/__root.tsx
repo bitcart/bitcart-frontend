@@ -1,7 +1,7 @@
 import { useIsClient } from "@bitcart/hooks"
-import { useI18nInitialization } from "@bitcart/tanstack-start-kit/i18n"
-import { getDocumentHead, getFontPreloadLink } from "@bitcart/tanstack-start-kit/metadata"
-import { Link, useClientRoute } from "@bitcart/tanstack-start-kit/navigation"
+import { useI18nInitialization } from "@bitcart/tanstack-app-sdk/i18n"
+import { getDocumentHead, getFontPreloadLink } from "@bitcart/tanstack-app-sdk/metadata"
+import { Link, useClientRoute } from "@bitcart/tanstack-app-sdk/navigation"
 import { LayoutContainer, Toaster } from "@bitcart/ui-kit/components"
 import { LayoutContextProvider, ThemeProvider } from "@bitcart/ui-kit/providers"
 import { cn } from "@bitcart/unocss-kit/utils"
@@ -31,7 +31,6 @@ import { isEmbeddedByLoader, useEmbedEscapeClose } from "#/common/integrations/e
 import { TanStackQueryDevtools } from "#/common/integrations/tanstack-query"
 
 import { getLayoutConfig } from "./-layout/config"
-
 import unoCss from "./-layout/uno.generated.css?url"
 
 interface CheckoutRouterContext {

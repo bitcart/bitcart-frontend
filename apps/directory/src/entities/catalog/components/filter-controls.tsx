@@ -2,7 +2,7 @@ import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { useCallback } from "react"
 
-import { directoryClient, directoryHooks } from "@/common/data/bitcart/directory"
+import { directoryClient, directoryHooks } from "#/common/data/bitcart/directory"
 
 import type { CatalogEntryCategoryFilterState, CatalogLookup } from "../types"
 import { CatalogEntryCategoryIcon } from "./category-icon"

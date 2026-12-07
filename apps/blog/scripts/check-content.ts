@@ -3,7 +3,11 @@
 import { getTableOfContents } from "fumadocs-core/content/toc"
 import { printErrors, validateFiles } from "next-validate-link"
 
-import { FRONTMATTER_PATTERN, getSitePages, readPostFiles } from "../src/common/content/files.ts"
+import {
+  FRONTMATTER_PATTERN,
+  getSitePages,
+  readPostFiles,
+} from "#package/src/common/content/files.ts"
 
 const POSTS_DIR = new URL("../content/posts", import.meta.url).pathname
 

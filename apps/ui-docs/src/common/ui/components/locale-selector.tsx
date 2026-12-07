@@ -3,7 +3,7 @@ import { LocaleSelector as LocaleSelectorComponent } from "@bitcart/ui-kit/compo
 import { useLingui } from "@lingui/react"
 import { useCallback } from "react"
 
-import { APP_LOCALE_IDS, localeActivation } from "@/common/i18n"
+import { APP_LOCALE_IDS, localeActivation } from "#/common/i18n"
 
 /**
  * UI Kit locale selector wired to the docs app's runtime-only locale switching:

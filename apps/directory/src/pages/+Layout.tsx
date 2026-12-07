@@ -1,13 +1,13 @@
 import { WebsiteLayout } from "@bitcart/ui-kit/components"
 import type { WithChildren } from "@bitcart/ui-kit/types"
-import { useHandleLocaleChange, useI18nInitialization } from "@bitcart/vike-kit/i18n"
-import { Link, useClientRoute } from "@bitcart/vike-kit/navigation"
+import { useHandleLocaleChange, useI18nInitialization } from "@bitcart/vike-app-sdk/i18n"
+import { Link, useClientRoute } from "@bitcart/vike-app-sdk/navigation"
 import { i18n as globalI18n } from "@lingui/core"
 import { I18nProvider, useLingui } from "@lingui/react"
 import { useMemo } from "react"
 import { useHydrated } from "vike-react/useHydrated"
 
-import { APP_LOCALE_IDS } from "@/app.config"
+import { APP_LOCALE_IDS } from "#/app.config"
 
 import { getLayoutConfig } from "./layout.config"
 

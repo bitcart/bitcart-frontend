@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router"
 
-import { markdownPathToSlugs } from "@/common/utils"
-import { contentSource, getLLMText } from "@/content"
+import { markdownPathToSlugs } from "#/common/utils"
+import { contentSource, getLLMText } from "#/content"
 
 export const Route = createFileRoute("/{$}.md")({
   server: {

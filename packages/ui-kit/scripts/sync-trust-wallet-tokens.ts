@@ -8,7 +8,8 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { promisify } from "node:util"
 
-import { normalizeTokenAddress } from "../src/coin-icons/shards"
+import { normalizeTokenAddress } from "#package/src/coin-icons/shards"
+
 import {
   COIN_ICON_NETWORKS,
   TRUST_WALLET_TOKENS_PATH,

@@ -2,7 +2,7 @@ import { cn } from "@bitcart/unocss-kit/utils"
 import type { IconComponentProps } from "@web3icons/react"
 import { Suspense } from "react"
 
-import { web3icons, web3iconsWithBackgroundVariant } from "@/common/ui/components"
+import { web3icons, web3iconsWithBackgroundVariant } from "#/common/ui/components"
 
 const DEFAULT_ICON_SIZE_PX = 40
 

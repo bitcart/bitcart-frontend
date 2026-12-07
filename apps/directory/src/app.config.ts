@@ -2,9 +2,10 @@ import { PSEUDO_LOCALE_ID, type PosixLocaleIdMap } from "@bitcart/core/i18n"
 import type { StaticDocumentMetadata } from "@bitcart/core/metadata"
 import { t } from "@lingui/core/macro"
 
-import { BRAND_UMBRELLA_NAME } from "@/common/constants"
+import { SUPPORTED_LOCALE_IDS } from "#package/constants"
 
-import { SUPPORTED_LOCALE_IDS } from "../constants"
+import { BRAND_UMBRELLA_NAME } from "#/common/constants"
+
 import { env } from "./env"
 
 export { SUPPORTED_LOCALE_IDS }

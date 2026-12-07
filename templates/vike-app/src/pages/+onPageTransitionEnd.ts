@@ -1,3 +1,3 @@
-import { createOnPageTransitionEnd } from "@bitcart/vike-kit/lifecycle/page-transition-end"
+import { createOnPageTransitionEnd } from "@bitcart/vike-app-sdk/lifecycle/page-transition-end"
 
 export const onPageTransitionEnd = createOnPageTransitionEnd()

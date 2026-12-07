@@ -6,7 +6,7 @@ import type {
   LayoutConfig,
   LayoutNavigationConfig,
   NavigationCatalog,
-} from "@/types"
+} from "#/types"
 
 export type LayoutContextValue = {
   /**

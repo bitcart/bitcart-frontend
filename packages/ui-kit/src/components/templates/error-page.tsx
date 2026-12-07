@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro"
 import { AlertCircle, Home, Lock, RefreshCw, ShieldAlert } from "lucide-react"
 import { useMemo } from "react"
 
-import type { ErrorDisplayAttributes } from "@/types"
+import type { ErrorDisplayAttributes } from "#/types"
 
 import { Button } from "../atoms/button"
 import { LinkButton } from "../atoms/link-button"

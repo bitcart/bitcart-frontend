@@ -1,4 +1,4 @@
-import type { ActionDescriptor } from "@/types"
+import type { ActionDescriptor } from "#/types"
 
 import { Button } from "../atoms/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../atoms/card"

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react"
 
-import { directoryHooks } from "@/common/data/bitcart/directory"
+import { directoryHooks } from "#/common/data/bitcart/directory"
 
 import type { CatalogEntryCategoryFilterState, CatalogLookup } from "../types"
 

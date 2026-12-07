@@ -4,7 +4,7 @@ import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon } from "lucide-react"
 
-import type { LucideIconProps } from "@/types"
+import type { LucideIconProps } from "#/types"
 
 export const Spinner: React.FC<LucideIconProps> = ({ className, ...props }) => {
   const { t } = useLingui()

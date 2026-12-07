@@ -3,8 +3,8 @@ import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 import { ExternalLink } from "lucide-react"
 
-import { useLayoutContext } from "@/hooks"
-import { getTargetBlankA11yHint } from "@/utils"
+import { useLayoutContext } from "#/hooks"
+import { getTargetBlankA11yHint } from "#/utils"
 
 import { FIGURE_FRAME_CLASS_NAME } from "./figure-styles"
 

@@ -4,8 +4,8 @@ import { i18n } from "@lingui/core"
 import { t } from "@lingui/core/macro"
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo"
 
-import { APP_LOCALE_IDS } from "@/app.config"
-import { BRAND_UMBRELLA_NAME, PROJECT_CANONICAL_NAME } from "@/common/constants"
+import { APP_LOCALE_IDS } from "#/app.config"
+import { BRAND_UMBRELLA_NAME, PROJECT_CANONICAL_NAME } from "#/common/constants"
 
 export const getLayoutConfig = (): LayoutConfig => ({
   i18n: {

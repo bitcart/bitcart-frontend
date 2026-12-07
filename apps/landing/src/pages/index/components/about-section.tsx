@@ -5,7 +5,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { Heart, Loader } from "lucide-react"
 import { useCallback, useState } from "react"
 
-import { env } from "@/env"
+import { env } from "#/env"
 
 const DONATION_PRICE = 5
 const PAID_INVOICE_STATUSES = new Set(["paid", "confirmed", "complete"])

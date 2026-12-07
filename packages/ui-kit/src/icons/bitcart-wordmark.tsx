@@ -1,7 +1,7 @@
 import { cn } from "@bitcart/unocss-kit/utils"
 import { useId } from "react"
 
-import type { CustomIconComponent } from "@/types"
+import type { CustomIconComponent } from "#/types"
 
 //! The letters ignore the theme and follow the media kit's lockups: `#2f0e4f` (the SVG's own
 //! `color`) on light surfaces, white on dark ones. The gradient mark is the same in both. It is

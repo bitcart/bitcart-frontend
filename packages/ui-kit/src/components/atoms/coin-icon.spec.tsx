@@ -1,7 +1,7 @@
 import { act, cleanup, render } from "@testing-library/react"
 import { afterEach, describe, expect, test } from "vitest"
 
-import { resolveCoinIcon } from "@/coin-icons/resolve"
+import { resolveCoinIcon } from "#/coin-icons/resolve"
 
 import { CoinIcon } from "./coin-icon"
 

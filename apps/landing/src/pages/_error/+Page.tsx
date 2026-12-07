@@ -1,6 +1,6 @@
 import { ErrorPageTemplate } from "@bitcart/ui-kit/components"
 import type { ErrorDisplayAttributes } from "@bitcart/ui-kit/types"
-import { useNotFoundTracking } from "@bitcart/vike-kit/telemetry"
+import { useNotFoundTracking } from "@bitcart/vike-app-sdk/telemetry"
 import { useLingui } from "@lingui/react/macro"
 import { useMemo } from "react"
 import { usePageContext } from "vike-react/usePageContext"

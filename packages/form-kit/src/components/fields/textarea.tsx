@@ -11,7 +11,7 @@ import {
 } from "@bitcart/ui-kit/components"
 import { useCallback, useMemo } from "react"
 
-import { useFieldContext } from "@/contexts/form"
+import { useFieldContext } from "#/contexts/form"
 
 export type TextareaFieldInputAddonProps = Omit<InputGroupAddonProps, "align"> & {
   align?: "block-start" | "block-end"

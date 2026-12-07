@@ -1,7 +1,7 @@
 import { type WithLocaleId, getLocaleDisplayName } from "@bitcart/core/i18n"
 import { expect } from "@playwright/test"
 
-import { LOCALE_SELECTOR_TRIGGER_TESTID, type WithPageCatalog, type WithRoute } from "@/common"
+import { LOCALE_SELECTOR_TRIGGER_TESTID, type WithPageCatalog, type WithRoute } from "#/common"
 
 import type { GenericE2ETestTemplate } from "../types"
 import {

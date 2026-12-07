@@ -1,0 +1,21 @@
+{
+  "extends": [
+    "@bitcart/configs/by-package-type/lib-ts",
+    "@bitcart/configs/by-view-layer/react-ts",
+    "@bitcart/configs/by-target-platform/browser-ts"
+  ],
+
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "types": ["node"],
+
+    "paths": {
+      "#/*": ["./src/*"],
+      "#package/*": ["./*"]
+    }
+  },
+
+  "exclude": ["dist", "node_modules"],
+  "include": ["src", "*.ts", ".*.ts"]
+}

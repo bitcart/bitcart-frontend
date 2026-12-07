@@ -8,9 +8,9 @@ type AppKnipConfig = Omit<WorkspaceProjectConfig, "entry" | "project"> & {
 export const APP_CONFIG_FILE_ENTRIES: string[] = ["*.config.ts", "node-env.ts"]
 
 export const appKnipConfig: AppKnipConfig = {
-  entry: [...APP_CONFIG_FILE_ENTRIES, "e2e/**/*.spec.ts"],
+  entry: [...APP_CONFIG_FILE_ENTRIES, "tests/e2e/**/*.spec.ts"],
 
-  project: ["src/**/*.{ts,tsx}", "e2e/**/*.{ts,tsx}"],
+  project: ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
 
   //* Knip loads Vite configs from the workspace root, where `lingui()` finds no Lingui config and
   //* Vike crawls every app as one. Listing `vite.config.ts` as an entry tracks its imports instead.

@@ -8,7 +8,9 @@
   "type": "module",
   "sideEffects": false,
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package/*": "./*",
+    "#tests/*": "./tests/*"
   },
   "exports": {
     "./auth": {

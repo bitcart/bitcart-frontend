@@ -1,7 +1,7 @@
-import { createHead } from "@bitcart/vike-kit/metadata"
+import { createHead } from "@bitcart/vike-app-sdk/metadata"
 
-import { APP_POSIX_LOCALE_ID_MAP } from "@/app.config"
-import { BRAND_X_HANDLE, PROJECT_CANONICAL_NAME } from "@/common/constants"
+import { APP_POSIX_LOCALE_ID_MAP } from "#/app.config"
+import { BRAND_X_HANDLE, PROJECT_CANONICAL_NAME } from "#/common/constants"
 
 const Head = createHead({
   ogSiteName: PROJECT_CANONICAL_NAME,

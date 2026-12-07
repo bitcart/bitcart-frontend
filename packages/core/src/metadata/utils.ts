@@ -1,7 +1,7 @@
 import { entries, isDefined } from "remeda"
 import type { Blog, BlogPosting, BreadcrumbList, WithContext } from "schema-dts"
 
-import { definedEntries } from "@/common/utils"
+import { definedEntries } from "#/common/utils"
 
 import type { AccountHandle } from "../common/types"
 import {

@@ -3,7 +3,7 @@ import { cn } from "@bitcart/unocss-kit/utils"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { Plus } from "lucide-react"
 
-import { CatalogFilter, CatalogOverview, useCatalogLookup } from "@/entities/catalog"
+import { CatalogFilter, CatalogOverview, useCatalogLookup } from "#/entities/catalog"
 
 export default function Page() {
   const { t } = useLingui()

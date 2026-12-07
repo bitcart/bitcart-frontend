@@ -14,10 +14,12 @@
 
     "paths": {
       "#/*": ["./src/*"],
+      "#package/*": ["./*"],
+      "#tests/*": ["./tests/*"],
       "collections/*": ["./.source/*"]
     }
   },
 
   "exclude": [".output", "node_modules"],
-  "include": ["src", "e2e", "scripts", "*.ts", ".*.ts", "**/*.mdx"]
+  "include": ["src", "tests", "scripts", "*.ts", ".*.ts", "**/*.mdx"]
 }

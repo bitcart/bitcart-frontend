@@ -10,7 +10,7 @@ import {
 } from "@bitcart/ui-kit/components"
 import { useCallback, useMemo } from "react"
 
-import { useFieldContext } from "@/contexts/form"
+import { useFieldContext } from "#/contexts/form"
 
 export type TextFieldInputAddonProps = Omit<InputGroupAddonProps, "align"> & {
   align?: "inline-start" | "inline-end"

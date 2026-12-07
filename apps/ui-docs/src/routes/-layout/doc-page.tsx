@@ -1,4 +1,4 @@
-import { createPagePreloader } from "@bitcart/tanstack-start-kit/fumadocs"
+import { createPagePreloader } from "@bitcart/tanstack-app-sdk/fumadocs"
 import {
   DocsBody,
   DocsDescription,
@@ -12,7 +12,7 @@ import browserCollections from "collections/browser"
 import {
   APP_CONTENT_ROOT_ROUTE,
   APP_SOURCE_PUBLIC_REPO_CONTENT_DIRECTORY,
-} from "@/common/constants"
+} from "#/common/constants"
 
 import { getMDXComponents } from "./mdx"
 

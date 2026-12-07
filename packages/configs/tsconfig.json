@@ -1,5 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "./src/by-target-platform/nodejs-ts.json",
+
+  "compilerOptions": {
+    "paths": {
+      "#package/*": ["./*"]
+    }
+  },
+
   "include": ["src", "*.ts", ".*.ts"]
 }

@@ -9,7 +9,7 @@ import {
   type WithRoute,
   type WithStartRoute,
   UI_THEME_MOBILE_TOGGLE_TESTID,
-} from "@/common"
+} from "#/common"
 
 import type { GenericE2ETestTemplate } from "../types"
 import { alternatePagePath, getTestIdSelector, waitUntilHydrated } from "../utils"

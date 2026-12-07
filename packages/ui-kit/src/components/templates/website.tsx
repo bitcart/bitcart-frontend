@@ -3,8 +3,8 @@ import { useIsClient } from "@bitcart/hooks"
 import { cn } from "@bitcart/unocss-kit/utils"
 import { useLingui } from "@lingui/react/macro"
 
-import { useCurrentBreakpoint, useSoftKeyboardTracker } from "@/hooks"
-import { LayoutContextProvider, ThemeProvider, type LayoutContextProviderProps } from "@/providers"
+import { useCurrentBreakpoint, useSoftKeyboardTracker } from "#/hooks"
+import { LayoutContextProvider, ThemeProvider, type LayoutContextProviderProps } from "#/providers"
 
 import { FloatingActionButton } from "../atoms/floating-action-button"
 import { LayoutContainer } from "../atoms/layout-container"

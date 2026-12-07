@@ -15,14 +15,22 @@
     "order": "asc",
     "ignoreCase": true,
 
+    "customGroups": [
+      {
+        "groupName": "namedSubpath",
+        "elementNamePattern": ["#?*/**"]
+      }
+    ],
+
     "groups": [
       "builtin",
       "external",
+      "namedSubpath",
       "internal",
       ["parent", "sibling"],
       "index",
-      "style",
-      "unknown"
+      "unknown",
+      ["side_effect", "side_effect_style"]
     ]
   },
 

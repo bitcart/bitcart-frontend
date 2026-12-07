@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
 
-import { LAYOUT_CONTAINER_TESTID } from "@/common"
+import { LAYOUT_CONTAINER_TESTID } from "#/common"
 
 /**
  * Waits until React has fully hydrated the page by checking for the

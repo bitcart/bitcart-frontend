@@ -8,16 +8,16 @@ const chromiumArgs = process.env.PLAYWRIGHT_CHROMIUM_NO_ZYGOTE ? ["--no-zygote"]
 
 //* https://playwright.dev/docs/test-configuration
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./tests/e2e",
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
   workers: isCI ? 1 : undefined,
-  outputDir: "./e2e/test-results",
+  outputDir: "./tests/e2e/test-results",
 
   reporter: isCI
-    ? [["html", { open: "never", outputFolder: "./e2e/playwright-report" }], ["github"]]
-    : [["html", { open: "never", outputFolder: "./e2e/playwright-report" }]],
+    ? [["html", { open: "never", outputFolder: "./tests/e2e/playwright-report" }], ["github"]]
+    : [["html", { open: "never", outputFolder: "./tests/e2e/playwright-report" }]],
 
   use: {
     baseURL: "http://localhost:3002",

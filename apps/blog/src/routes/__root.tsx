@@ -5,8 +5,8 @@ import {
   serializeViewportParams,
 } from "@bitcart/core/metadata"
 import { useIsClient } from "@bitcart/hooks"
-import { getFontPreloadLink } from "@bitcart/tanstack-start-kit/metadata"
-import { Link, useClientRoute } from "@bitcart/tanstack-start-kit/navigation"
+import { getFontPreloadLink } from "@bitcart/tanstack-app-sdk/metadata"
+import { Link, useClientRoute } from "@bitcart/tanstack-app-sdk/navigation"
 import { LayoutContainer, WebsiteFooter } from "@bitcart/ui-kit/components"
 import { LayoutContextProvider, ThemeProvider } from "@bitcart/ui-kit/providers"
 import interLatinFont from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url"
@@ -22,7 +22,6 @@ import { i18n } from "#/common/i18n"
 import { ErrorPage, NotFoundPage } from "./-layout/components/error-pages"
 import { SiteHeader } from "./-layout/components/site-header"
 import { getLayoutConfig } from "./-layout/config"
-
 import unoCss from "./-layout/uno.generated.css?url"
 
 export const Route = createRootRoute({

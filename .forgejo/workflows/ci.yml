@@ -67,8 +67,8 @@ jobs:
         with:
           name: e2e-results
           path: |
-            apps/*/e2e/playwright-report/
-            apps/*/e2e/screenshots/
+            apps/*/tests/e2e/playwright-report/
+            apps/*/tests/e2e/screenshots/
           retention-days: 1
 
   upload-e2e-artifacts:
@@ -89,11 +89,11 @@ jobs:
       - uses: actions/upload-artifact@c6a366c94c3e0affe28c06c8df20a878f24da3cf # v3.2.2
         with:
           name: playwright-report-${{ matrix.app }}
-          path: ${{ matrix.app }}/e2e/playwright-report/
+          path: ${{ matrix.app }}/tests/e2e/playwright-report/
           retention-days: 14
 
       - uses: actions/upload-artifact@c6a366c94c3e0affe28c06c8df20a878f24da3cf # v3.2.2
         with:
           name: screenshots-${{ matrix.app }}
-          path: ${{ matrix.app }}/e2e/screenshots/
+          path: ${{ matrix.app }}/tests/e2e/screenshots/
           retention-days: 14

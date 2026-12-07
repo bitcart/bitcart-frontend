@@ -3,8 +3,8 @@ import { useLingui } from "@lingui/react/macro"
 import { useMemo } from "react"
 import { prop, sortBy } from "remeda"
 
-import { useLayoutContext } from "@/hooks"
-import { getLayoutRegionNavigationDirectory, getTargetBlankA11yHint } from "@/utils"
+import { useLayoutContext } from "#/hooks"
+import { getLayoutRegionNavigationDirectory, getTargetBlankA11yHint } from "#/utils"
 
 export type WebsiteFooterProps = {
   classNames?: { root?: string }

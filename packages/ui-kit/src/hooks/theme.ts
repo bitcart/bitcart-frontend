@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react"
 
-import { THEME_MODE_MUTATION_OBSERVATION_SCOPE } from "@/constants"
-import type { BasicThemeMode } from "@/types"
+import { THEME_MODE_MUTATION_OBSERVATION_SCOPE } from "#/constants"
+import type { BasicThemeMode } from "#/types"
 
 export { useTheme, type UseThemeProps } from "next-themes"
 

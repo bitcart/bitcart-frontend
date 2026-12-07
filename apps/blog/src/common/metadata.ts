@@ -7,7 +7,7 @@ import {
   type JsonLdOrganization,
   type StaticDocumentMetadata,
 } from "@bitcart/core/metadata"
-import { getDocumentHead } from "@bitcart/tanstack-start-kit/metadata"
+import { getDocumentHead } from "@bitcart/tanstack-app-sdk/metadata"
 import { t } from "@lingui/core/macro"
 
 import {

@@ -1,6 +1,6 @@
 import { LAYOUT_CONTAINER_TESTID } from "@bitcart/qa"
 
-import { useLayoutContext } from "@/hooks"
+import { useLayoutContext } from "#/hooks"
 
 export type LayoutContainerProps = React.ComponentProps<"div"> & {}
 

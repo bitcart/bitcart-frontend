@@ -11,7 +11,7 @@ import {
 } from "@bitcart/ui-kit/components"
 import { useMemo } from "react"
 
-import { useFieldContext } from "@/contexts/form"
+import { useFieldContext } from "#/contexts/form"
 
 import type { SelectOption } from "../types"
 

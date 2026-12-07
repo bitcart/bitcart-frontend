@@ -1,10 +1,10 @@
 import { Button, CtaSection, type CtaSectionProps } from "@bitcart/ui-kit/components"
-import { type PageErrorFallbackProps } from "@bitcart/vike-kit/navigation"
+import { type PageErrorFallbackProps } from "@bitcart/vike-app-sdk/navigation"
 import { useLingui } from "@lingui/react/macro"
 import { AlertCircle, ExternalLinkIcon, Loader } from "lucide-react"
 import { withFallback } from "vike-react-query"
 
-import { CoinCatalogOverview, useCoinCatalogLookup } from "@/entities/coin-catalog"
+import { CoinCatalogOverview, useCoinCatalogLookup } from "#/entities/coin-catalog"
 
 import { AdditionalInfoSection } from "./components/additional-info-section"
 import { Hero } from "./components/hero"

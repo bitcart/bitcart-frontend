@@ -1,8 +1,8 @@
 import { useMemo } from "react"
 
-import { LayoutContext, type LayoutContextValue } from "@/contexts/layout"
-import type { LayoutConfig, NavigationCatalog } from "@/types"
-import { extractNavigationCatalog, getLayoutRegionNavigationDirectory } from "@/utils"
+import { LayoutContext, type LayoutContextValue } from "#/contexts/layout"
+import type { LayoutConfig, NavigationCatalog } from "#/types"
+import { extractNavigationCatalog, getLayoutRegionNavigationDirectory } from "#/utils"
 
 export type LayoutContextProviderProps = {
   /**

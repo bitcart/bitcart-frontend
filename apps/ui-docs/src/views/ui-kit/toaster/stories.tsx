@@ -2,8 +2,8 @@ import { Button, Toaster, type ToasterProps } from "@bitcart/ui-kit/components"
 import { toast } from "@bitcart/ui-kit/utils"
 import { values } from "remeda"
 
-import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } from "@/common/types"
-import { defineStory } from "@/common/ui/story-factory"
+import type { StoryComponentVariantPresetMap, StoryComponentVariantPresets } from "#/common/types"
+import { defineStory } from "#/common/ui/story-factory"
 
 const STORY_TOASTER_ID = "ui-kit-toaster-story"
 

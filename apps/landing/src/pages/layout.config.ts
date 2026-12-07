@@ -7,8 +7,8 @@ import { InstagramLogoIcon } from "@phosphor-icons/react/dist/csr/InstagramLogo"
 import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/csr/LinkedinLogo"
 import { RedditLogoIcon } from "@phosphor-icons/react/dist/csr/RedditLogo"
 
-import { APP_LOCALE_IDS } from "@/app.config"
-import { BRAND_UMBRELLA_NAME, PROJECT_CANONICAL_NAME } from "@/common/constants"
+import { APP_LOCALE_IDS } from "#/app.config"
+import { BRAND_UMBRELLA_NAME, PROJECT_CANONICAL_NAME } from "#/common/constants"
 
 export const getLayoutConfig = defineGetLayoutConfig((i18n: I18n) => ({
   i18n: {

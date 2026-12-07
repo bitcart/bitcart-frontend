@@ -9,8 +9,8 @@ import {
 } from "lucide-react"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 
-import { useDocumentThemeMode, useTheme } from "@/hooks"
-import { isThemeMode } from "@/utils"
+import { useDocumentThemeMode, useTheme } from "#/hooks"
+import { isThemeMode } from "#/utils"
 
 export type { ToasterProps }
 

@@ -1,7 +1,7 @@
 import { cn } from "@bitcart/unocss-kit/utils"
 import { createElement, Suspense, use } from "react"
 
-import { resolveCoinIcon } from "@/coin-icons/resolve"
+import { resolveCoinIcon } from "#/coin-icons/resolve"
 
 export type CoinIconProps = {
   symbol: string

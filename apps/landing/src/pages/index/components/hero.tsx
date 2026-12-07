@@ -1,11 +1,11 @@
 import type { ClassName } from "@bitcart/core/types"
 import { LinkButton } from "@bitcart/ui-kit/components"
 import { cn } from "@bitcart/unocss-kit/utils"
-import { Link } from "@bitcart/vike-kit/navigation"
+import { Link } from "@bitcart/vike-app-sdk/navigation"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowRight, Coins, Rocket, Shield, Zap } from "lucide-react"
 
-import { PROJECT_CANONICAL_NAME } from "@/common/constants"
+import { PROJECT_CANONICAL_NAME } from "#/common/constants"
 
 import { Announcement } from "./announcement"
 

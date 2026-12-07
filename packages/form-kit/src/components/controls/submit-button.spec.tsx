@@ -5,7 +5,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest"
 import { z } from "zod"
 
-import { useAppForm } from "@/hooks"
+import { useAppForm } from "#/hooks"
 
 const contactSchema = z.object({ name: z.string().min(1), city: z.string().min(1) })
 

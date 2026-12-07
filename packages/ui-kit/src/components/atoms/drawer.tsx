@@ -10,8 +10,8 @@ import { cn } from "@bitcart/unocss-kit/utils"
 import { ChevronRightIcon } from "lucide-react"
 import { useContext } from "react"
 
-import { DrawerContext } from "@/contexts/drawer"
-import type { DrawerPosition } from "@/types"
+import { DrawerContext } from "#/contexts/drawer"
+import type { DrawerPosition } from "#/types"
 
 const DRAWER_SWIPE_DIRECTION_BY_POSITION: Record<
   DrawerPosition,

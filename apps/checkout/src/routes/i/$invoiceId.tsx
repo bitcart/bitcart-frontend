@@ -1,4 +1,4 @@
-import { useCatalogLoader } from "@bitcart/tanstack-start-kit/i18n"
+import { useCatalogLoader } from "@bitcart/tanstack-app-sdk/i18n"
 import { i18n } from "@lingui/core"
 import { createFileRoute } from "@tanstack/react-router"
 import { useCallback } from "react"

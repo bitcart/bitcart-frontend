@@ -1,4 +1,4 @@
-import { Link } from "@bitcart/tanstack-start-kit/navigation"
+import { Link } from "@bitcart/tanstack-app-sdk/navigation"
 
 import type { PostSummary } from "#/common/content/posts"
 import { getPostHref } from "#/common/navigation"

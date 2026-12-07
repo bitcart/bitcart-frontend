@@ -10,8 +10,8 @@ import { useLingui } from "@lingui/react"
 import { type VariantProps } from "class-variance-authority"
 import { createElement } from "react"
 
-import { useLayoutContext } from "@/hooks"
-import { getTargetBlankA11yHint } from "@/utils"
+import { useLayoutContext } from "#/hooks"
+import { getTargetBlankA11yHint } from "#/utils"
 
 import { buttonVariants } from "./button-variants"
 

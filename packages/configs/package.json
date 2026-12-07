@@ -2,6 +2,9 @@
   "name": "@bitcart/configs",
   "version": "1.0.0",
   "type": "module",
+  "imports": {
+    "#package/*": "./*"
+  },
   "exports": {
     "./base/dependency-cruiser": "./src/base/dependency-cruiser.ts",
     "./base/ts": "./src/base/ts.json",

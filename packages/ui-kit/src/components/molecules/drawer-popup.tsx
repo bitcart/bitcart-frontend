@@ -6,8 +6,8 @@ import { useLingui } from "@lingui/react/macro"
 import { XIcon } from "lucide-react"
 import { useContext } from "react"
 
-import { DrawerContext } from "@/contexts/drawer"
-import type { DrawerPosition } from "@/types"
+import { DrawerContext } from "#/contexts/drawer"
+import type { DrawerPosition } from "#/types"
 
 import { Button } from "../atoms/button"
 import { DrawerBackdrop, DrawerBar, DrawerPortal, DrawerViewport } from "../atoms/drawer"

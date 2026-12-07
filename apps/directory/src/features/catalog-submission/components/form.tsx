@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro"
 import { AtSign, ExternalLink } from "lucide-react"
 import { useMemo } from "react"
 
-import { directoryClient } from "@/common/data/bitcart/directory"
+import { directoryClient } from "#/common/data/bitcart/directory"
 
 import { FORM_CONFIG } from "../constants"
 import { useCatalogSubmissionForm } from "../hooks/form"

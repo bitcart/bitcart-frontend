@@ -155,7 +155,7 @@ export const createGetPaletteCSSVariables: (
 //* downloads the 73 KB Latin file, and the other scripts' files only for text that needs them.
 //* The `opsz` files carry the optical size axis too, which gives large text Inter's Display cut.
 //*
-//! Each app must preload only the Latin file: the Vike apps get that from `@bitcart/vike-kit`'s
+//! Each app must preload only the Latin file: the Vike apps get that from `@bitcart/vike-app-sdk`'s
 //! `onRenderHtml`, and the others from a preload link of their own.
 export const INTER_SUBSETS_PREFLIGHT: PresetBitcartPreflight = {
   getCSS: () => /* CSS */ `
