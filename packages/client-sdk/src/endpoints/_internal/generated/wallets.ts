@@ -126,7 +126,8 @@ export const walletsGetBalances = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? WalletsBalance.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? WalletsBalance.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -718,9 +719,10 @@ export const walletsListItems = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json")
-    ? OffsetPaginationDisplayWallet.parse(parsedBody)
-    : parsedBody
+  const data =
+    res.ok && contentType.includes("json")
+      ? OffsetPaginationDisplayWallet.parse(parsedBody)
+      : parsedBody
   return data
 }
 
@@ -968,7 +970,7 @@ export const walletsCreateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayWallet.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayWallet.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1299,7 +1301,7 @@ export const walletsGetItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayWallet.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayWallet.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1551,7 +1553,7 @@ export const walletsUpdateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayWallet.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayWallet.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1653,7 +1655,7 @@ export const walletsDeleteItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayWallet.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayWallet.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1876,7 +1878,8 @@ export const walletsGetWalletRate = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DecimalAsString.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DecimalAsString.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2153,7 +2156,8 @@ export const walletsGetWalletBalance = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? BalanceResponse.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? BalanceResponse.parse(parsedBody) : parsedBody
   return data
 }
 

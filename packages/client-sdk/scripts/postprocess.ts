@@ -100,11 +100,10 @@ const postprocessSchemas: Flow = () => {
 
 //* Repairs Orval's generated operations.
 //*
-//* The failure branch: Orval's own branch throws a message-less `Error` and runs `JSON.parse` over
-//* the response body unconditionally, unlike the success branch next to it, which parses only a
-//* JSON content type. A plain-text 500 or a proxy's HTML 502 therefore threw a `SyntaxError`
-//* before `status` was assigned, and every classifier in `src/utils.ts` read that `SyntaxError` as
-//* a foreign error. `createApiFailureError` replaces it.
+//* The failure branch: Orval's own branch throws a message-less `Error` and sets `info` only from a
+//* body parsing as JSON. `createApiFailureError` replaces it, keeping the body of a plain-text 500
+//* or a proxy's HTML 502 readable as `info` and giving every failure the message produced by
+//* `getNormalizedErrorMessage` in `src/utils/errors.ts`.
 //*
 //! The rewrite is a regex over Orval's output shape, which an upgrade can reshape silently.
 //! Every matched block is checked statement by statement, and the flow fails as soon as one block
@@ -118,9 +117,8 @@ const postprocessEndpoints: Flow = () => {
   //* What that branch must be made of for the replacement to mean the same thing.
   const FAILURE_STATEMENTS = [
     "new globalThis.Error()",
-    "const data",
-    "body ? JSON.parse(body) : {}",
-    "err.info = data",
+    "err.info = body ? JSON.parse(body) : {}",
+    "catch (cause)",
     "err.status = res.status",
   ]
 

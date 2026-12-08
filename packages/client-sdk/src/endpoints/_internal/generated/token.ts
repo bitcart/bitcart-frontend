@@ -124,7 +124,7 @@ export const tokenCreateToken = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? AuthResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? AuthResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -247,7 +247,8 @@ export const tokenGetTokens = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? OffsetPaginationToken.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? OffsetPaginationToken.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -922,7 +923,7 @@ export const tokenDeleteToken = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? Token.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? Token.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1023,7 +1024,7 @@ export const tokenGetCurrentToken = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? Token.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? Token.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1537,7 +1538,7 @@ export const tokenPatchToken = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? Token.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? Token.parse(parsedBody) : parsedBody
   return data
 }
 

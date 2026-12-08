@@ -128,7 +128,7 @@ export const usersMe = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -344,7 +344,7 @@ export const usersSetSettings = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -771,7 +771,8 @@ export const usersFinalizeEmailVerification = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? EmailVerifyResponse.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? EmailVerifyResponse.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1691,9 +1692,10 @@ export const usersListItems = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json")
-    ? OffsetPaginationDisplayUser.parse(parsedBody)
-    : parsedBody
+  const data =
+    res.ok && contentType.includes("json")
+      ? OffsetPaginationDisplayUser.parse(parsedBody)
+      : parsedBody
   return data
 }
 
@@ -1941,7 +1943,8 @@ export const usersCreateUser = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayUserWithToken.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayUserWithToken.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2265,7 +2268,7 @@ export const usersGetItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2513,7 +2516,7 @@ export const usersUpdateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2613,7 +2616,7 @@ export const usersDeleteItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayUser.parse(parsedBody) : parsedBody
   return data
 }
 

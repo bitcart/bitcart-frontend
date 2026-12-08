@@ -405,9 +405,10 @@ export const invoicesListItems = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json")
-    ? OffsetPaginationDisplayInvoice.parse(parsedBody)
-    : parsedBody
+  const data =
+    res.ok && contentType.includes("json")
+      ? OffsetPaginationDisplayInvoice.parse(parsedBody)
+      : parsedBody
   return data
 }
 
@@ -657,7 +658,8 @@ export const invoicesCreateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -988,7 +990,8 @@ export const invoicesGetItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1240,7 +1243,8 @@ export const invoicesUpdateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1342,7 +1346,8 @@ export const invoicesDeleteItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1552,7 +1557,8 @@ export const invoicesGetOrCreateInvoiceByOrderId = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1661,7 +1667,8 @@ export const invoicesUpdateInvoice = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayInvoice.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1873,7 +1880,7 @@ export const invoicesRefundInvoice = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayRefund.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayRefund.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1975,7 +1982,7 @@ export const invoicesGetRefund = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayRefund.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayRefund.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2229,7 +2236,7 @@ export const invoicesSubmitRefund = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayRefund.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayRefund.parse(parsedBody) : parsedBody
   return data
 }
 

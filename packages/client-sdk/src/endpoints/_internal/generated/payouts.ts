@@ -128,9 +128,10 @@ export const payoutsListItems = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json")
-    ? OffsetPaginationDisplayPayout.parse(parsedBody)
-    : parsedBody
+  const data =
+    res.ok && contentType.includes("json")
+      ? OffsetPaginationDisplayPayout.parse(parsedBody)
+      : parsedBody
   return data
 }
 
@@ -378,7 +379,7 @@ export const payoutsCreateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayPayout.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayPayout.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -709,7 +710,7 @@ export const payoutsGetItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayPayout.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayPayout.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -961,7 +962,7 @@ export const payoutsUpdateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayPayout.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayPayout.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1063,7 +1064,7 @@ export const payoutsDeleteItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayPayout.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayPayout.parse(parsedBody) : parsedBody
   return data
 }
 

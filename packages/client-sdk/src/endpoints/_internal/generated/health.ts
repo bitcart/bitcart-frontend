@@ -61,7 +61,7 @@ export const healthLive = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? HealthLive200.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? HealthLive200.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -274,7 +274,8 @@ export const healthReady = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? HealthReady200.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? HealthReady200.parse(parsedBody) : parsedBody
   return data
 }
 

@@ -128,9 +128,10 @@ export const filesListItems = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json")
-    ? OffsetPaginationDisplayFile.parse(parsedBody)
-    : parsedBody
+  const data =
+    res.ok && contentType.includes("json")
+      ? OffsetPaginationDisplayFile.parse(parsedBody)
+      : parsedBody
   return data
 }
 
@@ -380,7 +381,7 @@ export const filesCreateFile = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayFile.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayFile.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -704,7 +705,7 @@ export const filesGetItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayFile.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayFile.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -949,7 +950,7 @@ export const filesDeleteItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayFile.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayFile.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1159,7 +1160,7 @@ export const filesPatchFile = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayFile.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayFile.parse(parsedBody) : parsedBody
   return data
 }
 

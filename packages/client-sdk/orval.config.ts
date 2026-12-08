@@ -75,7 +75,6 @@ export default defineConfig({
         //* applies it to every verb, and mutations win for GET, which would route reads
         //* through mutation hooks and suppress suspense entirely.
         query: {
-          runtimeValidation: true,
           useSuspenseQuery: true,
         },
 

@@ -19,8 +19,9 @@ const parseResponseBody = (response: Response, body: string | null): unknown => 
 /**
  * Builds the error every generated operation throws on a non-2xx response.
  *
- * Orval's own failure branch throws a message-less `Error` and parses every body as JSON: a
- * plain-text 500 or a proxy's HTML 502 threw a `SyntaxError` before `status` was assigned.
+ * Orval's own failure branch throws a message-less `Error` and sets `info` only from a body parsing
+ * as JSON. This error keeps a plain-text or HTML body readable as `info` and carries a normalized
+ * message.
  * `scripts/postprocess.ts` rewrites that branch into a call to `createApiFailureError`.
  */
 export const createApiFailureError = (response: Response, body: string | null): ApiFailureError => {

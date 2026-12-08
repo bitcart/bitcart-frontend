@@ -136,9 +136,10 @@ export const storesListItems = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json")
-    ? OffsetPaginationDisplayStore.parse(parsedBody)
-    : parsedBody
+  const data =
+    res.ok && contentType.includes("json")
+      ? OffsetPaginationDisplayStore.parse(parsedBody)
+      : parsedBody
   return data
 }
 
@@ -386,7 +387,7 @@ export const storesCreateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -720,7 +721,7 @@ export const storesUpdateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -822,7 +823,7 @@ export const storesDeleteItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1526,7 +1527,7 @@ export const storesSetStoreCheckoutSettings = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1635,7 +1636,7 @@ export const storesSetStoreEmailSettings = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1741,7 +1742,7 @@ export const storesSetStoreThemeSettings = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1850,7 +1851,7 @@ export const storesSetStorePluginSettings = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? DisplayStore.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2072,7 +2073,7 @@ export const storesGetStoreRates = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? RatesResponse.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? RatesResponse.parse(parsedBody) : parsedBody
   return data
 }
 

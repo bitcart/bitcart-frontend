@@ -351,7 +351,7 @@ export const manageSetPolicies = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? Policy.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? Policy.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -452,7 +452,8 @@ export const manageGetStorePolicies = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? GlobalStorePolicy.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? GlobalStorePolicy.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -700,7 +701,8 @@ export const manageSetStorePolicies = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? GlobalStorePolicy.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? GlobalStorePolicy.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1133,7 +1135,8 @@ export const manageGetHostAgent = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? HostAgentOverview.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? HostAgentOverview.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1379,7 +1382,8 @@ export const manageGetJobStatus = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? HostAgentJobStatus.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? HostAgentJobStatus.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -2620,9 +2624,10 @@ export const manageGetRatesinfo = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json")
-    ? zod.array(RateSourceInfo).parse(parsedBody)
-    : parsedBody
+  const data =
+    res.ok && contentType.includes("json")
+      ? zod.array(RateSourceInfo).parse(parsedBody)
+      : parsedBody
   return data
 }
 
@@ -3312,7 +3317,7 @@ export const manageGetBackupPolicies = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? BackupsPolicy.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? BackupsPolicy.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -3562,7 +3567,7 @@ export const manageSetBackupPolicies = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? BackupsPolicy.parse(parsedBody) : parsedBody
+  const data = res.ok && contentType.includes("json") ? BackupsPolicy.parse(parsedBody) : parsedBody
   return data
 }
 

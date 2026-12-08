@@ -128,9 +128,10 @@ export const discountsListItems = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json")
-    ? OffsetPaginationDisplayDiscount.parse(parsedBody)
-    : parsedBody
+  const data =
+    res.ok && contentType.includes("json")
+      ? OffsetPaginationDisplayDiscount.parse(parsedBody)
+      : parsedBody
   return data
 }
 
@@ -382,7 +383,8 @@ export const discountsCreateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayDiscount.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayDiscount.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -715,7 +717,8 @@ export const discountsGetItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayDiscount.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayDiscount.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -967,7 +970,8 @@ export const discountsUpdateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayDiscount.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayDiscount.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1069,7 +1073,8 @@ export const discountsDeleteItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayDiscount.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayDiscount.parse(parsedBody) : parsedBody
   return data
 }
 

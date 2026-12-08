@@ -17,17 +17,17 @@ catalogs:
     "@fumadocs/base-ui": 16.19.7
     "@lingui/core": 6.12.0
     "@lingui/react": 6.12.0
-    "@mantine/hooks": 9.8.2
+    "@mantine/hooks": 9.8.3
     "@phosphor-icons/react": 2.1.10
     "@t3-oss/env-core": 0.13.11
     "@tanstack/react-devtools": "0.10.15"
-    "@tanstack/react-form": 1.33.5
-    "@tanstack/react-query": 5.108.3
-    "@tanstack/react-query-devtools": "5.108.3"
+    "@tanstack/react-form": 1.33.6
+    "@tanstack/react-query": 5.108.4
+    "@tanstack/react-query-devtools": "5.108.4"
     "@tanstack/react-router": "1.170.46"
     "@tanstack/react-router-devtools": "1.167.4"
     "@tanstack/react-router-ssr-query": "1.167.3"
-    "@tanstack/react-start": "1.169.7"
+    "@tanstack/react-start": "1.170.0"
     "@tanstack/react-store": "0.11.4"
     "@tanstack/store": "0.11.3"
     "@tanstack/start-static-server-functions": 1.167.44
@@ -36,12 +36,12 @@ catalogs:
     fumadocs-core: 16.19.7
     fumadocs-mdx: 15.6.4
     fumadocs-ui: 16.19.7
-    lucide-react: 1.77.0
+    lucide-react: 1.84.0
     next-themes: 0.4.6
     qrcode.react: 4.2.0
     react: 19.3.1
     react-dom: 19.3.1
-    remeda: 2.62.2
+    remeda: 2.62.4
     sonner: 2.0.8
     tailwind-merge: 3.7.1
     use-sync-external-store: 1.7.0
@@ -51,7 +51,7 @@ catalogs:
     zod: 4.6.7
     canvas-confetti: 1.9.4
     "@fontsource-variable/geist-mono": 5.3.0
-    viem: 2.58.4
+    viem: 2.58.8
     "@plausible-analytics/tracker": 0.4.7
     "@fontsource-variable/inter": 5.3.0
   devDependencies:
@@ -63,7 +63,7 @@ catalogs:
     "@lingui/vite-plugin": 6.12.0
     "@oxlint/plugins": 1.94.0
     "@playwright/test": 1.65.1
-    "@qalisa/vike-plugin-sitemap": 1.7.0
+    "@qalisa/vike-plugin-sitemap": 1.7.1
     "@stylistic/eslint-plugin": 6.0.1
     "@tailwindcss/vite": 4.3.5
     "@tanstack/devtools-vite": "0.8.7"
@@ -74,8 +74,8 @@ catalogs:
     "@types/canvas-confetti": 1.9.0
     "@types/culori": 4.0.1
     "@types/mdx": 2.0.14
-    "@types/node": 26.6.6
-    "@types/react": 19.3.0
+    "@types/node": 26.6.11
+    "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
     "@unocss/cli": 66.13.0
     "@unocss/config": 66.13.0
@@ -85,13 +85,13 @@ catalogs:
     culori: 4.0.2
     dependency-cruiser: 18.9.0
     jsdom: 31.0.1
-    knip: 6.48.0
-    msw: 3.0.7
+    knip: 6.49.0
+    msw: 3.0.8
     next-validate-link: 1.6.7
     nitro: 3.0.261029-rc
     nx: 24.1.0
-    oxc-parser: 0.159.0
-    orval: 8.49.0
+    oxc-parser: 0.160.0
+    orval: 8.50.0
     oxc-transform-react: 0.158.0
     # TODO: Bump both along with @oxlint/plugins, and drop their hold in .github/renovate.json, once oxc's Linux x64 bindings run without BMI2 again (oxc-project/oxc#30164).
     oxfmt: 0.79.0
@@ -101,15 +101,15 @@ catalogs:
     synckit: 0.12.3
     tailwindcss: 4.3.5
     tsdown: 0.23.7
-    tsrs: 7.1.0-beta.tsrs5
+    tsrs: 7.1.0-beta.tsrs6
     tsx: 4.23.15
     typescript: 7.0.2
     unocss: 66.13.0
     unocss-preset-animations: 1.3.0
-    vite: 8.3.8
+    vite: 8.4.0
     vite-imagetools: 12.0.2
     vite-plugin-static-copy: 4.1.1
-    vitest: 5.1.1
+    vitest: 5.1.2
     yaml: 2.9.1
 
 linkWorkspacePackages: true

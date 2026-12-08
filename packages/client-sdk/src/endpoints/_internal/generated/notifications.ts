@@ -674,9 +674,10 @@ export const notificationsListItems = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json")
-    ? OffsetPaginationDisplayNotification.parse(parsedBody)
-    : parsedBody
+  const data =
+    res.ok && contentType.includes("json")
+      ? OffsetPaginationDisplayNotification.parse(parsedBody)
+      : parsedBody
   return data
 }
 
@@ -938,7 +939,8 @@ export const notificationsCreateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayNotification.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayNotification.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1281,7 +1283,8 @@ export const notificationsGetItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayNotification.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayNotification.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1545,7 +1548,8 @@ export const notificationsUpdateItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayNotification.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayNotification.parse(parsedBody) : parsedBody
   return data
 }
 
@@ -1650,7 +1654,8 @@ export const notificationsDeleteItem = async (
   const body = [204, 205, 304].includes(res.status) ? null : await res.text()
   if (!res.ok) throw createApiFailureError(res, body)
   const parsedBody = body ? (contentType.includes("json") ? JSON.parse(body) : body) : {}
-  const data = contentType.includes("json") ? DisplayNotification.parse(parsedBody) : parsedBody
+  const data =
+    res.ok && contentType.includes("json") ? DisplayNotification.parse(parsedBody) : parsedBody
   return data
 }
 
