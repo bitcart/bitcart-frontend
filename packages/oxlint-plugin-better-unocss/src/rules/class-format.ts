@@ -13,6 +13,7 @@ import {
   findClassStrings,
   getClassSegments,
   getClassTokens,
+  getClassUtilityProposal,
   hasBalancedGroups,
 } from "#/utils"
 
@@ -102,6 +103,9 @@ const getBlockedAggregatorMessage = (aggregatorName: string): string =>
 
 const getClassTypeMessage = (classType: string): string =>
   `\`${classType}\` must be a \`string\` type alias and is intended for class name strings only.`
+
+const getSubstitutionMessage = (proposal: string): string =>
+  `\`\${}\` substitutes a value into a class template literal. ${proposal}`
 
 const COLLIDING_KEY_MESSAGE =
   "Another key of this object holds the same classes, and sorting them would make the keys " +
@@ -678,6 +682,8 @@ export const classFormat: Rule = {
       ],
     }
 
+    const substitutionMessage = getSubstitutionMessage(getClassUtilityProposal(selectionOptions))
+
     const { sourceCode } = context
     const foundClassStrings: SegmentedClassString[] = []
     let classStrings: SegmentedClassString[] = []
@@ -951,6 +957,12 @@ export const classFormat: Rule = {
     const classValueVisitor = createClassValueVisitor(selection, {
       onClassString: (classString) => {
         foundClassStrings.push(segmentClassString(sourceCode.text, classString))
+
+        if (classString.node.type === "TemplateLiteral") {
+          for (const expression of classString.node.expressions) {
+            context.report({ node: expression, message: substitutionMessage })
+          }
+        }
       },
 
       onNonStringClassTypeValue: (node) => {

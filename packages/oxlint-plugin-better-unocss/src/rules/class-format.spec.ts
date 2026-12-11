@@ -1,7 +1,7 @@
 import { unocssOxlintConfig } from "@bitcart/configs/supplementary/unocss-oxlint"
 import { beforeAll, describe, expect, it } from "vitest"
 
-import { type FixtureRun, getSharedAggregatorFn, lint } from "#tests/unit"
+import { type FixtureRun, getSharedAggregationUtil, getSharedAggregatorFn, lint } from "#tests/unit"
 
 const CLASS_FORMAT_RULES = {
   "better-unocss/class-format": unocssOxlintConfig.rules?.["better-unocss/class-format"],
@@ -12,6 +12,12 @@ const {
   module: AGGREGATOR_FN_MODULE,
   importText: AGGREGATOR_FN_IMPORT,
 } = getSharedAggregatorFn()
+
+const { name: AGGREGATION_UTIL } = getSharedAggregationUtil("better-unocss/class-format")
+
+const SUBSTITUTION_MESSAGE =
+  `\`\${}\` substitutes a value into a class template literal. Use \`${AGGREGATION_UTIL}()\` or ` +
+  "variant branching via Class Variance Authority instead."
 
 const BOUNDARY_CLASSES =
   "px-4 py-16 flex items-center justify-center min-h-dvh md:min-h-[calc(100dvh-4rem)]"
@@ -697,8 +703,10 @@ export const shade = () => {
     )
   })
 
-  it("leaves nothing to fix after one save", () => {
-    expect(run.diagnostics).toEqual([])
+  it("leaves nothing to fix after one save, reporting only the substitution of a class template literal", () => {
+    expect(run.diagnostics.map(({ file, line, message }) => ({ file, line, message }))).toEqual([
+      { file: "groups.tsx", line: 9, message: SUBSTITUTION_MESSAGE },
+    ])
   })
 })
 
@@ -751,6 +759,31 @@ describe("better-unocss/class-format with object keys holding the same classes",
       expect.stringContaining("Another key of this object"),
       expect.stringContaining("Another key of this object"),
     ])
+  })
+})
+
+describe("better-unocss/class-format with substitutions in class template literals", () => {
+  const PROBE = `${AGGREGATOR_FN_IMPORT}
+
+export const Probe = ({ size }: { size: string }) => (
+  <div className={${AGGREGATOR_FN}(\`m-1 p-\${size}\`)} title={\`Size \${size}\`}>
+    <span className={${AGGREGATOR_FN}(\`gap-\${size} m-\${size}\`, "p-1")} />
+  </div>
+)
+`
+
+  let run: FixtureRun
+
+  beforeAll(() => {
+    run = lint({ "probe.tsx": PROBE }, { rules: CLASS_FORMAT_RULES })
+  }, 60_000)
+
+  it("reports every substitution of a class template literal, proposing the class aggregation utilities or variants, without a fix", () => {
+    expect(run.files["probe.tsx"]).toBe(PROBE)
+
+    expect(run.diagnostics.map(({ line, message }) => ({ line, message }))).toEqual(
+      [4, 5, 5].map((line) => ({ line, message: SUBSTITUTION_MESSAGE })),
+    )
   })
 })
 

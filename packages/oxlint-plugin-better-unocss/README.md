@@ -4,13 +4,12 @@ Oxlint plugin formatting UnoCSS class strings and reporting conflicting, restric
 
 ## Rules
 
-| Rule                                      | Fixable | Reports                                                                                                                                       |
-| ----------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `better-unocss/class-format`              | Yes     | Classes out of UnoCSS order, duplicate classes, class strings laid out unlike oxfmt's layout, and values of the class type other than strings |
-| `better-unocss/no-conflicting-classes`    | No      | Classes of one class string setting the same CSS properties, such as `p-2 p-4`                                                                |
-| `better-unocss/no-restricted-classes`     | No      | Classes matching a configured pattern                                                                                                         |
-| `better-unocss/no-expression-branching`   | No      | `?:`, `&&` and `\|\|` expressions set as class values, but `??`, and `?:` between class strings in a call                                     |
-| `better-unocss/no-substitution-templates` | No      | `${}` substitutions in class template literals                                                                                                |
+| Rule                                    | Fixable | Reports                                                                                                                                                                                       |
+| --------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `better-unocss/class-format`            | Yes     | Classes out of UnoCSS order, duplicate classes, class strings laid out unlike oxfmt's layout, values of the class type other than strings, and `${}` substitutions in class template literals |
+| `better-unocss/no-conflicting-classes`  | No      | Classes of one class string setting the same CSS properties, such as `p-2 p-4`                                                                                                                |
+| `better-unocss/no-restricted-classes`   | No      | Classes matching a configured pattern                                                                                                                                                         |
+| `better-unocss/no-expression-branching` | No      | `?:`, `&&` and `\|\|` expressions set as class values, but `??`, and `?:` between class strings in a call                                                                                     |
 
 ## Configuration
 
@@ -49,8 +48,6 @@ export default defineConfig({
         restrict: [{ pattern: "^text-primary$", message: '"$0" is too dark on dark surfaces.' }],
       },
     ],
-
-    "better-unocss/no-substitution-templates": ["error", CLASS_STRING_SELECTION],
   },
 })
 ```

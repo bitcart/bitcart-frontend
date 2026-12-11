@@ -84,7 +84,5 @@ export const unocssOxlintConfig: OxlintConfig = defineConfig({
         restrict: [RAW_COLOR_RESTRICTION, FIXED_COLOR_TEXT_RESTRICTION, PRIMARY_TEXT_RESTRICTION],
       },
     ],
-
-    "better-unocss/no-substitution-templates": ["error", CLASS_STRING_SELECTION],
   },
 })
