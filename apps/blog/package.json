@@ -8,10 +8,8 @@
     "#tests/*": "./tests/*"
   },
   "scripts": {
-    "build:main": "vite build",
-    "build:styles": "unocss",
-    "dev:main": "vite dev --host",
-    "dev:styles": "unocss --watch",
+    "build": "vite build",
+    "dev": "vite dev --host",
     "e2e": "playwright test",
     "e2e:report": "playwright show-report tests/e2e/playwright-report",
     "e2e:ui": "playwright test --ui",
@@ -60,7 +58,6 @@
     "@types/node": "catalog:devDependencies",
     "@types/react": "catalog:devDependencies",
     "@types/react-dom": "catalog:devDependencies",
-    "@unocss/cli": "catalog:devDependencies",
     "@vitejs/plugin-react": "catalog:devDependencies",
     "dependency-cruiser": "catalog:devDependencies",
     "next-validate-link": "catalog:devDependencies",

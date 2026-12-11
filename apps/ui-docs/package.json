@@ -7,10 +7,8 @@
     "#package/*": "./*"
   },
   "scripts": {
-    "build:main": "vite build",
-    "build:styles": "unocss",
-    "dev:main": "vite dev --host",
-    "dev:styles": "unocss --watch",
+    "build": "vite build",
+    "dev": "vite dev --host",
     "generate:graphviz": "depcruise src --output-type dot | ../../scripts/generate-graphviz.ts graphviz.svg",
     "i18n:extract-locales": "lingui extract --clean",
     "lint": "oxlint . --fix",
@@ -60,7 +58,6 @@
     "@types/node": "catalog:devDependencies",
     "@types/react": "catalog:devDependencies",
     "@types/react-dom": "catalog:devDependencies",
-    "@unocss/cli": "catalog:devDependencies",
     "@vitejs/plugin-react": "catalog:devDependencies",
     "dependency-cruiser": "catalog:devDependencies",
     "nitro": "catalog:devDependencies",

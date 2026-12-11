@@ -62,13 +62,6 @@
       }
     ],
 
-    "build:*": [
-      {
-        "filter": { "projects": ["packages/*"] },
-        "inputs": ["packageBuildInputs", "^packageBuildInputs"]
-      }
-    ],
-
     "preview": {
       "dependsOn": ["build"],
       "cache": false,

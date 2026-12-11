@@ -39,30 +39,9 @@
       "outputs": ["{projectRoot}/src/i18n/_generated"]
     },
 
-    "build:styles": {
-      "dependsOn": ["^build"],
-      "outputs": ["{projectRoot}/src/styles/uno.generated.css"],
-      "cache": true
-    },
-
-    "build:main": {
-      "dependsOn": ["generate:coin-icons", "build:styles", "i18n:extract-locales", "^build"],
-      "inputs": ["packageBuildInputs", "^packageBuildInputs", "packageCatalogs"],
-      "outputs": ["{projectRoot}/dist"],
-      "cache": true
-    },
-
     "build": {
-      "dependsOn": ["build:main"],
-      "outputs": []
-    },
-
-    "lint:check": {
-      "dependsOn": ["build:styles", "^build", "^lint:check"]
-    },
-
-    "lint": {
-      "dependsOn": ["build:styles", "^build", "^lint"]
+      "dependsOn": ["generate:coin-icons", "i18n:extract-locales", "^build"],
+      "inputs": ["packageBuildInputs", "^packageBuildInputs", "packageCatalogs"]
     }
   }
 }

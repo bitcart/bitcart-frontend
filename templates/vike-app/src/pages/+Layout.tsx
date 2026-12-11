@@ -9,7 +9,7 @@ import { APP_LOCALE_IDS } from "#/app.config"
 
 import { getLayoutConfig } from "./layout.config"
 
-import "./uno.generated.css"
+import "virtual:uno.css"
 
 const PageShell = ({ children }: { children: React.ReactNode }) => {
   const route = useClientRoute()

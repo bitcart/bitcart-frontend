@@ -31,7 +31,8 @@ import { isEmbeddedByLoader, useEmbedEscapeClose } from "#/common/integrations/e
 import { TanStackQueryDevtools } from "#/common/integrations/tanstack-query"
 
 import { getLayoutConfig } from "./-layout/config"
-import unoCss from "./-layout/uno.generated.css?url"
+
+import "virtual:uno.css"
 
 interface CheckoutRouterContext {
   queryClient: QueryClient
@@ -61,7 +62,7 @@ export const Route = createRootRouteWithContext<CheckoutRouterContext>()({
 
     return {
       meta: [{ title }, { name: "robots", content: "noindex, nofollow" }, ...meta],
-      links: [{ rel: "stylesheet", href: unoCss }, getFontPreloadLink(interLatinFont), ...links],
+      links: [getFontPreloadLink(interLatinFont), ...links],
       scripts: [{ src: "/checkout/config.js" }],
     }
   },

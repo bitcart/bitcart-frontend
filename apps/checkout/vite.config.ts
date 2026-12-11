@@ -2,6 +2,7 @@ import { lingui } from "@lingui/vite-plugin"
 import { devtools } from "@tanstack/devtools-vite"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
+import UnoCSS from "unocss/vite"
 import { defineConfig } from "vite"
 
 import { NODE_ENV_VITE_CONFIG } from "./node-env.ts"
@@ -29,6 +30,7 @@ export default defineConfig({
 
   plugins: [
     devtools({ consolePiping: { enabled: false } }),
+    UnoCSS(),
 
     tanstackStart({
       spa: {

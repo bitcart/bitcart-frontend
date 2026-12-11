@@ -4,6 +4,7 @@ import { lingui } from "@lingui/vite-plugin"
 import vikeSitemap from "@qalisa/vike-plugin-sitemap"
 import type { SitemapEntry } from "@qalisa/vike-plugin-sitemap/types"
 import react from "@vitejs/plugin-react"
+import UnoCSS from "unocss/vite"
 import vike from "vike/plugin"
 import { defineConfig } from "vite"
 import { viteStaticCopy } from "vite-plugin-static-copy"
@@ -30,6 +31,8 @@ export default defineConfig({
   },
 
   plugins: [
+    UnoCSS(),
+
     //! Both run in Vite's "pre" stage in this order: Lingui macros must expand before React
     //! Compiler hoists JSX out of `<Trans>`, or the message ids stop matching the catalogs.
     lingui({ macroTransform: true }),

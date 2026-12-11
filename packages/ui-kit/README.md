@@ -8,15 +8,13 @@ UI development kit for applications and websites under the Bitcart umbrella.
 
 For the styling layer, this package relies on a combination of [UnoCSS](https://github.com/unocss/unocss) with a custom UnoCSS preset, exported from `@bitcart/unocss-kit/preset`. Consequentially, any consumer app must adhere to the same configuration baseline. If required, alternative styling solutions can be used alongside it, as long as they don't collide with the Tailwind CSS scope, which is already handled by the aforementioned preset.
 
-When using this package as an app dependency within the original monorepo, make sure to configure UnoCSS to scan its source files by listing them in the `cli.entry.patterns` array:
+When using this package as an app dependency within the original monorepo, run UnoCSS through its Vite plugin (`UnoCSS()` from `unocss/vite`, with `import "virtual:uno.css"` in the app's root layout) and make it scan the package's source files by listing them in `content.filesystem`. These files pass `content.pipeline.include` as well, which has to match them:
 
 ```ts
 export default defineConfig({
-  cli: {
-    entry: {
-      patterns: ["src/**/*.tsx", "../../packages/ui-kit/src/**/*.tsx"],
-      outFile: "src/pages/uno.generated.css",
-    },
+  content: {
+    pipeline: { include: [/\.tsx($|\?)/] },
+    filesystem: ["../../packages/ui-kit/src/**/*.tsx"],
   },
 
   presets: [
@@ -30,11 +28,9 @@ The same pattern applies when using this package standalone (i.e. outside of its
 
 ```ts
 export default defineConfig({
-  cli: {
-    entry: {
-      patterns: ["src/**/*.tsx", "node_modules/@bitcart/ui-kit/src/**/*.tsx"],
-      outFile: "src/pages/uno.generated.css",
-    },
+  content: {
+    pipeline: { include: [/\.tsx($|\?)/] },
+    filesystem: ["node_modules/@bitcart/ui-kit/src/**/*.tsx"],
   },
 
   presets: [

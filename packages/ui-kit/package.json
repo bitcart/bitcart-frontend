@@ -47,8 +47,7 @@
   },
   "scripts": {
     "add:components": "pnpm shadcn-ui add -p ./src/components/tmp",
-    "build:main": "tsdown",
-    "build:styles": "unocss",
+    "build": "tsdown",
     "depcruise:deps": "depcruise dist --output-type err-long",
     "generate:graphviz": "depcruise src --output-type dot | ../../scripts/generate-graphviz.ts graphviz.svg",
     "i18n:extract-locales": "lingui extract --clean",
@@ -84,7 +83,6 @@
     "@testing-library/react": "catalog:devDependencies",
     "@types/node": "catalog:devDependencies",
     "@types/react": "catalog:devDependencies",
-    "@unocss/cli": "catalog:devDependencies",
     "@vitejs/plugin-react": "catalog:devDependencies",
     "@web3icons/common": "catalog:devDependencies",
     "dependency-cruiser": "catalog:devDependencies",

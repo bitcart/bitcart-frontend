@@ -22,7 +22,8 @@ import { i18n } from "#/common/i18n"
 import { ErrorPage, NotFoundPage } from "./-layout/components/error-pages"
 import { SiteHeader } from "./-layout/components/site-header"
 import { getLayoutConfig } from "./-layout/config"
-import unoCss from "./-layout/uno.generated.css?url"
+
+import "virtual:uno.css"
 
 export const Route = createRootRoute({
   loader: () => getPostSummaries(),
@@ -39,7 +40,6 @@ export const Route = createRootRoute({
 
     links: [
       { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
-      { rel: "stylesheet", href: unoCss },
       getFontPreloadLink(interLatinFont),
 
       { rel: "alternate", type: "application/rss+xml", title: BLOG_NAME, href: RSS_FEED_PATH },

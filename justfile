@@ -58,7 +58,7 @@ Clean up all workspace artifacts, such as cache, node modules, and transient cod
 ")]
 [group("General")]
 drop-artifacts:
-    find . -type d,f \( -name .nx -o -name dist -o -name node_modules -o -name uno.generated.css \) -prune -exec rm -rf {} +
+    find . -type d,f \( -name .nx -o -name dist -o -name node_modules \) -prune -exec rm -rf {} +
 
 [doc("
 Clean up all workspace artifacts, reinstall dependencies, and rebuild all workspace members.

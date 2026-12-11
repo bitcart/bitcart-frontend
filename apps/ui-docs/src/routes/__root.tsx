@@ -8,7 +8,8 @@ import { i18n } from "#/common/i18n"
 import { SearchDialog } from "#/common/ui/components"
 
 import appCss from "./-layout/app.css?url"
-import unoCss from "./-layout/uno.generated.css?url"
+
+import "virtual:uno.css"
 
 function RootComponent() {
   return (
@@ -41,7 +42,6 @@ export const Route = createRootRoute({
     links: [
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "stylesheet", href: appCss },
-      { rel: "stylesheet", href: unoCss },
       getFontPreloadLink(interLatinFont),
     ],
   }),

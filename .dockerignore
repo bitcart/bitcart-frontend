@@ -2,7 +2,6 @@
 **/dist
 **/.env
 **/*.local
-**/*.generated.css
 **/_generated
 .git
 .nx

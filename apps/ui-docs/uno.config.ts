@@ -2,11 +2,9 @@ import { presetBitcart } from "@bitcart/unocss-kit/preset"
 import { defineConfig } from "unocss"
 
 export default defineConfig({
-  cli: {
-    entry: {
-      patterns: ["src/views/**/*.tsx", "../../packages/ui-kit/src/**/*.tsx"],
-      outFile: "src/routes/-layout/uno.generated.css",
-    },
+  content: {
+    pipeline: { include: [/\/src\/views\/.*\.tsx($|\?)/, /\/packages\/ui-kit\/src\/.*\.tsx$/] },
+    filesystem: ["../../packages/ui-kit/src/**/*.tsx"],
   },
 
   outputToCssLayers: true,

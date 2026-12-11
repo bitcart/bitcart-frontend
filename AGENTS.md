@@ -89,7 +89,7 @@ just add-dev <ws-member> <package>   # Add dev dependency to a workspace package
 
 ### Styling
 
-UnoCSS with a custom preset from `@bitcart/unocss-kit/preset`. Every app declares its own stylesheet destination under `cli.entry.outFile` in `apps/<app>/uno.config.ts`: the Vike apps emit `src/pages/uno.generated.css`, the TanStack Start apps `src/routes/-layout/uno.generated.css` (auto-generated, do not edit). UI Docs also runs Tailwind through `@tailwindcss/vite`, which backs the Fumadocs stylesheets imported in `apps/ui-docs/src/routes/-layout/app.css`. The UI Kit uses shadcn/ui patterns with Base UI primitives and Class Variance Authority (CVA) for variants.
+UnoCSS with a custom preset from `@bitcart/unocss-kit/preset`, run through the `unocss/vite` plugin in every app's `vite.config.ts` and imported as `virtual:uno.css`: in `src/pages/+Layout.tsx` in the Vike apps, in `src/routes/__root.tsx` in the TanStack Start apps. `content` in `apps/<app>/uno.config.ts` names the scanned sources: the app's `.tsx` modules through `pipeline.include` and the UI Kit's `.tsx` sources through `filesystem`. The dev server globs the UI Kit sources once at startup: a UI Kit file created later takes effect after a dev server restart. UI Docs also runs Tailwind through `@tailwindcss/vite`, which backs the Fumadocs stylesheets imported in `apps/ui-docs/src/routes/-layout/app.css`. The UI Kit uses shadcn/ui patterns with Base UI primitives and Class Variance Authority (CVA) for variants.
 
 Classes copied from shadcn/ui, coss or the Tailwind docs can compile differently under UnoCSS's `presetWind4`: run them through `just unocss-check "<classes>"` (adding `--app <name>` for colors and tokens only that app defines), read the CSS it prints, and act on its warnings.
 

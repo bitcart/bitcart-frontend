@@ -77,7 +77,6 @@ catalogs:
     "@types/node": 26.6.11
     "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
-    "@unocss/cli": 66.13.0
     "@unocss/config": 66.13.0
     "@vitejs/plugin-react": 6.3.0
     "@viz-js/viz": 3.31.0

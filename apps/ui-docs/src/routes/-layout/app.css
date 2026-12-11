@@ -6,7 +6,7 @@
 /*
  * shadcn.css rewires every `--color-fd-*` token to raw shadcn variables that this app
  * doesn't define. Map the tokens straight to the oklch component variables emitted by
- * uno.generated.css (linked in __root.tsx) instead, letting the docs chrome follow the
+ * virtual:uno.css (imported in __root.tsx) instead, letting the docs chrome follow the
  * theme. Declared on `body` rather than `:root`: shadcn.css declares the same tokens on
  * `:root, .dark`, and `.dark` lands on <html> as the higher-specificity match. An
  * element-own declaration on <body> wins over both for the whole body subtree.
