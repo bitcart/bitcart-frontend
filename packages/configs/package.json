@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "imports": {
-    "#package/*": "./*"
+    "#tests/*": "./tests/*"
   },
   "exports": {
     "./base/dependency-cruiser": "./src/base/dependency-cruiser.ts",
@@ -24,12 +24,15 @@
     "./by-view-layer/react-ts": "./src/by-view-layer/react-ts.json",
     "./by-view-layer/react-tsdown": "./src/by-view-layer/react-tsdown.ts",
     "./by-view-layer/react-vite": "./src/by-view-layer/react-vite.ts",
+    "./constants": "./src/constants.ts",
     "./supplementary/lingui-catalogs": "./src/supplementary/lingui-catalogs.ts",
     "./supplementary/lingui-macros": "./src/supplementary/lingui-macros.ts",
     "./supplementary/tanstack-start-vite": "./src/supplementary/tanstack-start-vite.ts",
     "./supplementary/unocss-oxlint": "./src/supplementary/unocss-oxlint.ts",
     "./supplementary/vike-vite": "./src/supplementary/vike-vite.ts",
-    "./supplementary/vitest-console": "./src/supplementary/vitest-console.ts"
+    "./supplementary/vitest-console": "./src/supplementary/vitest-console.ts",
+    "./types": "./src/types.ts",
+    "./utils/oxlint": "./src/utils/oxlint.ts"
   },
   "scripts": {
     "lint": "oxlint . --fix",

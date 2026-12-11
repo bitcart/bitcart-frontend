@@ -1,3 +1,12 @@
+import {
+  DEEP_PARENT_IMPORT_RESTRICTION_PATTERN,
+  PACKAGE_SRC_IMPORT_RESTRICTION_PATTERN,
+  ROOT_PARENT_IMPORT_RESTRICTION_PATTERN,
+  SRC_IMPORT_RESTRICTION_PATTERN,
+  TESTS_IMPORT_RESTRICTION_PATTERN,
+  UNIT_TESTS_IMPORT_RESTRICTION_PATTERN,
+} from "@bitcart/configs/constants"
+import { toImportRestrictionOxlintRule } from "@bitcart/configs/utils/oxlint"
 import { defineConfig } from "oxlint"
 
 export const baseOxlintConfig = defineConfig({
@@ -32,10 +41,9 @@ export const baseOxlintConfig = defineConfig({
         beforeLineComment: true,
 
         /**
-         * Only enforce a blank line before comments that start with a
-         * Better Comments highlight modifier. Everything else, including
-         * commented-out code, is ignored. Make sure to keep it in sync
-         * with `better-comments.tags` in workspace VSCode settings.
+         * Enforcing blank lines only before comments that start with a Better Comments highlight
+         * modifier, leaving other types of comments ignored. Make sure to keep this pattern
+         * in sync with `better-comments.tags` in workspace VSCode settings.
          */
         ignorePattern: String.raw`^\s*(?![!?*/#]|[Tt][Oo][Dd][Oo]\b).`,
       },
@@ -73,20 +81,6 @@ export const baseOxlintConfig = defineConfig({
     "no-nested-ternary": "error",
     "no-prototype-builtins": "error",
     "no-regex-spaces": "error",
-
-    "no-restricted-imports": [
-      "warn",
-
-      {
-        patterns: [
-          {
-            group: ["../../**"],
-            message: "Avoid relative parent imports deeper than one level.",
-          },
-        ],
-      },
-    ],
-
     "no-shadow": "error",
     "no-var": "error",
     "prefer-promise-reject-errors": "error",
@@ -100,5 +94,62 @@ export const baseOxlintConfig = defineConfig({
       "error",
       { extendDefaultStyles: false, styles: { zod: { named: true } } },
     ],
+
+    ...toImportRestrictionOxlintRule(
+      DEEP_PARENT_IMPORT_RESTRICTION_PATTERN,
+      SRC_IMPORT_RESTRICTION_PATTERN,
+    ),
   },
+
+  //! Keep overrides ordered from broader to narrower globs, each with an exhaustive `rules` entry.
+  overrides: [
+    {
+      files: ["*/*"],
+
+      rules: toImportRestrictionOxlintRule(
+        ROOT_PARENT_IMPORT_RESTRICTION_PATTERN,
+        SRC_IMPORT_RESTRICTION_PATTERN,
+      ),
+    },
+
+    {
+      files: ["src/**"],
+
+      rules: toImportRestrictionOxlintRule(
+        DEEP_PARENT_IMPORT_RESTRICTION_PATTERN,
+        PACKAGE_SRC_IMPORT_RESTRICTION_PATTERN,
+        TESTS_IMPORT_RESTRICTION_PATTERN,
+      ),
+    },
+
+    {
+      files: ["src/*"],
+
+      rules: toImportRestrictionOxlintRule(
+        ROOT_PARENT_IMPORT_RESTRICTION_PATTERN,
+        PACKAGE_SRC_IMPORT_RESTRICTION_PATTERN,
+        TESTS_IMPORT_RESTRICTION_PATTERN,
+      ),
+    },
+
+    {
+      files: ["src/**/*.{spec,test}.{ts,tsx}"],
+
+      rules: toImportRestrictionOxlintRule(
+        DEEP_PARENT_IMPORT_RESTRICTION_PATTERN,
+        PACKAGE_SRC_IMPORT_RESTRICTION_PATTERN,
+        UNIT_TESTS_IMPORT_RESTRICTION_PATTERN,
+      ),
+    },
+
+    {
+      files: ["src/*.{spec,test}.{ts,tsx}"],
+
+      rules: toImportRestrictionOxlintRule(
+        ROOT_PARENT_IMPORT_RESTRICTION_PATTERN,
+        PACKAGE_SRC_IMPORT_RESTRICTION_PATTERN,
+        UNIT_TESTS_IMPORT_RESTRICTION_PATTERN,
+      ),
+    },
+  ],
 })
