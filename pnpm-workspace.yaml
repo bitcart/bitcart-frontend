@@ -14,46 +14,46 @@ catalogs:
   dependencies:
     "@base-ui/react": 1.9.0
     "@daypicker/react": 10.0.2
-    "@fumadocs/base-ui": 16.19.7
+    "@fumadocs/base-ui": 16.19.11
     "@lingui/core": 6.12.0
     "@lingui/react": 6.12.0
-    "@mantine/hooks": 9.8.3
+    "@mantine/hooks": 9.9.0
     "@phosphor-icons/react": 2.1.10
     "@t3-oss/env-core": 0.13.11
     "@tanstack/react-devtools": "0.10.15"
     "@tanstack/react-form": 1.33.6
-    "@tanstack/react-query": 5.108.4
-    "@tanstack/react-query-devtools": "5.108.4"
-    "@tanstack/react-router": "1.170.46"
-    "@tanstack/react-router-devtools": "1.167.4"
+    "@tanstack/react-query": 5.108.6
+    "@tanstack/react-query-devtools": "5.108.6"
+    "@tanstack/react-router": "1.171.0"
+    "@tanstack/react-router-devtools": "1.167.5"
     "@tanstack/react-router-ssr-query": "1.167.3"
-    "@tanstack/react-start": "1.170.0"
+    "@tanstack/react-start": "1.170.1"
     "@tanstack/react-store": "0.11.4"
     "@tanstack/store": "0.11.3"
-    "@tanstack/start-static-server-functions": 1.167.44
-    "@web3icons/react": 4.1.27
+    "@tanstack/start-static-server-functions": 1.167.45
+    "@web3icons/react": 4.1.28
     class-variance-authority: 0.7.1
-    fumadocs-core: 16.19.7
-    fumadocs-mdx: 15.6.4
-    fumadocs-ui: 16.19.7
-    lucide-react: 1.84.0
+    fumadocs-core: 16.19.11
+    fumadocs-mdx: 15.6.6
+    fumadocs-ui: 16.19.11
+    lucide-react: 1.88.0
     next-themes: 0.4.6
     qrcode.react: 4.2.0
     react: 19.3.1
     react-dom: 19.3.1
     remeda: 2.62.4
     sonner: 2.0.8
-    tailwind-merge: 3.7.1
+    tailwind-merge: 3.7.3
     use-sync-external-store: 1.7.0
-    vike: 0.4.270
-    vike-react: 0.6.32
+    vike: 0.4.271
+    vike-react: 0.6.33
     vike-react-query: 0.1.14
     zod: 4.6.7
     canvas-confetti: 1.9.4
-    "@fontsource-variable/geist-mono": 5.3.0
-    viem: 2.58.8
+    "@fontsource-variable/geist-mono": 5.3.1
+    viem: 2.58.10
     "@plausible-analytics/tracker": 0.4.7
-    "@fontsource-variable/inter": 5.3.0
+    "@fontsource-variable/inter": 5.3.1
   devDependencies:
     "@faker-js/faker": 10.6.0
     "@fumadocs/story": 1.5.5
@@ -62,7 +62,7 @@ catalogs:
     "@lingui/native-tools": 0.2.0
     "@lingui/vite-plugin": 6.12.0
     "@oxlint/plugins": 1.94.0
-    "@playwright/test": 1.65.1
+    "@playwright/test": 1.65.2
     "@qalisa/vike-plugin-sitemap": 1.7.1
     "@stylistic/eslint-plugin": 6.0.1
     "@tailwindcss/vite": 4.3.5
@@ -70,27 +70,27 @@ catalogs:
     "@testing-library/dom": 10.4.2
     "@testing-library/jest-dom": 8.0.0
     "@testing-library/react": 16.3.3
-    "@testing-library/user-event": 14.6.13
+    "@testing-library/user-event": 14.6.14
     "@types/canvas-confetti": 1.9.0
     "@types/culori": 4.0.1
     "@types/mdx": 2.0.14
     "@types/node": 26.6.11
     "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
-    "@unocss/config": 66.13.0
-    "@vitejs/plugin-react": 6.3.0
+    "@unocss/config": 66.13.1
+    "@vitejs/plugin-react": 6.3.1
     "@viz-js/viz": 3.31.0
-    "@web3icons/common": 0.11.56
+    "@web3icons/common": 0.11.57
     culori: 4.0.2
     dependency-cruiser: 18.9.0
     jsdom: 31.0.1
-    knip: 6.49.0
-    msw: 3.0.8
+    knip: 6.53.0
+    msw: 3.0.9
     next-validate-link: 1.6.7
     nitro: 3.0.261029-rc
-    nx: 24.1.0
-    oxc-parser: 0.160.0
-    orval: 8.50.0
+    nx: 24.1.1
+    oxc-parser: 0.161.0
+    orval: 8.52.0
     oxc-transform-react: 0.158.0
     # TODO: Bump both along with @oxlint/plugins, and drop their hold in .github/renovate.json, once oxc's Linux x64 bindings run without BMI2 again (oxc-project/oxc#30164).
     oxfmt: 0.79.0
@@ -99,13 +99,13 @@ catalogs:
     srvx: 1.0.8
     synckit: 0.12.3
     tailwindcss: 4.3.5
-    tsdown: 0.23.7
-    tsrs: 7.1.0-beta.tsrs6
+    tsdown: 0.23.8
+    tsrs: 7.1.0-rc.1
     tsx: 4.23.15
     typescript: 7.0.2
-    unocss: 66.13.0
+    unocss: 66.13.1
     unocss-preset-animations: 1.3.0
-    vite: 8.4.0
+    vite: 8.4.1
     vite-imagetools: 12.0.2
     vite-plugin-static-copy: 4.1.1
     vitest: 5.1.2
@@ -125,12 +125,6 @@ minimumReleaseAgeExclude:
   - oxlint
   - tsrs
   - "@base-ui/*"
-
-  # TODO: Remove after 2026-12-06
-  - cross-spawn@7.1.2
-
-  # TODO: Remove after 2026-12-07
-  - minimatch@11.0.10
 
 overrides:
   # TODO: Remove once eslint and execa bump their cross-spawn floor to 7.1.2.
