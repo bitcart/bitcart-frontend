@@ -1,0 +1,17 @@
+{
+  "extends": [
+    "@bitcart/configs/by-package-type/lib-ts",
+    "@bitcart/configs/by-target-platform/nodejs-ts",
+    "@bitcart/configs/by-target-platform/browser-ts"
+  ],
+
+  "compilerOptions": {
+    "paths": {
+      "#/*": ["./*"],
+      "#package/*": ["../*"]
+    }
+  },
+
+  "exclude": ["**/*.spec.ts", "**/*.spec.tsx"],
+  "include": ["."]
+}

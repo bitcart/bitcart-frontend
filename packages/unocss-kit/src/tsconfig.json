@@ -1,0 +1,15 @@
+{
+  "extends": ["@bitcart/configs/by-package-type/lib-ts"],
+
+  "compilerOptions": {
+    "isolatedDeclarations": true,
+
+    "paths": {
+      "#/*": ["./*"],
+      "#package/*": ["../*"]
+    }
+  },
+
+  "exclude": ["**/*.spec.ts", "**/*.spec.tsx"],
+  "include": ["."]
+}

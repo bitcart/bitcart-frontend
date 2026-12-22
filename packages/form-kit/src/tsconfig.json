@@ -6,11 +6,12 @@
   ],
 
   "compilerOptions": {
-    "rootDir": "./src",
-    "outDir": "./dist",
-    "isolatedDeclarations": true,
-    "paths": { "#/*": ["./src/*"] }
+    "paths": {
+      "#/*": ["./*"],
+      "#package/*": ["../*"]
+    }
   },
 
-  "include": ["src"]
+  "exclude": ["**/*.spec.ts", "**/*.spec.tsx"],
+  "include": ["."]
 }

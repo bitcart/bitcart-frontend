@@ -132,7 +132,12 @@ export const walletsGetBalances = async (
 }
 
 export const getWalletsGetBalancesQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/wallets/balance`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/wallets/balance`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsGetBalances>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getWalletsGetBalancesQueryOptions = <
@@ -154,7 +159,7 @@ export const getWalletsGetBalancesQueryOptions = <
     Awaited<ReturnType<typeof walletsGetBalances>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError> }
 }
 
 export type WalletsGetBalancesQueryResult = NonNullable<
@@ -181,7 +186,9 @@ export function useWalletsGetBalances<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
+}
 /** @summary Get Balances */
 export function useWalletsGetBalances<
   TData = Awaited<ReturnType<typeof walletsGetBalances>>,
@@ -203,7 +210,9 @@ export function useWalletsGetBalances<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
+}
 /** @summary Get Balances */
 export function useWalletsGetBalances<
   TData = Awaited<ReturnType<typeof walletsGetBalances>>,
@@ -215,7 +224,9 @@ export function useWalletsGetBalances<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
+}
 /** @summary Get Balances */
 export function useWalletsGetBalances<
   TData = Awaited<ReturnType<typeof walletsGetBalances>>,
@@ -227,11 +238,13 @@ export function useWalletsGetBalances<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
+} {
   const queryOptions = getWalletsGetBalancesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -259,7 +272,7 @@ export const getWalletsGetBalancesSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof walletsGetBalances>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -286,7 +299,9 @@ export function useWalletsGetBalancesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
+}
 /** @summary Get Balances */
 export function useWalletsGetBalancesSuspense<
   TData = Awaited<ReturnType<typeof walletsGetBalances>>,
@@ -300,7 +315,9 @@ export function useWalletsGetBalancesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
+}
 /** @summary Get Balances */
 export function useWalletsGetBalancesSuspense<
   TData = Awaited<ReturnType<typeof walletsGetBalances>>,
@@ -314,7 +331,9 @@ export function useWalletsGetBalancesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
+}
 /** @summary Get Balances */
 export function useWalletsGetBalancesSuspense<
   TData = Awaited<ReturnType<typeof walletsGetBalances>>,
@@ -328,13 +347,15 @@ export function useWalletsGetBalancesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError>
+} {
   const queryOptions = getWalletsGetBalancesSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetBalances>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -362,7 +383,12 @@ export const walletsGetWalletsSchema = async (
 }
 
 export const getWalletsGetWalletsSchemaQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/wallets/schema`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/wallets/schema`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsGetWalletsSchema>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getWalletsGetWalletsSchemaQueryOptions = <
@@ -387,7 +413,7 @@ export const getWalletsGetWalletsSchemaQueryOptions = <
     Awaited<ReturnType<typeof walletsGetWalletsSchema>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError> }
 }
 
 export type WalletsGetWalletsSchemaQueryResult = NonNullable<
@@ -419,7 +445,9 @@ export function useWalletsGetWalletsSchema<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
+}
 /** @summary Get Wallets Schema */
 export function useWalletsGetWalletsSchema<
   TData = Awaited<ReturnType<typeof walletsGetWalletsSchema>>,
@@ -441,7 +469,9 @@ export function useWalletsGetWalletsSchema<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
+}
 /** @summary Get Wallets Schema */
 export function useWalletsGetWalletsSchema<
   TData = Awaited<ReturnType<typeof walletsGetWalletsSchema>>,
@@ -455,7 +485,9 @@ export function useWalletsGetWalletsSchema<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
+}
 /** @summary Get Wallets Schema */
 export function useWalletsGetWalletsSchema<
   TData = Awaited<ReturnType<typeof walletsGetWalletsSchema>>,
@@ -469,11 +501,13 @@ export function useWalletsGetWalletsSchema<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
+} {
   const queryOptions = getWalletsGetWalletsSchemaQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -505,7 +539,9 @@ export const getWalletsGetWalletsSchemaSuspenseQueryOptions = <
     Awaited<ReturnType<typeof walletsGetWalletsSchema>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -531,7 +567,9 @@ export function useWalletsGetWalletsSchemaSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
+}
 /** @summary Get Wallets Schema */
 export function useWalletsGetWalletsSchemaSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletsSchema>>,
@@ -545,7 +583,9 @@ export function useWalletsGetWalletsSchemaSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
+}
 /** @summary Get Wallets Schema */
 export function useWalletsGetWalletsSchemaSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletsSchema>>,
@@ -559,7 +599,9 @@ export function useWalletsGetWalletsSchemaSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
+}
 /** @summary Get Wallets Schema */
 export function useWalletsGetWalletsSchemaSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletsSchema>>,
@@ -573,13 +615,15 @@ export function useWalletsGetWalletsSchemaSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError>
+} {
   const queryOptions = getWalletsGetWalletsSchemaSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletsSchema>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -727,7 +771,12 @@ export const walletsListItems = async (
 }
 
 export const getWalletsListItemsQueryKey = (params?: WalletsListItemsParams) => {
-  return [`${BitcartApiConfig.baseUrl}/wallets`, ...(params ? [params] : [])] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/wallets`, ...(params ? [params] : [])] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsListItems>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getWalletsListItemsQueryOptions = <
@@ -752,7 +801,7 @@ export const getWalletsListItemsQueryOptions = <
     Awaited<ReturnType<typeof walletsListItems>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError> }
 }
 
 export type WalletsListItemsQueryResult = NonNullable<Awaited<ReturnType<typeof walletsListItems>>>
@@ -781,7 +830,9 @@ export function useWalletsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
+}
 /** @summary List Items */
 export function useWalletsListItems<
   TData = Awaited<ReturnType<typeof walletsListItems>>,
@@ -802,7 +853,9 @@ export function useWalletsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
+}
 /** @summary List Items */
 export function useWalletsListItems<
   TData = Awaited<ReturnType<typeof walletsListItems>>,
@@ -815,7 +868,9 @@ export function useWalletsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
+}
 /** @summary List Items */
 export function useWalletsListItems<
   TData = Awaited<ReturnType<typeof walletsListItems>>,
@@ -828,11 +883,13 @@ export function useWalletsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
+} {
   const queryOptions = getWalletsListItemsQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -863,7 +920,7 @@ export const getWalletsListItemsSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof walletsListItems>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -891,7 +948,9 @@ export function useWalletsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
+}
 /** @summary List Items */
 export function useWalletsListItemsSuspense<
   TData = Awaited<ReturnType<typeof walletsListItems>>,
@@ -906,7 +965,9 @@ export function useWalletsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
+}
 /** @summary List Items */
 export function useWalletsListItemsSuspense<
   TData = Awaited<ReturnType<typeof walletsListItems>>,
@@ -921,7 +982,9 @@ export function useWalletsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
+}
 /** @summary List Items */
 export function useWalletsListItemsSuspense<
   TData = Awaited<ReturnType<typeof walletsListItems>>,
@@ -936,13 +999,15 @@ export function useWalletsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError>
+} {
   const queryOptions = getWalletsListItemsSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsListItems>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1077,7 +1142,12 @@ export const walletsGetCount = async (
 }
 
 export const getWalletsGetCountQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/wallets/count`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/wallets/count`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsGetCount>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getWalletsGetCountQueryOptions = <
@@ -1099,7 +1169,7 @@ export const getWalletsGetCountQueryOptions = <
     Awaited<ReturnType<typeof walletsGetCount>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError> }
 }
 
 export type WalletsGetCountQueryResult = NonNullable<Awaited<ReturnType<typeof walletsGetCount>>>
@@ -1124,7 +1194,9 @@ export function useWalletsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useWalletsGetCount<
   TData = Awaited<ReturnType<typeof walletsGetCount>>,
@@ -1144,7 +1216,9 @@ export function useWalletsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useWalletsGetCount<
   TData = Awaited<ReturnType<typeof walletsGetCount>>,
@@ -1156,7 +1230,9 @@ export function useWalletsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useWalletsGetCount<
   TData = Awaited<ReturnType<typeof walletsGetCount>>,
@@ -1168,11 +1244,13 @@ export function useWalletsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
+} {
   const queryOptions = getWalletsGetCountQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1200,7 +1278,7 @@ export const getWalletsGetCountSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof walletsGetCount>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1227,7 +1305,9 @@ export function useWalletsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useWalletsGetCountSuspense<
   TData = Awaited<ReturnType<typeof walletsGetCount>>,
@@ -1241,7 +1321,9 @@ export function useWalletsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useWalletsGetCountSuspense<
   TData = Awaited<ReturnType<typeof walletsGetCount>>,
@@ -1255,7 +1337,9 @@ export function useWalletsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useWalletsGetCountSuspense<
   TData = Awaited<ReturnType<typeof walletsGetCount>>,
@@ -1269,13 +1353,15 @@ export function useWalletsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError>
+} {
   const queryOptions = getWalletsGetCountSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetCount>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1306,7 +1392,12 @@ export const walletsGetItem = async (
 }
 
 export const getWalletsGetItemQueryKey = (itemId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/wallets/${itemId}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/wallets/${itemId}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsGetItem>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getWalletsGetItemQueryOptions = <
@@ -1333,7 +1424,7 @@ export const getWalletsGetItemQueryOptions = <
     enabled: itemId !== null && itemId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof walletsGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
   }
 }
 
@@ -1363,7 +1454,9 @@ export function useWalletsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useWalletsGetItem<
   TData = Awaited<ReturnType<typeof walletsGetItem>>,
@@ -1384,7 +1477,9 @@ export function useWalletsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useWalletsGetItem<
   TData = Awaited<ReturnType<typeof walletsGetItem>>,
@@ -1397,7 +1492,9 @@ export function useWalletsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useWalletsGetItem<
   TData = Awaited<ReturnType<typeof walletsGetItem>>,
@@ -1410,11 +1507,13 @@ export function useWalletsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
+} {
   const queryOptions = getWalletsGetItemQueryOptions(itemId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1445,7 +1544,7 @@ export const getWalletsGetItemSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof walletsGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1473,7 +1572,9 @@ export function useWalletsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useWalletsGetItemSuspense<
   TData = Awaited<ReturnType<typeof walletsGetItem>>,
@@ -1488,7 +1589,9 @@ export function useWalletsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useWalletsGetItemSuspense<
   TData = Awaited<ReturnType<typeof walletsGetItem>>,
@@ -1503,7 +1606,9 @@ export function useWalletsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useWalletsGetItemSuspense<
   TData = Awaited<ReturnType<typeof walletsGetItem>>,
@@ -1518,13 +1623,15 @@ export function useWalletsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError>
+} {
   const queryOptions = getWalletsGetItemSuspenseQueryOptions(itemId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetItem>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1887,10 +1994,15 @@ export const getWalletsGetWalletRateQueryKey = (
   modelId: string,
   params?: WalletsGetWalletRateParams,
 ) => {
-  return [
+  const queryKey = [
     `${BitcartApiConfig.baseUrl}/wallets/${modelId}/rate`,
     ...(params ? [params] : []),
   ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsGetWalletRate>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getWalletsGetWalletRateQueryOptions = <
@@ -1920,7 +2032,7 @@ export const getWalletsGetWalletRateQueryOptions = <
     enabled: modelId !== null && modelId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof walletsGetWalletRate>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
   }
 }
 
@@ -1955,7 +2067,9 @@ export function useWalletsGetWalletRate<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
+}
 /** @summary Get Wallet Rate */
 export function useWalletsGetWalletRate<
   TData = Awaited<ReturnType<typeof walletsGetWalletRate>>,
@@ -1979,7 +2093,9 @@ export function useWalletsGetWalletRate<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
+}
 /** @summary Get Wallet Rate */
 export function useWalletsGetWalletRate<
   TData = Awaited<ReturnType<typeof walletsGetWalletRate>>,
@@ -1995,7 +2111,9 @@ export function useWalletsGetWalletRate<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
+}
 /** @summary Get Wallet Rate */
 export function useWalletsGetWalletRate<
   TData = Awaited<ReturnType<typeof walletsGetWalletRate>>,
@@ -2011,11 +2129,13 @@ export function useWalletsGetWalletRate<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
+} {
   const queryOptions = getWalletsGetWalletRateQueryOptions(modelId, params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -2047,7 +2167,7 @@ export const getWalletsGetWalletRateSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof walletsGetWalletRate>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -2076,7 +2196,9 @@ export function useWalletsGetWalletRateSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
+}
 /** @summary Get Wallet Rate */
 export function useWalletsGetWalletRateSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletRate>>,
@@ -2092,7 +2214,9 @@ export function useWalletsGetWalletRateSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
+}
 /** @summary Get Wallet Rate */
 export function useWalletsGetWalletRateSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletRate>>,
@@ -2108,7 +2232,9 @@ export function useWalletsGetWalletRateSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
+}
 /** @summary Get Wallet Rate */
 export function useWalletsGetWalletRateSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletRate>>,
@@ -2124,13 +2250,15 @@ export function useWalletsGetWalletRateSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError>
+} {
   const queryOptions = getWalletsGetWalletRateSuspenseQueryOptions(modelId, params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletRate>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -2162,7 +2290,12 @@ export const walletsGetWalletBalance = async (
 }
 
 export const getWalletsGetWalletBalanceQueryKey = (modelId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/wallets/${modelId}/balance`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/wallets/${modelId}/balance`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsGetWalletBalance>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getWalletsGetWalletBalanceQueryOptions = <
@@ -2192,7 +2325,7 @@ export const getWalletsGetWalletBalanceQueryOptions = <
     enabled: modelId !== null && modelId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
   }
 }
 
@@ -2226,7 +2359,9 @@ export function useWalletsGetWalletBalance<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
+}
 /** @summary Get Wallet Balance */
 export function useWalletsGetWalletBalance<
   TData = Awaited<ReturnType<typeof walletsGetWalletBalance>>,
@@ -2249,7 +2384,9 @@ export function useWalletsGetWalletBalance<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
+}
 /** @summary Get Wallet Balance */
 export function useWalletsGetWalletBalance<
   TData = Awaited<ReturnType<typeof walletsGetWalletBalance>>,
@@ -2264,7 +2401,9 @@ export function useWalletsGetWalletBalance<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
+}
 /** @summary Get Wallet Balance */
 export function useWalletsGetWalletBalance<
   TData = Awaited<ReturnType<typeof walletsGetWalletBalance>>,
@@ -2279,11 +2418,13 @@ export function useWalletsGetWalletBalance<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
+} {
   const queryOptions = getWalletsGetWalletBalanceQueryOptions(modelId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -2318,7 +2459,9 @@ export const getWalletsGetWalletBalanceSuspenseQueryOptions = <
     Awaited<ReturnType<typeof walletsGetWalletBalance>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -2345,7 +2488,9 @@ export function useWalletsGetWalletBalanceSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
+}
 /** @summary Get Wallet Balance */
 export function useWalletsGetWalletBalanceSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletBalance>>,
@@ -2360,7 +2505,9 @@ export function useWalletsGetWalletBalanceSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
+}
 /** @summary Get Wallet Balance */
 export function useWalletsGetWalletBalanceSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletBalance>>,
@@ -2375,7 +2522,9 @@ export function useWalletsGetWalletBalanceSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
+}
 /** @summary Get Wallet Balance */
 export function useWalletsGetWalletBalanceSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletBalance>>,
@@ -2390,13 +2539,15 @@ export function useWalletsGetWalletBalanceSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError>
+} {
   const queryOptions = getWalletsGetWalletBalanceSuspenseQueryOptions(modelId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletBalance>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -2425,7 +2576,12 @@ export const walletsGetWalletSymbol = async (
 }
 
 export const getWalletsGetWalletSymbolQueryKey = (modelId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/wallets/${modelId}/symbol`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/wallets/${modelId}/symbol`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsGetWalletSymbol>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getWalletsGetWalletSymbolQueryOptions = <
@@ -2454,7 +2610,7 @@ export const getWalletsGetWalletSymbolQueryOptions = <
     enabled: modelId !== null && modelId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
   }
 }
 
@@ -2488,7 +2644,9 @@ export function useWalletsGetWalletSymbol<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
+}
 /** @summary Get Wallet Symbol */
 export function useWalletsGetWalletSymbol<
   TData = Awaited<ReturnType<typeof walletsGetWalletSymbol>>,
@@ -2511,7 +2669,9 @@ export function useWalletsGetWalletSymbol<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
+}
 /** @summary Get Wallet Symbol */
 export function useWalletsGetWalletSymbol<
   TData = Awaited<ReturnType<typeof walletsGetWalletSymbol>>,
@@ -2526,7 +2686,9 @@ export function useWalletsGetWalletSymbol<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
+}
 /** @summary Get Wallet Symbol */
 export function useWalletsGetWalletSymbol<
   TData = Awaited<ReturnType<typeof walletsGetWalletSymbol>>,
@@ -2541,11 +2703,13 @@ export function useWalletsGetWalletSymbol<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
+} {
   const queryOptions = getWalletsGetWalletSymbolQueryOptions(modelId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -2579,7 +2743,9 @@ export const getWalletsGetWalletSymbolSuspenseQueryOptions = <
     Awaited<ReturnType<typeof walletsGetWalletSymbol>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -2606,7 +2772,9 @@ export function useWalletsGetWalletSymbolSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
+}
 /** @summary Get Wallet Symbol */
 export function useWalletsGetWalletSymbolSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletSymbol>>,
@@ -2621,7 +2789,9 @@ export function useWalletsGetWalletSymbolSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
+}
 /** @summary Get Wallet Symbol */
 export function useWalletsGetWalletSymbolSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletSymbol>>,
@@ -2636,7 +2806,9 @@ export function useWalletsGetWalletSymbolSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
+}
 /** @summary Get Wallet Symbol */
 export function useWalletsGetWalletSymbolSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletSymbol>>,
@@ -2651,13 +2823,15 @@ export function useWalletsGetWalletSymbolSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError>
+} {
   const queryOptions = getWalletsGetWalletSymbolSuspenseQueryOptions(modelId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletSymbol>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -2686,7 +2860,12 @@ export const walletsCheckWalletLightning = async (
 }
 
 export const getWalletsCheckWalletLightningQueryKey = (modelId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/wallets/${modelId}/checkln`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/wallets/${modelId}/checkln`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsCheckWalletLightning>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getWalletsCheckWalletLightningQueryOptions = <
@@ -2716,7 +2895,7 @@ export const getWalletsCheckWalletLightningQueryOptions = <
     enabled: modelId !== null && modelId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
   }
 }
 
@@ -2750,7 +2929,9 @@ export function useWalletsCheckWalletLightning<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+}
 /** @summary Check Wallet Lightning */
 export function useWalletsCheckWalletLightning<
   TData = Awaited<ReturnType<typeof walletsCheckWalletLightning>>,
@@ -2773,7 +2954,9 @@ export function useWalletsCheckWalletLightning<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+}
 /** @summary Check Wallet Lightning */
 export function useWalletsCheckWalletLightning<
   TData = Awaited<ReturnType<typeof walletsCheckWalletLightning>>,
@@ -2788,7 +2971,9 @@ export function useWalletsCheckWalletLightning<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+}
 /** @summary Check Wallet Lightning */
 export function useWalletsCheckWalletLightning<
   TData = Awaited<ReturnType<typeof walletsCheckWalletLightning>>,
@@ -2803,11 +2988,13 @@ export function useWalletsCheckWalletLightning<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+} {
   const queryOptions = getWalletsCheckWalletLightningQueryOptions(modelId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -2846,7 +3033,9 @@ export const getWalletsCheckWalletLightningSuspenseQueryOptions = <
     Awaited<ReturnType<typeof walletsCheckWalletLightning>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -2877,7 +3066,9 @@ export function useWalletsCheckWalletLightningSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+}
 /** @summary Check Wallet Lightning */
 export function useWalletsCheckWalletLightningSuspense<
   TData = Awaited<ReturnType<typeof walletsCheckWalletLightning>>,
@@ -2896,7 +3087,9 @@ export function useWalletsCheckWalletLightningSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+}
 /** @summary Check Wallet Lightning */
 export function useWalletsCheckWalletLightningSuspense<
   TData = Awaited<ReturnType<typeof walletsCheckWalletLightning>>,
@@ -2915,7 +3108,9 @@ export function useWalletsCheckWalletLightningSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+}
 /** @summary Check Wallet Lightning */
 export function useWalletsCheckWalletLightningSuspense<
   TData = Awaited<ReturnType<typeof walletsCheckWalletLightning>>,
@@ -2934,13 +3129,17 @@ export function useWalletsCheckWalletLightningSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+} {
   const queryOptions = getWalletsCheckWalletLightningSuspenseQueryOptions(modelId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsCheckWalletLightning>>, TError>
+  }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -2969,7 +3168,12 @@ export const walletsGetWalletChannels = async (
 }
 
 export const getWalletsGetWalletChannelsQueryKey = (modelId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/wallets/${modelId}/channels`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/wallets/${modelId}/channels`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof walletsGetWalletChannels>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getWalletsGetWalletChannelsQueryOptions = <
@@ -2999,7 +3203,7 @@ export const getWalletsGetWalletChannelsQueryOptions = <
     enabled: modelId !== null && modelId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
   }
 }
 
@@ -3033,7 +3237,9 @@ export function useWalletsGetWalletChannels<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
+}
 /** @summary Get Wallet Channels */
 export function useWalletsGetWalletChannels<
   TData = Awaited<ReturnType<typeof walletsGetWalletChannels>>,
@@ -3056,7 +3262,9 @@ export function useWalletsGetWalletChannels<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
+}
 /** @summary Get Wallet Channels */
 export function useWalletsGetWalletChannels<
   TData = Awaited<ReturnType<typeof walletsGetWalletChannels>>,
@@ -3071,7 +3279,9 @@ export function useWalletsGetWalletChannels<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
+}
 /** @summary Get Wallet Channels */
 export function useWalletsGetWalletChannels<
   TData = Awaited<ReturnType<typeof walletsGetWalletChannels>>,
@@ -3086,11 +3296,13 @@ export function useWalletsGetWalletChannels<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
+} {
   const queryOptions = getWalletsGetWalletChannelsQueryOptions(modelId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -3125,7 +3337,9 @@ export const getWalletsGetWalletChannelsSuspenseQueryOptions = <
     Awaited<ReturnType<typeof walletsGetWalletChannels>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -3152,7 +3366,9 @@ export function useWalletsGetWalletChannelsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
+}
 /** @summary Get Wallet Channels */
 export function useWalletsGetWalletChannelsSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletChannels>>,
@@ -3167,7 +3383,9 @@ export function useWalletsGetWalletChannelsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
+}
 /** @summary Get Wallet Channels */
 export function useWalletsGetWalletChannelsSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletChannels>>,
@@ -3182,7 +3400,9 @@ export function useWalletsGetWalletChannelsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
+}
 /** @summary Get Wallet Channels */
 export function useWalletsGetWalletChannelsSuspense<
   TData = Awaited<ReturnType<typeof walletsGetWalletChannels>>,
@@ -3197,13 +3417,15 @@ export function useWalletsGetWalletChannelsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError>
+} {
   const queryOptions = getWalletsGetWalletChannelsSuspenseQueryOptions(modelId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof walletsGetWalletChannels>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

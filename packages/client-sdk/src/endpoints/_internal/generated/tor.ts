@@ -62,7 +62,12 @@ export const torGetServices = async (
 }
 
 export const getTorGetServicesQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/tor/services`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/tor/services`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof torGetServices>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getTorGetServicesQueryOptions = <
@@ -84,7 +89,7 @@ export const getTorGetServicesQueryOptions = <
     Awaited<ReturnType<typeof torGetServices>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError> }
 }
 
 export type TorGetServicesQueryResult = NonNullable<Awaited<ReturnType<typeof torGetServices>>>
@@ -109,7 +114,9 @@ export function useTorGetServices<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
+}
 /** @summary Get Services */
 export function useTorGetServices<
   TData = Awaited<ReturnType<typeof torGetServices>>,
@@ -129,7 +136,9 @@ export function useTorGetServices<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
+}
 /** @summary Get Services */
 export function useTorGetServices<
   TData = Awaited<ReturnType<typeof torGetServices>>,
@@ -141,7 +150,9 @@ export function useTorGetServices<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
+}
 /** @summary Get Services */
 export function useTorGetServices<
   TData = Awaited<ReturnType<typeof torGetServices>>,
@@ -153,11 +164,13 @@ export function useTorGetServices<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
+} {
   const queryOptions = getTorGetServicesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -185,7 +198,7 @@ export const getTorGetServicesSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof torGetServices>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -212,7 +225,9 @@ export function useTorGetServicesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
+}
 /** @summary Get Services */
 export function useTorGetServicesSuspense<
   TData = Awaited<ReturnType<typeof torGetServices>>,
@@ -226,7 +241,9 @@ export function useTorGetServicesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
+}
 /** @summary Get Services */
 export function useTorGetServicesSuspense<
   TData = Awaited<ReturnType<typeof torGetServices>>,
@@ -240,7 +257,9 @@ export function useTorGetServicesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
+}
 /** @summary Get Services */
 export function useTorGetServicesSuspense<
   TData = Awaited<ReturnType<typeof torGetServices>>,
@@ -254,13 +273,15 @@ export function useTorGetServicesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError>
+} {
   const queryOptions = getTorGetServicesSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof torGetServices>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

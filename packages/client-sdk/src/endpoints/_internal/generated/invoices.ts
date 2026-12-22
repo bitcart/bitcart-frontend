@@ -138,7 +138,15 @@ export const invoicesExportInvoices = async (
 }
 
 export const getInvoicesExportInvoicesQueryKey = (params?: InvoicesExportInvoicesParams) => {
-  return [`${BitcartApiConfig.baseUrl}/invoices/export`, ...(params ? [params] : [])] as const
+  const queryKey = [
+    `${BitcartApiConfig.baseUrl}/invoices/export`,
+    ...(params ? [params] : []),
+  ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof invoicesExportInvoices>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getInvoicesExportInvoicesQueryOptions = <
@@ -165,7 +173,7 @@ export const getInvoicesExportInvoicesQueryOptions = <
     Awaited<ReturnType<typeof invoicesExportInvoices>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError> }
 }
 
 export type InvoicesExportInvoicesQueryResult = NonNullable<
@@ -198,7 +206,9 @@ export function useInvoicesExportInvoices<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
+}
 /** @summary Export Invoices */
 export function useInvoicesExportInvoices<
   TData = Awaited<ReturnType<typeof invoicesExportInvoices>>,
@@ -221,7 +231,9 @@ export function useInvoicesExportInvoices<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
+}
 /** @summary Export Invoices */
 export function useInvoicesExportInvoices<
   TData = Awaited<ReturnType<typeof invoicesExportInvoices>>,
@@ -236,7 +248,9 @@ export function useInvoicesExportInvoices<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
+}
 /** @summary Export Invoices */
 export function useInvoicesExportInvoices<
   TData = Awaited<ReturnType<typeof invoicesExportInvoices>>,
@@ -251,11 +265,13 @@ export function useInvoicesExportInvoices<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
+} {
   const queryOptions = getInvoicesExportInvoicesQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -289,7 +305,9 @@ export const getInvoicesExportInvoicesSuspenseQueryOptions = <
     Awaited<ReturnType<typeof invoicesExportInvoices>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -316,7 +334,9 @@ export function useInvoicesExportInvoicesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
+}
 /** @summary Export Invoices */
 export function useInvoicesExportInvoicesSuspense<
   TData = Awaited<ReturnType<typeof invoicesExportInvoices>>,
@@ -331,7 +351,9 @@ export function useInvoicesExportInvoicesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
+}
 /** @summary Export Invoices */
 export function useInvoicesExportInvoicesSuspense<
   TData = Awaited<ReturnType<typeof invoicesExportInvoices>>,
@@ -346,7 +368,9 @@ export function useInvoicesExportInvoicesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
+}
 /** @summary Export Invoices */
 export function useInvoicesExportInvoicesSuspense<
   TData = Awaited<ReturnType<typeof invoicesExportInvoices>>,
@@ -361,13 +385,15 @@ export function useInvoicesExportInvoicesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError>
+} {
   const queryOptions = getInvoicesExportInvoicesSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesExportInvoices>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -413,7 +439,12 @@ export const invoicesListItems = async (
 }
 
 export const getInvoicesListItemsQueryKey = (params?: InvoicesListItemsParams) => {
-  return [`${BitcartApiConfig.baseUrl}/invoices`, ...(params ? [params] : [])] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/invoices`, ...(params ? [params] : [])] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof invoicesListItems>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getInvoicesListItemsQueryOptions = <
@@ -438,7 +469,7 @@ export const getInvoicesListItemsQueryOptions = <
     Awaited<ReturnType<typeof invoicesListItems>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError> }
 }
 
 export type InvoicesListItemsQueryResult = NonNullable<
@@ -469,7 +500,9 @@ export function useInvoicesListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
+}
 /** @summary List Items */
 export function useInvoicesListItems<
   TData = Awaited<ReturnType<typeof invoicesListItems>>,
@@ -490,7 +523,9 @@ export function useInvoicesListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
+}
 /** @summary List Items */
 export function useInvoicesListItems<
   TData = Awaited<ReturnType<typeof invoicesListItems>>,
@@ -503,7 +538,9 @@ export function useInvoicesListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
+}
 /** @summary List Items */
 export function useInvoicesListItems<
   TData = Awaited<ReturnType<typeof invoicesListItems>>,
@@ -516,11 +553,13 @@ export function useInvoicesListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
+} {
   const queryOptions = getInvoicesListItemsQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -551,7 +590,7 @@ export const getInvoicesListItemsSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof invoicesListItems>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -579,7 +618,9 @@ export function useInvoicesListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
+}
 /** @summary List Items */
 export function useInvoicesListItemsSuspense<
   TData = Awaited<ReturnType<typeof invoicesListItems>>,
@@ -594,7 +635,9 @@ export function useInvoicesListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
+}
 /** @summary List Items */
 export function useInvoicesListItemsSuspense<
   TData = Awaited<ReturnType<typeof invoicesListItems>>,
@@ -609,7 +652,9 @@ export function useInvoicesListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
+}
 /** @summary List Items */
 export function useInvoicesListItemsSuspense<
   TData = Awaited<ReturnType<typeof invoicesListItems>>,
@@ -624,13 +669,15 @@ export function useInvoicesListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError>
+} {
   const queryOptions = getInvoicesListItemsSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesListItems>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -766,7 +813,12 @@ export const invoicesGetCount = async (
 }
 
 export const getInvoicesGetCountQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/invoices/count`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/invoices/count`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof invoicesGetCount>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getInvoicesGetCountQueryOptions = <
@@ -788,7 +840,7 @@ export const getInvoicesGetCountQueryOptions = <
     Awaited<ReturnType<typeof invoicesGetCount>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError> }
 }
 
 export type InvoicesGetCountQueryResult = NonNullable<Awaited<ReturnType<typeof invoicesGetCount>>>
@@ -813,7 +865,9 @@ export function useInvoicesGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useInvoicesGetCount<
   TData = Awaited<ReturnType<typeof invoicesGetCount>>,
@@ -833,7 +887,9 @@ export function useInvoicesGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useInvoicesGetCount<
   TData = Awaited<ReturnType<typeof invoicesGetCount>>,
@@ -845,7 +901,9 @@ export function useInvoicesGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useInvoicesGetCount<
   TData = Awaited<ReturnType<typeof invoicesGetCount>>,
@@ -857,11 +915,13 @@ export function useInvoicesGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
+} {
   const queryOptions = getInvoicesGetCountQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -889,7 +949,7 @@ export const getInvoicesGetCountSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof invoicesGetCount>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -916,7 +976,9 @@ export function useInvoicesGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useInvoicesGetCountSuspense<
   TData = Awaited<ReturnType<typeof invoicesGetCount>>,
@@ -930,7 +992,9 @@ export function useInvoicesGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useInvoicesGetCountSuspense<
   TData = Awaited<ReturnType<typeof invoicesGetCount>>,
@@ -944,7 +1008,9 @@ export function useInvoicesGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useInvoicesGetCountSuspense<
   TData = Awaited<ReturnType<typeof invoicesGetCount>>,
@@ -958,13 +1024,15 @@ export function useInvoicesGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError>
+} {
   const queryOptions = getInvoicesGetCountSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetCount>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -996,7 +1064,12 @@ export const invoicesGetItem = async (
 }
 
 export const getInvoicesGetItemQueryKey = (itemId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/invoices/${itemId}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/invoices/${itemId}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof invoicesGetItem>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getInvoicesGetItemQueryOptions = <
@@ -1023,7 +1096,7 @@ export const getInvoicesGetItemQueryOptions = <
     enabled: itemId !== null && itemId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof invoicesGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
   }
 }
 
@@ -1053,7 +1126,9 @@ export function useInvoicesGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useInvoicesGetItem<
   TData = Awaited<ReturnType<typeof invoicesGetItem>>,
@@ -1074,7 +1149,9 @@ export function useInvoicesGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useInvoicesGetItem<
   TData = Awaited<ReturnType<typeof invoicesGetItem>>,
@@ -1087,7 +1164,9 @@ export function useInvoicesGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useInvoicesGetItem<
   TData = Awaited<ReturnType<typeof invoicesGetItem>>,
@@ -1100,11 +1179,13 @@ export function useInvoicesGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
+} {
   const queryOptions = getInvoicesGetItemQueryOptions(itemId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1135,7 +1216,7 @@ export const getInvoicesGetItemSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof invoicesGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1163,7 +1244,9 @@ export function useInvoicesGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useInvoicesGetItemSuspense<
   TData = Awaited<ReturnType<typeof invoicesGetItem>>,
@@ -1178,7 +1261,9 @@ export function useInvoicesGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useInvoicesGetItemSuspense<
   TData = Awaited<ReturnType<typeof invoicesGetItem>>,
@@ -1193,7 +1278,9 @@ export function useInvoicesGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useInvoicesGetItemSuspense<
   TData = Awaited<ReturnType<typeof invoicesGetItem>>,
@@ -1208,13 +1295,15 @@ export function useInvoicesGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError>
+} {
   const queryOptions = getInvoicesGetItemSuspenseQueryOptions(itemId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetItem>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1987,7 +2076,12 @@ export const invoicesGetRefund = async (
 }
 
 export const getInvoicesGetRefundQueryKey = (refundId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/invoices/refunds/${refundId}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/invoices/refunds/${refundId}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof invoicesGetRefund>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getInvoicesGetRefundQueryOptions = <
@@ -2014,7 +2108,7 @@ export const getInvoicesGetRefundQueryOptions = <
     enabled: refundId !== null && refundId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof invoicesGetRefund>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
   }
 }
 
@@ -2046,7 +2140,9 @@ export function useInvoicesGetRefund<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
+}
 /** @summary Get Refund */
 export function useInvoicesGetRefund<
   TData = Awaited<ReturnType<typeof invoicesGetRefund>>,
@@ -2067,7 +2163,9 @@ export function useInvoicesGetRefund<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
+}
 /** @summary Get Refund */
 export function useInvoicesGetRefund<
   TData = Awaited<ReturnType<typeof invoicesGetRefund>>,
@@ -2080,7 +2178,9 @@ export function useInvoicesGetRefund<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
+}
 /** @summary Get Refund */
 export function useInvoicesGetRefund<
   TData = Awaited<ReturnType<typeof invoicesGetRefund>>,
@@ -2093,11 +2193,13 @@ export function useInvoicesGetRefund<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
+} {
   const queryOptions = getInvoicesGetRefundQueryOptions(refundId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -2128,7 +2230,7 @@ export const getInvoicesGetRefundSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof invoicesGetRefund>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -2156,7 +2258,9 @@ export function useInvoicesGetRefundSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
+}
 /** @summary Get Refund */
 export function useInvoicesGetRefundSuspense<
   TData = Awaited<ReturnType<typeof invoicesGetRefund>>,
@@ -2171,7 +2275,9 @@ export function useInvoicesGetRefundSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
+}
 /** @summary Get Refund */
 export function useInvoicesGetRefundSuspense<
   TData = Awaited<ReturnType<typeof invoicesGetRefund>>,
@@ -2186,7 +2292,9 @@ export function useInvoicesGetRefundSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
+}
 /** @summary Get Refund */
 export function useInvoicesGetRefundSuspense<
   TData = Awaited<ReturnType<typeof invoicesGetRefund>>,
@@ -2201,13 +2309,15 @@ export function useInvoicesGetRefundSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError>
+} {
   const queryOptions = getInvoicesGetRefundSuspenseQueryOptions(refundId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof invoicesGetRefund>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

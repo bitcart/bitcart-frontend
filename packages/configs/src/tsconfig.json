@@ -1,0 +1,10 @@
+{
+  "extends": "./by-target-platform/nodejs-ts.json",
+
+  "compilerOptions": {
+    "noEmit": true
+  },
+
+  "exclude": ["**/*.spec.ts", "**/*.spec.tsx"],
+  "include": ["."]
+}

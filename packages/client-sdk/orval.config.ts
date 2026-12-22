@@ -44,6 +44,7 @@ export default defineConfig({
 
       tagsSplitDeduplication: true,
       target: "./src/endpoints/_internal/generated",
+      tsconfig: "./src/tsconfig.json",
 
       override: {
         //* No spec version: a backend version bump would otherwise rewrite every generated file.

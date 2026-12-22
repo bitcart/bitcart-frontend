@@ -3,6 +3,8 @@
   "extends": "../base/ts.json",
 
   "compilerOptions": {
+    "rootDir": "${configDir}",
+    "outDir": "${configDir}/../dist",
     "declaration": true,
     "declarationMap": true,
     "noEmit": false

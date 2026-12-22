@@ -136,7 +136,12 @@ export const payoutsListItems = async (
 }
 
 export const getPayoutsListItemsQueryKey = (params?: PayoutsListItemsParams) => {
-  return [`${BitcartApiConfig.baseUrl}/payouts`, ...(params ? [params] : [])] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/payouts`, ...(params ? [params] : [])] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof payoutsListItems>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getPayoutsListItemsQueryOptions = <
@@ -161,7 +166,7 @@ export const getPayoutsListItemsQueryOptions = <
     Awaited<ReturnType<typeof payoutsListItems>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError> }
 }
 
 export type PayoutsListItemsQueryResult = NonNullable<Awaited<ReturnType<typeof payoutsListItems>>>
@@ -190,7 +195,9 @@ export function usePayoutsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
+}
 /** @summary List Items */
 export function usePayoutsListItems<
   TData = Awaited<ReturnType<typeof payoutsListItems>>,
@@ -211,7 +218,9 @@ export function usePayoutsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
+}
 /** @summary List Items */
 export function usePayoutsListItems<
   TData = Awaited<ReturnType<typeof payoutsListItems>>,
@@ -224,7 +233,9 @@ export function usePayoutsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
+}
 /** @summary List Items */
 export function usePayoutsListItems<
   TData = Awaited<ReturnType<typeof payoutsListItems>>,
@@ -237,11 +248,13 @@ export function usePayoutsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
+} {
   const queryOptions = getPayoutsListItemsQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -272,7 +285,7 @@ export const getPayoutsListItemsSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof payoutsListItems>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -300,7 +313,9 @@ export function usePayoutsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
+}
 /** @summary List Items */
 export function usePayoutsListItemsSuspense<
   TData = Awaited<ReturnType<typeof payoutsListItems>>,
@@ -315,7 +330,9 @@ export function usePayoutsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
+}
 /** @summary List Items */
 export function usePayoutsListItemsSuspense<
   TData = Awaited<ReturnType<typeof payoutsListItems>>,
@@ -330,7 +347,9 @@ export function usePayoutsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
+}
 /** @summary List Items */
 export function usePayoutsListItemsSuspense<
   TData = Awaited<ReturnType<typeof payoutsListItems>>,
@@ -345,13 +364,15 @@ export function usePayoutsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError>
+} {
   const queryOptions = getPayoutsListItemsSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsListItems>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -486,7 +507,12 @@ export const payoutsGetCount = async (
 }
 
 export const getPayoutsGetCountQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/payouts/count`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/payouts/count`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof payoutsGetCount>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getPayoutsGetCountQueryOptions = <
@@ -508,7 +534,7 @@ export const getPayoutsGetCountQueryOptions = <
     Awaited<ReturnType<typeof payoutsGetCount>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError> }
 }
 
 export type PayoutsGetCountQueryResult = NonNullable<Awaited<ReturnType<typeof payoutsGetCount>>>
@@ -533,7 +559,9 @@ export function usePayoutsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function usePayoutsGetCount<
   TData = Awaited<ReturnType<typeof payoutsGetCount>>,
@@ -553,7 +581,9 @@ export function usePayoutsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function usePayoutsGetCount<
   TData = Awaited<ReturnType<typeof payoutsGetCount>>,
@@ -565,7 +595,9 @@ export function usePayoutsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function usePayoutsGetCount<
   TData = Awaited<ReturnType<typeof payoutsGetCount>>,
@@ -577,11 +609,13 @@ export function usePayoutsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
+} {
   const queryOptions = getPayoutsGetCountQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -609,7 +643,7 @@ export const getPayoutsGetCountSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof payoutsGetCount>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -636,7 +670,9 @@ export function usePayoutsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function usePayoutsGetCountSuspense<
   TData = Awaited<ReturnType<typeof payoutsGetCount>>,
@@ -650,7 +686,9 @@ export function usePayoutsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function usePayoutsGetCountSuspense<
   TData = Awaited<ReturnType<typeof payoutsGetCount>>,
@@ -664,7 +702,9 @@ export function usePayoutsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function usePayoutsGetCountSuspense<
   TData = Awaited<ReturnType<typeof payoutsGetCount>>,
@@ -678,13 +718,15 @@ export function usePayoutsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError>
+} {
   const queryOptions = getPayoutsGetCountSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetCount>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -715,7 +757,12 @@ export const payoutsGetItem = async (
 }
 
 export const getPayoutsGetItemQueryKey = (itemId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/payouts/${itemId}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/payouts/${itemId}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof payoutsGetItem>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getPayoutsGetItemQueryOptions = <
@@ -742,7 +789,7 @@ export const getPayoutsGetItemQueryOptions = <
     enabled: itemId !== null && itemId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof payoutsGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
   }
 }
 
@@ -772,7 +819,9 @@ export function usePayoutsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function usePayoutsGetItem<
   TData = Awaited<ReturnType<typeof payoutsGetItem>>,
@@ -793,7 +842,9 @@ export function usePayoutsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function usePayoutsGetItem<
   TData = Awaited<ReturnType<typeof payoutsGetItem>>,
@@ -806,7 +857,9 @@ export function usePayoutsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function usePayoutsGetItem<
   TData = Awaited<ReturnType<typeof payoutsGetItem>>,
@@ -819,11 +872,13 @@ export function usePayoutsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
+} {
   const queryOptions = getPayoutsGetItemQueryOptions(itemId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -854,7 +909,7 @@ export const getPayoutsGetItemSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof payoutsGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -882,7 +937,9 @@ export function usePayoutsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function usePayoutsGetItemSuspense<
   TData = Awaited<ReturnType<typeof payoutsGetItem>>,
@@ -897,7 +954,9 @@ export function usePayoutsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function usePayoutsGetItemSuspense<
   TData = Awaited<ReturnType<typeof payoutsGetItem>>,
@@ -912,7 +971,9 @@ export function usePayoutsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function usePayoutsGetItemSuspense<
   TData = Awaited<ReturnType<typeof payoutsGetItem>>,
@@ -927,13 +988,15 @@ export function usePayoutsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError>
+} {
   const queryOptions = getPayoutsGetItemSuspenseQueryOptions(itemId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof payoutsGetItem>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

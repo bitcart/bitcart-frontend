@@ -3,6 +3,7 @@
   "extends": "./src/by-target-platform/nodejs-ts.json",
 
   "compilerOptions": {
+    "rootDir": ".",
     "allowImportingTsExtensions": true,
     "noEmit": true,
 
@@ -11,5 +12,6 @@
     }
   },
 
-  "include": ["src", "tests", "*.ts", ".*.ts"]
+  "exclude": ["dist", "node_modules"],
+  "include": ["*.ts", ".*.ts", "src/**/*.spec.ts", "src/**/*.spec.tsx"]
 }

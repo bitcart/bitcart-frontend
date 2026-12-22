@@ -66,7 +66,12 @@ export const healthLive = async (
 }
 
 export const getHealthLiveQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/health/live`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/health/live`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof healthLive>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getHealthLiveQueryOptions = <
@@ -88,7 +93,7 @@ export const getHealthLiveQueryOptions = <
     Awaited<ReturnType<typeof healthLive>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError> }
 }
 
 export type HealthLiveQueryResult = NonNullable<Awaited<ReturnType<typeof healthLive>>>
@@ -113,7 +118,9 @@ export function useHealthLive<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
+}
 /** @summary Live */
 export function useHealthLive<
   TData = Awaited<ReturnType<typeof healthLive>>,
@@ -133,7 +140,9 @@ export function useHealthLive<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
+}
 /** @summary Live */
 export function useHealthLive<
   TData = Awaited<ReturnType<typeof healthLive>>,
@@ -145,7 +154,9 @@ export function useHealthLive<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
+}
 /** @summary Live */
 export function useHealthLive<
   TData = Awaited<ReturnType<typeof healthLive>>,
@@ -157,11 +168,13 @@ export function useHealthLive<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
+} {
   const queryOptions = getHealthLiveQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -187,7 +200,7 @@ export const getHealthLiveSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof healthLive>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -207,7 +220,9 @@ export function useHealthLiveSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
+}
 /** @summary Live */
 export function useHealthLiveSuspense<
   TData = Awaited<ReturnType<typeof healthLive>>,
@@ -219,7 +234,9 @@ export function useHealthLiveSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
+}
 /** @summary Live */
 export function useHealthLiveSuspense<
   TData = Awaited<ReturnType<typeof healthLive>>,
@@ -231,7 +248,9 @@ export function useHealthLiveSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
+}
 /** @summary Live */
 export function useHealthLiveSuspense<
   TData = Awaited<ReturnType<typeof healthLive>>,
@@ -243,13 +262,15 @@ export function useHealthLiveSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError>
+} {
   const queryOptions = getHealthLiveSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthLive>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -280,7 +301,12 @@ export const healthReady = async (
 }
 
 export const getHealthReadyQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/health/ready`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/health/ready`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof healthReady>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getHealthReadyQueryOptions = <
@@ -302,7 +328,7 @@ export const getHealthReadyQueryOptions = <
     Awaited<ReturnType<typeof healthReady>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError> }
 }
 
 export type HealthReadyQueryResult = NonNullable<Awaited<ReturnType<typeof healthReady>>>
@@ -327,7 +353,9 @@ export function useHealthReady<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
+}
 /** @summary Ready */
 export function useHealthReady<
   TData = Awaited<ReturnType<typeof healthReady>>,
@@ -347,7 +375,9 @@ export function useHealthReady<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
+}
 /** @summary Ready */
 export function useHealthReady<
   TData = Awaited<ReturnType<typeof healthReady>>,
@@ -359,7 +389,9 @@ export function useHealthReady<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
+}
 /** @summary Ready */
 export function useHealthReady<
   TData = Awaited<ReturnType<typeof healthReady>>,
@@ -371,11 +403,13 @@ export function useHealthReady<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
+} {
   const queryOptions = getHealthReadyQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -401,7 +435,7 @@ export const getHealthReadySuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof healthReady>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -421,7 +455,9 @@ export function useHealthReadySuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
+}
 /** @summary Ready */
 export function useHealthReadySuspense<
   TData = Awaited<ReturnType<typeof healthReady>>,
@@ -433,7 +469,9 @@ export function useHealthReadySuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
+}
 /** @summary Ready */
 export function useHealthReadySuspense<
   TData = Awaited<ReturnType<typeof healthReady>>,
@@ -445,7 +483,9 @@ export function useHealthReadySuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
+}
 /** @summary Ready */
 export function useHealthReadySuspense<
   TData = Awaited<ReturnType<typeof healthReady>>,
@@ -457,13 +497,15 @@ export function useHealthReadySuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError>
+} {
   const queryOptions = getHealthReadySuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof healthReady>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

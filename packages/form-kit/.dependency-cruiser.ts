@@ -3,9 +3,4 @@ import type { IConfiguration } from "dependency-cruiser"
 
 export default {
   ...libDependencyCruiserConfig,
-
-  options: {
-    ...libDependencyCruiserConfig.options,
-    tsConfig: { fileName: "tsconfig.json" },
-  },
 } satisfies IConfiguration

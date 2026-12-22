@@ -60,7 +60,7 @@ export const libDependencyCruiserConfig = {
     ...baseDependencyCruiserConfig.options,
 
     tsConfig: {
-      fileName: "tsconfig.lib.json",
+      fileName: "src/tsconfig.json",
     },
 
     doNotFollow: { path: "node_modules" },

@@ -36,8 +36,7 @@
   },
   "scripts": {
     "lint": "oxlint . --fix",
-    "lint:check": "oxlint .",
-    "typecheck": "tsrs --noEmit -p tsconfig.json"
+    "lint:check": "oxlint ."
   },
   "devDependencies": {
     "@lingui/cli": "catalog:devDependencies",

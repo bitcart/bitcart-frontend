@@ -12,18 +12,18 @@ catalogMode: strict
 
 catalogs:
   dependencies:
-    "@base-ui/react": 1.9.0
-    "@daypicker/react": 10.0.2
-    "@fumadocs/base-ui": 16.19.11
-    "@lingui/core": 6.12.0
-    "@lingui/react": 6.12.0
-    "@mantine/hooks": 9.9.0
+    "@base-ui/react": 1.10.0
+    "@daypicker/react": 10.0.3
+    "@fumadocs/base-ui": 16.20.5
+    "@lingui/core": 6.13.0
+    "@lingui/react": 6.13.0
+    "@mantine/hooks": 9.9.1
     "@phosphor-icons/react": 2.1.10
     "@t3-oss/env-core": 0.13.11
     "@tanstack/react-devtools": "0.10.15"
     "@tanstack/react-form": 1.33.6
-    "@tanstack/react-query": 5.108.6
-    "@tanstack/react-query-devtools": "5.108.6"
+    "@tanstack/react-query": 5.108.7
+    "@tanstack/react-query-devtools": "5.108.7"
     "@tanstack/react-router": "1.171.0"
     "@tanstack/react-router-devtools": "1.167.5"
     "@tanstack/react-router-ssr-query": "1.167.3"
@@ -33,10 +33,10 @@ catalogs:
     "@tanstack/start-static-server-functions": 1.167.45
     "@web3icons/react": 4.1.28
     class-variance-authority: 0.7.1
-    fumadocs-core: 16.19.11
+    fumadocs-core: 16.20.5
     fumadocs-mdx: 15.6.6
-    fumadocs-ui: 16.19.11
-    lucide-react: 1.88.0
+    fumadocs-ui: 16.20.5
+    lucide-react: 1.91.0
     next-themes: 0.4.6
     qrcode.react: 4.2.0
     react: 19.3.1
@@ -45,67 +45,67 @@ catalogs:
     sonner: 2.0.8
     tailwind-merge: 3.7.3
     use-sync-external-store: 1.7.0
-    vike: 0.4.271
-    vike-react: 0.6.33
-    vike-react-query: 0.1.14
+    vike: 0.5.1
+    vike-react: 0.6.35
+    vike-react-query: 0.1.15
     zod: 4.6.7
     canvas-confetti: 1.9.4
     "@fontsource-variable/geist-mono": 5.3.1
-    viem: 2.58.10
+    viem: 2.58.13
     "@plausible-analytics/tracker": 0.4.7
-    "@fontsource-variable/inter": 5.3.1
+    "@fontsource-variable/inter": 5.3.2
   devDependencies:
     "@faker-js/faker": 10.6.0
-    "@fumadocs/story": 1.5.5
-    "@lingui/cli": 6.12.0
-    "@lingui/conf": 6.12.0
-    "@lingui/native-tools": 0.2.0
-    "@lingui/vite-plugin": 6.12.0
+    "@fumadocs/story": 1.5.6
+    "@lingui/cli": 6.13.0
+    "@lingui/conf": 6.13.0
+    "@lingui/native-tools": 0.2.1
+    "@lingui/vite-plugin": 6.13.0
     "@oxlint/plugins": 1.94.0
-    "@playwright/test": 1.65.2
+    "@playwright/test": 1.66.0
     "@qalisa/vike-plugin-sitemap": 1.7.1
-    "@stylistic/eslint-plugin": 6.0.1
+    "@stylistic/eslint-plugin": 6.1.0
     "@tailwindcss/vite": 4.3.5
     "@tanstack/devtools-vite": "0.8.7"
     "@testing-library/dom": 10.4.2
     "@testing-library/jest-dom": 8.0.0
     "@testing-library/react": 16.3.3
-    "@testing-library/user-event": 14.6.14
+    "@testing-library/user-event": 14.6.15
     "@types/canvas-confetti": 1.9.0
     "@types/culori": 4.0.1
     "@types/mdx": 2.0.14
-    "@types/node": 26.6.11
+    "@types/node": 26.6.12
     "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
-    "@unocss/config": 66.13.1
+    "@unocss/config": 66.14.0
     "@vitejs/plugin-react": 6.3.1
-    "@viz-js/viz": 3.31.0
+    "@viz-js/viz": 3.32.0
     "@web3icons/common": 0.11.57
     culori: 4.0.2
-    dependency-cruiser: 18.9.0
-    jsdom: 31.0.1
-    knip: 6.53.0
-    msw: 3.0.9
+    dependency-cruiser: 18.9.1
+    jsdom: 31.3.0
+    knip: 6.56.0
+    msw: 3.0.10
     next-validate-link: 1.6.7
     nitro: 3.0.261029-rc
     nx: 24.1.1
-    oxc-parser: 0.161.0
-    orval: 8.52.0
-    oxc-transform-react: 0.158.0
+    oxc-parser: 0.162.0
+    orval: 8.53.0
+    oxc-transform-react: 0.162.0
     # TODO: Bump both along with @oxlint/plugins, and drop their hold in .github/renovate.json, once oxc's Linux x64 bindings run without BMI2 again (oxc-project/oxc#30164).
     oxfmt: 0.79.0
     oxlint: 1.94.0
     schema-dts: 2.1.0
-    srvx: 1.0.8
+    srvx: 1.0.10
     synckit: 0.12.3
     tailwindcss: 4.3.5
-    tsdown: 0.23.8
-    tsrs: 7.1.0-rc.1
-    tsx: 4.23.15
+    tsdown: 0.23.10
+    tsrs: 7.1.0-rc.4
+    tsx: 4.23.16
     typescript: 7.0.2
-    unocss: 66.13.1
+    unocss: 66.14.0
     unocss-preset-animations: 1.3.0
-    vite: 8.4.1
+    vite: 8.4.2
     vite-imagetools: 12.0.2
     vite-plugin-static-copy: 4.1.1
     vitest: 5.1.2
@@ -130,9 +130,6 @@ overrides:
   # TODO: Remove once eslint and execa bump their cross-spawn floor to 7.1.2.
   cross-spawn: ^7.1.2
 
-  # TODO: Remove once viem bumps its ws floor to 8.23.0.
-  "viem>ws": ^8.23.0
-
   # TODO: Remove once ajv bumps its fast-uri floor to 3.1.9.
   "ajv>fast-uri": ^3.1.9
 
@@ -151,6 +148,22 @@ overrides:
   # TODO: Remove once vike-react-query depends on react-error-boundary 6 (https://github.com/vikejs/vike-react)
   "vike-react-query>react-error-boundary": ^6.1.6
 
+  #* @qalisa/vike-plugin-sitemap@1.7.0 still declares `vite: ^6`, but its
+  #* source only uses stable Vite plugin APIs and works fine on vite 8.
+  # TODO: Remove once upstream widens the peer range (https://github.com/Qalisa/vike-plugin-sitemap)
+  "@qalisa/vike-plugin-sitemap>vite:peer": ^6 || ^8
+
+  #* nx@24.1.0 declares the `typescript` it already required at runtime as an optional peer. Its
+  #* TypeScript-only paths need TypeScript 6's programmatic API, and this workspace's project graph
+  #* doesn't reach them.
+  # TODO: Remove once nx supports TypeScript 7 (https://github.com/nrwl/nx/issues/36104)
+  "nx>typescript:peer": ^5.8.0 || ^6.0.0 || ^7
+
+  #* @vitejs/plugin-react, up to 6.3.0, caps `oxc-transform-react` below 0.157, but 0.157+ only
+  #* adds TypeScript options to the transform the React Compiler integration calls.
+  # TODO: Remove once upstream widens the peer range (https://github.com/vitejs/vite-plugin-react/issues/1437)
+  "@vitejs/plugin-react>oxc-transform-react:peer": ">=0.152.0"
+
 packageExtensions:
   dependency-cruiser:
     dependencies:
@@ -158,26 +171,3 @@ packageExtensions:
       #! ships. Against TS 7 it cruises zero modules and still reports success.
       # TODO: Remove once dependency-cruiser supports TypeScript 7 (https://github.com/sverweij/dependency-cruiser)
       typescript: npm:@typescript/typescript6@6.0.2
-
-peerDependencyRules:
-  allowedVersions:
-    #* @qalisa/vike-plugin-sitemap@1.7.0 still declares `vite: ^6`, but its
-    #* source only uses stable Vite plugin APIs and works fine on vite 8.
-    # TODO: Remove once upstream widens the peer range (https://github.com/Qalisa/vike-plugin-sitemap)
-    "@qalisa/vike-plugin-sitemap>vite": "8"
-
-    #* @vitest/mocker@5.0.2 still declares the optional peer `msw: ^2.4.9`, but its main branch
-    #* already accepts msw 3, and only browser mode uses it.
-    # TODO: Remove once a vitest release ships https://github.com/vitest-dev/vitest/pull/11482
-    "@vitest/mocker>msw": "3"
-
-    #* nx@24.1.0 declares the `typescript` it already required at runtime as an optional peer. Its
-    #* TypeScript-only paths need TypeScript 6's programmatic API, and this workspace's project graph
-    #* doesn't reach them.
-    # TODO: Remove once nx supports TypeScript 7 (https://github.com/nrwl/nx/issues/36104)
-    "nx>typescript": "7"
-
-    #* @vitejs/plugin-react, up to 6.3.0, caps `oxc-transform-react` below 0.157, but 0.157+ only
-    #* adds TypeScript options to the transform the React Compiler integration calls.
-    # TODO: Remove once upstream widens the peer range (https://github.com/vitejs/vite-plugin-react/issues/1437)
-    "@vitejs/plugin-react>oxc-transform-react": "0.158"

@@ -123,7 +123,12 @@ export const manageGetPolicies = async (
 }
 
 export const getManageGetPoliciesQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/policies`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/policies`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetPolicies>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetPoliciesQueryOptions = <
@@ -145,7 +150,7 @@ export const getManageGetPoliciesQueryOptions = <
     Awaited<ReturnType<typeof manageGetPolicies>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError> }
 }
 
 export type ManageGetPoliciesQueryResult = NonNullable<
@@ -172,7 +177,9 @@ export function useManageGetPolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
+}
 /** @summary Get Policies */
 export function useManageGetPolicies<
   TData = Awaited<ReturnType<typeof manageGetPolicies>>,
@@ -192,7 +199,9 @@ export function useManageGetPolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
+}
 /** @summary Get Policies */
 export function useManageGetPolicies<
   TData = Awaited<ReturnType<typeof manageGetPolicies>>,
@@ -204,7 +213,9 @@ export function useManageGetPolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
+}
 /** @summary Get Policies */
 export function useManageGetPolicies<
   TData = Awaited<ReturnType<typeof manageGetPolicies>>,
@@ -216,11 +227,13 @@ export function useManageGetPolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
+} {
   const queryOptions = getManageGetPoliciesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -248,7 +261,7 @@ export const getManageGetPoliciesSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageGetPolicies>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -275,7 +288,9 @@ export function useManageGetPoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
+}
 /** @summary Get Policies */
 export function useManageGetPoliciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetPolicies>>,
@@ -289,7 +304,9 @@ export function useManageGetPoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
+}
 /** @summary Get Policies */
 export function useManageGetPoliciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetPolicies>>,
@@ -303,7 +320,9 @@ export function useManageGetPoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
+}
 /** @summary Get Policies */
 export function useManageGetPoliciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetPolicies>>,
@@ -317,13 +336,15 @@ export function useManageGetPoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError>
+} {
   const queryOptions = getManageGetPoliciesSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetPolicies>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -458,7 +479,12 @@ export const manageGetStorePolicies = async (
 }
 
 export const getManageGetStorePoliciesQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/stores`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/stores`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetStorePolicies>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetStorePoliciesQueryOptions = <
@@ -482,7 +508,7 @@ export const getManageGetStorePoliciesQueryOptions = <
     Awaited<ReturnType<typeof manageGetStorePolicies>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError> }
 }
 
 export type ManageGetStorePoliciesQueryResult = NonNullable<
@@ -514,7 +540,9 @@ export function useManageGetStorePolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
+}
 /** @summary Get Store Policies */
 export function useManageGetStorePolicies<
   TData = Awaited<ReturnType<typeof manageGetStorePolicies>>,
@@ -536,7 +564,9 @@ export function useManageGetStorePolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
+}
 /** @summary Get Store Policies */
 export function useManageGetStorePolicies<
   TData = Awaited<ReturnType<typeof manageGetStorePolicies>>,
@@ -550,7 +580,9 @@ export function useManageGetStorePolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
+}
 /** @summary Get Store Policies */
 export function useManageGetStorePolicies<
   TData = Awaited<ReturnType<typeof manageGetStorePolicies>>,
@@ -564,11 +596,13 @@ export function useManageGetStorePolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
+} {
   const queryOptions = getManageGetStorePoliciesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -599,7 +633,9 @@ export const getManageGetStorePoliciesSuspenseQueryOptions = <
     Awaited<ReturnType<typeof manageGetStorePolicies>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -625,7 +661,9 @@ export function useManageGetStorePoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
+}
 /** @summary Get Store Policies */
 export function useManageGetStorePoliciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetStorePolicies>>,
@@ -639,7 +677,9 @@ export function useManageGetStorePoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
+}
 /** @summary Get Store Policies */
 export function useManageGetStorePoliciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetStorePolicies>>,
@@ -653,7 +693,9 @@ export function useManageGetStorePoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
+}
 /** @summary Get Store Policies */
 export function useManageGetStorePoliciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetStorePolicies>>,
@@ -667,13 +709,15 @@ export function useManageGetStorePoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError>
+} {
   const queryOptions = getManageGetStorePoliciesSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetStorePolicies>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1141,7 +1185,12 @@ export const manageGetHostAgent = async (
 }
 
 export const getManageGetHostAgentQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/agent`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/agent`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetHostAgent>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetHostAgentQueryOptions = <
@@ -1163,7 +1212,7 @@ export const getManageGetHostAgentQueryOptions = <
     Awaited<ReturnType<typeof manageGetHostAgent>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError> }
 }
 
 export type ManageGetHostAgentQueryResult = NonNullable<
@@ -1190,7 +1239,9 @@ export function useManageGetHostAgent<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
+}
 /** @summary Get Host Agent */
 export function useManageGetHostAgent<
   TData = Awaited<ReturnType<typeof manageGetHostAgent>>,
@@ -1212,7 +1263,9 @@ export function useManageGetHostAgent<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
+}
 /** @summary Get Host Agent */
 export function useManageGetHostAgent<
   TData = Awaited<ReturnType<typeof manageGetHostAgent>>,
@@ -1224,7 +1277,9 @@ export function useManageGetHostAgent<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
+}
 /** @summary Get Host Agent */
 export function useManageGetHostAgent<
   TData = Awaited<ReturnType<typeof manageGetHostAgent>>,
@@ -1236,11 +1291,13 @@ export function useManageGetHostAgent<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
+} {
   const queryOptions = getManageGetHostAgentQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1268,7 +1325,7 @@ export const getManageGetHostAgentSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageGetHostAgent>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1295,7 +1352,9 @@ export function useManageGetHostAgentSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
+}
 /** @summary Get Host Agent */
 export function useManageGetHostAgentSuspense<
   TData = Awaited<ReturnType<typeof manageGetHostAgent>>,
@@ -1309,7 +1368,9 @@ export function useManageGetHostAgentSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
+}
 /** @summary Get Host Agent */
 export function useManageGetHostAgentSuspense<
   TData = Awaited<ReturnType<typeof manageGetHostAgent>>,
@@ -1323,7 +1384,9 @@ export function useManageGetHostAgentSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
+}
 /** @summary Get Host Agent */
 export function useManageGetHostAgentSuspense<
   TData = Awaited<ReturnType<typeof manageGetHostAgent>>,
@@ -1337,13 +1400,15 @@ export function useManageGetHostAgentSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError>
+} {
   const queryOptions = getManageGetHostAgentSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetHostAgent>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1388,7 +1453,15 @@ export const manageGetJobStatus = async (
 }
 
 export const getManageGetJobStatusQueryKey = (jobId: string, params?: ManageGetJobStatusParams) => {
-  return [`${BitcartApiConfig.baseUrl}/manage/jobs/${jobId}`, ...(params ? [params] : [])] as const
+  const queryKey = [
+    `${BitcartApiConfig.baseUrl}/manage/jobs/${jobId}`,
+    ...(params ? [params] : []),
+  ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetJobStatus>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getManageGetJobStatusQueryOptions = <
@@ -1416,7 +1489,7 @@ export const getManageGetJobStatusQueryOptions = <
     enabled: jobId !== null && jobId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof manageGetJobStatus>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
   }
 }
 
@@ -1449,7 +1522,9 @@ export function useManageGetJobStatus<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
+}
 /** @summary Get Job Status */
 export function useManageGetJobStatus<
   TData = Awaited<ReturnType<typeof manageGetJobStatus>>,
@@ -1473,7 +1548,9 @@ export function useManageGetJobStatus<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
+}
 /** @summary Get Job Status */
 export function useManageGetJobStatus<
   TData = Awaited<ReturnType<typeof manageGetJobStatus>>,
@@ -1487,7 +1564,9 @@ export function useManageGetJobStatus<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
+}
 /** @summary Get Job Status */
 export function useManageGetJobStatus<
   TData = Awaited<ReturnType<typeof manageGetJobStatus>>,
@@ -1501,11 +1580,13 @@ export function useManageGetJobStatus<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
+} {
   const queryOptions = getManageGetJobStatusQueryOptions(jobId, params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1537,7 +1618,7 @@ export const getManageGetJobStatusSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageGetJobStatus>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1566,7 +1647,9 @@ export function useManageGetJobStatusSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
+}
 /** @summary Get Job Status */
 export function useManageGetJobStatusSuspense<
   TData = Awaited<ReturnType<typeof manageGetJobStatus>>,
@@ -1582,7 +1665,9 @@ export function useManageGetJobStatusSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
+}
 /** @summary Get Job Status */
 export function useManageGetJobStatusSuspense<
   TData = Awaited<ReturnType<typeof manageGetJobStatus>>,
@@ -1598,7 +1683,9 @@ export function useManageGetJobStatusSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
+}
 /** @summary Get Job Status */
 export function useManageGetJobStatusSuspense<
   TData = Awaited<ReturnType<typeof manageGetJobStatus>>,
@@ -1614,13 +1701,15 @@ export function useManageGetJobStatusSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError>
+} {
   const queryOptions = getManageGetJobStatusSuspenseQueryOptions(jobId, params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetJobStatus>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1814,7 +1903,12 @@ export const manageGetLogsList = async (
 }
 
 export const getManageGetLogsListQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/logs`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/logs`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetLogsList>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetLogsListQueryOptions = <
@@ -1836,7 +1930,7 @@ export const getManageGetLogsListQueryOptions = <
     Awaited<ReturnType<typeof manageGetLogsList>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError> }
 }
 
 export type ManageGetLogsListQueryResult = NonNullable<
@@ -1863,7 +1957,9 @@ export function useManageGetLogsList<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
+}
 /** @summary Get Logs List */
 export function useManageGetLogsList<
   TData = Awaited<ReturnType<typeof manageGetLogsList>>,
@@ -1883,7 +1979,9 @@ export function useManageGetLogsList<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
+}
 /** @summary Get Logs List */
 export function useManageGetLogsList<
   TData = Awaited<ReturnType<typeof manageGetLogsList>>,
@@ -1895,7 +1993,9 @@ export function useManageGetLogsList<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
+}
 /** @summary Get Logs List */
 export function useManageGetLogsList<
   TData = Awaited<ReturnType<typeof manageGetLogsList>>,
@@ -1907,11 +2007,13 @@ export function useManageGetLogsList<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
+} {
   const queryOptions = getManageGetLogsListQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1939,7 +2041,7 @@ export const getManageGetLogsListSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageGetLogsList>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1966,7 +2068,9 @@ export function useManageGetLogsListSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
+}
 /** @summary Get Logs List */
 export function useManageGetLogsListSuspense<
   TData = Awaited<ReturnType<typeof manageGetLogsList>>,
@@ -1980,7 +2084,9 @@ export function useManageGetLogsListSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
+}
 /** @summary Get Logs List */
 export function useManageGetLogsListSuspense<
   TData = Awaited<ReturnType<typeof manageGetLogsList>>,
@@ -1994,7 +2100,9 @@ export function useManageGetLogsListSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
+}
 /** @summary Get Logs List */
 export function useManageGetLogsListSuspense<
   TData = Awaited<ReturnType<typeof manageGetLogsList>>,
@@ -2008,13 +2116,15 @@ export function useManageGetLogsListSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError>
+} {
   const queryOptions = getManageGetLogsListSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogsList>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -2043,7 +2153,12 @@ export const manageGetLogContents = async (
 }
 
 export const getManageGetLogContentsQueryKey = (log: string) => {
-  return [`${BitcartApiConfig.baseUrl}/manage/logs/${log}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/logs/${log}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetLogContents>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getManageGetLogContentsQueryOptions = <
@@ -2072,7 +2187,7 @@ export const getManageGetLogContentsQueryOptions = <
     enabled: log !== null && log !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof manageGetLogContents>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
   }
 }
 
@@ -2106,7 +2221,9 @@ export function useManageGetLogContents<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
+}
 /** @summary Get Log Contents */
 export function useManageGetLogContents<
   TData = Awaited<ReturnType<typeof manageGetLogContents>>,
@@ -2129,7 +2246,9 @@ export function useManageGetLogContents<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
+}
 /** @summary Get Log Contents */
 export function useManageGetLogContents<
   TData = Awaited<ReturnType<typeof manageGetLogContents>>,
@@ -2144,7 +2263,9 @@ export function useManageGetLogContents<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
+}
 /** @summary Get Log Contents */
 export function useManageGetLogContents<
   TData = Awaited<ReturnType<typeof manageGetLogContents>>,
@@ -2159,11 +2280,13 @@ export function useManageGetLogContents<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
+} {
   const queryOptions = getManageGetLogContentsQueryOptions(log, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -2194,7 +2317,7 @@ export const getManageGetLogContentsSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageGetLogContents>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -2222,7 +2345,9 @@ export function useManageGetLogContentsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
+}
 /** @summary Get Log Contents */
 export function useManageGetLogContentsSuspense<
   TData = Awaited<ReturnType<typeof manageGetLogContents>>,
@@ -2237,7 +2362,9 @@ export function useManageGetLogContentsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
+}
 /** @summary Get Log Contents */
 export function useManageGetLogContentsSuspense<
   TData = Awaited<ReturnType<typeof manageGetLogContents>>,
@@ -2252,7 +2379,9 @@ export function useManageGetLogContentsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
+}
 /** @summary Get Log Contents */
 export function useManageGetLogContentsSuspense<
   TData = Awaited<ReturnType<typeof manageGetLogContents>>,
@@ -2267,13 +2396,15 @@ export function useManageGetLogContentsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError>
+} {
   const queryOptions = getManageGetLogContentsSuspenseQueryOptions(log, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetLogContents>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -2399,7 +2530,12 @@ export const manageGetSyncinfo = async (
 }
 
 export const getManageGetSyncinfoQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/syncinfo`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/syncinfo`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetSyncinfo>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetSyncinfoQueryOptions = <
@@ -2421,7 +2557,7 @@ export const getManageGetSyncinfoQueryOptions = <
     Awaited<ReturnType<typeof manageGetSyncinfo>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError> }
 }
 
 export type ManageGetSyncinfoQueryResult = NonNullable<
@@ -2448,7 +2584,9 @@ export function useManageGetSyncinfo<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
+}
 /** @summary Get Syncinfo */
 export function useManageGetSyncinfo<
   TData = Awaited<ReturnType<typeof manageGetSyncinfo>>,
@@ -2468,7 +2606,9 @@ export function useManageGetSyncinfo<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
+}
 /** @summary Get Syncinfo */
 export function useManageGetSyncinfo<
   TData = Awaited<ReturnType<typeof manageGetSyncinfo>>,
@@ -2480,7 +2620,9 @@ export function useManageGetSyncinfo<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
+}
 /** @summary Get Syncinfo */
 export function useManageGetSyncinfo<
   TData = Awaited<ReturnType<typeof manageGetSyncinfo>>,
@@ -2492,11 +2634,13 @@ export function useManageGetSyncinfo<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
+} {
   const queryOptions = getManageGetSyncinfoQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -2524,7 +2668,7 @@ export const getManageGetSyncinfoSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageGetSyncinfo>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -2551,7 +2695,9 @@ export function useManageGetSyncinfoSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
+}
 /** @summary Get Syncinfo */
 export function useManageGetSyncinfoSuspense<
   TData = Awaited<ReturnType<typeof manageGetSyncinfo>>,
@@ -2565,7 +2711,9 @@ export function useManageGetSyncinfoSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
+}
 /** @summary Get Syncinfo */
 export function useManageGetSyncinfoSuspense<
   TData = Awaited<ReturnType<typeof manageGetSyncinfo>>,
@@ -2579,7 +2727,9 @@ export function useManageGetSyncinfoSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
+}
 /** @summary Get Syncinfo */
 export function useManageGetSyncinfoSuspense<
   TData = Awaited<ReturnType<typeof manageGetSyncinfo>>,
@@ -2593,13 +2743,15 @@ export function useManageGetSyncinfoSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError>
+} {
   const queryOptions = getManageGetSyncinfoSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetSyncinfo>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -2632,7 +2784,12 @@ export const manageGetRatesinfo = async (
 }
 
 export const getManageGetRatesinfoQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/ratesinfo`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/ratesinfo`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetRatesinfo>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetRatesinfoQueryOptions = <
@@ -2654,7 +2811,7 @@ export const getManageGetRatesinfoQueryOptions = <
     Awaited<ReturnType<typeof manageGetRatesinfo>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError> }
 }
 
 export type ManageGetRatesinfoQueryResult = NonNullable<
@@ -2681,7 +2838,9 @@ export function useManageGetRatesinfo<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
+}
 /** @summary Get Ratesinfo */
 export function useManageGetRatesinfo<
   TData = Awaited<ReturnType<typeof manageGetRatesinfo>>,
@@ -2703,7 +2862,9 @@ export function useManageGetRatesinfo<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
+}
 /** @summary Get Ratesinfo */
 export function useManageGetRatesinfo<
   TData = Awaited<ReturnType<typeof manageGetRatesinfo>>,
@@ -2715,7 +2876,9 @@ export function useManageGetRatesinfo<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
+}
 /** @summary Get Ratesinfo */
 export function useManageGetRatesinfo<
   TData = Awaited<ReturnType<typeof manageGetRatesinfo>>,
@@ -2727,11 +2890,13 @@ export function useManageGetRatesinfo<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
+} {
   const queryOptions = getManageGetRatesinfoQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -2759,7 +2924,7 @@ export const getManageGetRatesinfoSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageGetRatesinfo>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -2786,7 +2951,9 @@ export function useManageGetRatesinfoSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
+}
 /** @summary Get Ratesinfo */
 export function useManageGetRatesinfoSuspense<
   TData = Awaited<ReturnType<typeof manageGetRatesinfo>>,
@@ -2800,7 +2967,9 @@ export function useManageGetRatesinfoSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
+}
 /** @summary Get Ratesinfo */
 export function useManageGetRatesinfoSuspense<
   TData = Awaited<ReturnType<typeof manageGetRatesinfo>>,
@@ -2814,7 +2983,9 @@ export function useManageGetRatesinfoSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
+}
 /** @summary Get Ratesinfo */
 export function useManageGetRatesinfoSuspense<
   TData = Awaited<ReturnType<typeof manageGetRatesinfo>>,
@@ -2828,13 +2999,15 @@ export function useManageGetRatesinfoSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError>
+} {
   const queryOptions = getManageGetRatesinfoSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetRatesinfo>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -2862,7 +3035,12 @@ export const manageTestEmailPing = async (
 }
 
 export const getManageTestEmailPingQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/testping`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/testping`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageTestEmailPing>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageTestEmailPingQueryOptions = <
@@ -2884,7 +3062,7 @@ export const getManageTestEmailPingQueryOptions = <
     Awaited<ReturnType<typeof manageTestEmailPing>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError> }
 }
 
 export type ManageTestEmailPingQueryResult = NonNullable<
@@ -2913,7 +3091,9 @@ export function useManageTestEmailPing<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
+}
 /** @summary Test Email Ping */
 export function useManageTestEmailPing<
   TData = Awaited<ReturnType<typeof manageTestEmailPing>>,
@@ -2935,7 +3115,9 @@ export function useManageTestEmailPing<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
+}
 /** @summary Test Email Ping */
 export function useManageTestEmailPing<
   TData = Awaited<ReturnType<typeof manageTestEmailPing>>,
@@ -2947,7 +3129,9 @@ export function useManageTestEmailPing<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
+}
 /** @summary Test Email Ping */
 export function useManageTestEmailPing<
   TData = Awaited<ReturnType<typeof manageTestEmailPing>>,
@@ -2959,11 +3143,13 @@ export function useManageTestEmailPing<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
+} {
   const queryOptions = getManageTestEmailPingQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -2991,7 +3177,7 @@ export const getManageTestEmailPingSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageTestEmailPing>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -3018,7 +3204,9 @@ export function useManageTestEmailPingSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
+}
 /** @summary Test Email Ping */
 export function useManageTestEmailPingSuspense<
   TData = Awaited<ReturnType<typeof manageTestEmailPing>>,
@@ -3032,7 +3220,9 @@ export function useManageTestEmailPingSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
+}
 /** @summary Test Email Ping */
 export function useManageTestEmailPingSuspense<
   TData = Awaited<ReturnType<typeof manageTestEmailPing>>,
@@ -3046,7 +3236,9 @@ export function useManageTestEmailPingSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
+}
 /** @summary Test Email Ping */
 export function useManageTestEmailPingSuspense<
   TData = Awaited<ReturnType<typeof manageTestEmailPing>>,
@@ -3060,13 +3252,15 @@ export function useManageTestEmailPingSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError>
+} {
   const queryOptions = getManageTestEmailPingSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageTestEmailPing>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -3094,7 +3288,12 @@ export const manageGetDaemons = async (
 }
 
 export const getManageGetDaemonsQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/daemons`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/daemons`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetDaemons>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetDaemonsQueryOptions = <
@@ -3116,7 +3315,7 @@ export const getManageGetDaemonsQueryOptions = <
     Awaited<ReturnType<typeof manageGetDaemons>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError> }
 }
 
 export type ManageGetDaemonsQueryResult = NonNullable<Awaited<ReturnType<typeof manageGetDaemons>>>
@@ -3141,7 +3340,9 @@ export function useManageGetDaemons<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
+}
 /** @summary Get Daemons */
 export function useManageGetDaemons<
   TData = Awaited<ReturnType<typeof manageGetDaemons>>,
@@ -3161,7 +3362,9 @@ export function useManageGetDaemons<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
+}
 /** @summary Get Daemons */
 export function useManageGetDaemons<
   TData = Awaited<ReturnType<typeof manageGetDaemons>>,
@@ -3173,7 +3376,9 @@ export function useManageGetDaemons<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
+}
 /** @summary Get Daemons */
 export function useManageGetDaemons<
   TData = Awaited<ReturnType<typeof manageGetDaemons>>,
@@ -3185,11 +3390,13 @@ export function useManageGetDaemons<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
+} {
   const queryOptions = getManageGetDaemonsQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -3217,7 +3424,7 @@ export const getManageGetDaemonsSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageGetDaemons>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -3244,7 +3451,9 @@ export function useManageGetDaemonsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
+}
 /** @summary Get Daemons */
 export function useManageGetDaemonsSuspense<
   TData = Awaited<ReturnType<typeof manageGetDaemons>>,
@@ -3258,7 +3467,9 @@ export function useManageGetDaemonsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
+}
 /** @summary Get Daemons */
 export function useManageGetDaemonsSuspense<
   TData = Awaited<ReturnType<typeof manageGetDaemons>>,
@@ -3272,7 +3483,9 @@ export function useManageGetDaemonsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
+}
 /** @summary Get Daemons */
 export function useManageGetDaemonsSuspense<
   TData = Awaited<ReturnType<typeof manageGetDaemons>>,
@@ -3286,13 +3499,15 @@ export function useManageGetDaemonsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError>
+} {
   const queryOptions = getManageGetDaemonsSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetDaemons>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -3322,7 +3537,12 @@ export const manageGetBackupPolicies = async (
 }
 
 export const getManageGetBackupPoliciesQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/backups`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/backups`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetBackupPolicies>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetBackupPoliciesQueryOptions = <
@@ -3347,7 +3567,7 @@ export const getManageGetBackupPoliciesQueryOptions = <
     Awaited<ReturnType<typeof manageGetBackupPolicies>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError> }
 }
 
 export type ManageGetBackupPoliciesQueryResult = NonNullable<
@@ -3379,7 +3599,9 @@ export function useManageGetBackupPolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
+}
 /** @summary Get Backup Policies */
 export function useManageGetBackupPolicies<
   TData = Awaited<ReturnType<typeof manageGetBackupPolicies>>,
@@ -3401,7 +3623,9 @@ export function useManageGetBackupPolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
+}
 /** @summary Get Backup Policies */
 export function useManageGetBackupPolicies<
   TData = Awaited<ReturnType<typeof manageGetBackupPolicies>>,
@@ -3415,7 +3639,9 @@ export function useManageGetBackupPolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
+}
 /** @summary Get Backup Policies */
 export function useManageGetBackupPolicies<
   TData = Awaited<ReturnType<typeof manageGetBackupPolicies>>,
@@ -3429,11 +3655,13 @@ export function useManageGetBackupPolicies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
+} {
   const queryOptions = getManageGetBackupPoliciesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -3465,7 +3693,9 @@ export const getManageGetBackupPoliciesSuspenseQueryOptions = <
     Awaited<ReturnType<typeof manageGetBackupPolicies>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -3491,7 +3721,9 @@ export function useManageGetBackupPoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
+}
 /** @summary Get Backup Policies */
 export function useManageGetBackupPoliciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetBackupPolicies>>,
@@ -3505,7 +3737,9 @@ export function useManageGetBackupPoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
+}
 /** @summary Get Backup Policies */
 export function useManageGetBackupPoliciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetBackupPolicies>>,
@@ -3519,7 +3753,9 @@ export function useManageGetBackupPoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
+}
 /** @summary Get Backup Policies */
 export function useManageGetBackupPoliciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetBackupPolicies>>,
@@ -3533,13 +3769,15 @@ export function useManageGetBackupPoliciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError>
+} {
   const queryOptions = getManageGetBackupPoliciesSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupPolicies>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -3671,7 +3909,12 @@ export const manageGetBackupProviders = async (
 }
 
 export const getManageGetBackupProvidersQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/backups/providers`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/backups/providers`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetBackupProviders>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetBackupProvidersQueryOptions = <
@@ -3696,7 +3939,7 @@ export const getManageGetBackupProvidersQueryOptions = <
     Awaited<ReturnType<typeof manageGetBackupProviders>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError> }
 }
 
 export type ManageGetBackupProvidersQueryResult = NonNullable<
@@ -3728,7 +3971,9 @@ export function useManageGetBackupProviders<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
+}
 /** @summary Get Backup Providers */
 export function useManageGetBackupProviders<
   TData = Awaited<ReturnType<typeof manageGetBackupProviders>>,
@@ -3750,7 +3995,9 @@ export function useManageGetBackupProviders<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
+}
 /** @summary Get Backup Providers */
 export function useManageGetBackupProviders<
   TData = Awaited<ReturnType<typeof manageGetBackupProviders>>,
@@ -3764,7 +4011,9 @@ export function useManageGetBackupProviders<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
+}
 /** @summary Get Backup Providers */
 export function useManageGetBackupProviders<
   TData = Awaited<ReturnType<typeof manageGetBackupProviders>>,
@@ -3778,11 +4027,13 @@ export function useManageGetBackupProviders<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
+} {
   const queryOptions = getManageGetBackupProvidersQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -3814,7 +4065,9 @@ export const getManageGetBackupProvidersSuspenseQueryOptions = <
     Awaited<ReturnType<typeof manageGetBackupProviders>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -3840,7 +4093,9 @@ export function useManageGetBackupProvidersSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
+}
 /** @summary Get Backup Providers */
 export function useManageGetBackupProvidersSuspense<
   TData = Awaited<ReturnType<typeof manageGetBackupProviders>>,
@@ -3854,7 +4109,9 @@ export function useManageGetBackupProvidersSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
+}
 /** @summary Get Backup Providers */
 export function useManageGetBackupProvidersSuspense<
   TData = Awaited<ReturnType<typeof manageGetBackupProviders>>,
@@ -3868,7 +4125,9 @@ export function useManageGetBackupProvidersSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
+}
 /** @summary Get Backup Providers */
 export function useManageGetBackupProvidersSuspense<
   TData = Awaited<ReturnType<typeof manageGetBackupProviders>>,
@@ -3882,13 +4141,15 @@ export function useManageGetBackupProvidersSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError>
+} {
   const queryOptions = getManageGetBackupProvidersSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupProviders>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -3916,7 +4177,12 @@ export const manageGetBackupFrequencies = async (
 }
 
 export const getManageGetBackupFrequenciesQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/manage/backups/frequencies`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/backups/frequencies`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageGetBackupFrequencies>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getManageGetBackupFrequenciesQueryOptions = <
@@ -3941,7 +4207,9 @@ export const getManageGetBackupFrequenciesQueryOptions = <
     Awaited<ReturnType<typeof manageGetBackupFrequencies>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+  }
 }
 
 export type ManageGetBackupFrequenciesQueryResult = NonNullable<
@@ -3973,7 +4241,9 @@ export function useManageGetBackupFrequencies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+}
 /** @summary Get Backup Frequencies */
 export function useManageGetBackupFrequencies<
   TData = Awaited<ReturnType<typeof manageGetBackupFrequencies>>,
@@ -3995,7 +4265,9 @@ export function useManageGetBackupFrequencies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+}
 /** @summary Get Backup Frequencies */
 export function useManageGetBackupFrequencies<
   TData = Awaited<ReturnType<typeof manageGetBackupFrequencies>>,
@@ -4009,7 +4281,9 @@ export function useManageGetBackupFrequencies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+}
 /** @summary Get Backup Frequencies */
 export function useManageGetBackupFrequencies<
   TData = Awaited<ReturnType<typeof manageGetBackupFrequencies>>,
@@ -4023,11 +4297,13 @@ export function useManageGetBackupFrequencies<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+} {
   const queryOptions = getManageGetBackupFrequenciesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -4059,7 +4335,9 @@ export const getManageGetBackupFrequenciesSuspenseQueryOptions = <
     Awaited<ReturnType<typeof manageGetBackupFrequencies>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -4085,7 +4363,9 @@ export function useManageGetBackupFrequenciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+}
 /** @summary Get Backup Frequencies */
 export function useManageGetBackupFrequenciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetBackupFrequencies>>,
@@ -4099,7 +4379,9 @@ export function useManageGetBackupFrequenciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+}
 /** @summary Get Backup Frequencies */
 export function useManageGetBackupFrequenciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetBackupFrequencies>>,
@@ -4113,7 +4395,9 @@ export function useManageGetBackupFrequenciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+}
 /** @summary Get Backup Frequencies */
 export function useManageGetBackupFrequenciesSuspense<
   TData = Awaited<ReturnType<typeof manageGetBackupFrequencies>>,
@@ -4127,13 +4411,17 @@ export function useManageGetBackupFrequenciesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+} {
   const queryOptions = getManageGetBackupFrequenciesSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageGetBackupFrequencies>>, TError>
+  }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -4248,7 +4536,12 @@ export const manageDownloadBackup = async (
 }
 
 export const getManageDownloadBackupQueryKey = (jobId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/manage/backups/download/${jobId}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/manage/backups/download/${jobId}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof manageDownloadBackup>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getManageDownloadBackupQueryOptions = <
@@ -4277,7 +4570,7 @@ export const getManageDownloadBackupQueryOptions = <
     enabled: jobId !== null && jobId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof manageDownloadBackup>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
   }
 }
 
@@ -4311,7 +4604,9 @@ export function useManageDownloadBackup<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
+}
 /** @summary Download Backup */
 export function useManageDownloadBackup<
   TData = Awaited<ReturnType<typeof manageDownloadBackup>>,
@@ -4334,7 +4629,9 @@ export function useManageDownloadBackup<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
+}
 /** @summary Download Backup */
 export function useManageDownloadBackup<
   TData = Awaited<ReturnType<typeof manageDownloadBackup>>,
@@ -4349,7 +4646,9 @@ export function useManageDownloadBackup<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
+}
 /** @summary Download Backup */
 export function useManageDownloadBackup<
   TData = Awaited<ReturnType<typeof manageDownloadBackup>>,
@@ -4364,11 +4663,13 @@ export function useManageDownloadBackup<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
+} {
   const queryOptions = getManageDownloadBackupQueryOptions(jobId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -4399,7 +4700,7 @@ export const getManageDownloadBackupSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof manageDownloadBackup>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -4427,7 +4728,9 @@ export function useManageDownloadBackupSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
+}
 /** @summary Download Backup */
 export function useManageDownloadBackupSuspense<
   TData = Awaited<ReturnType<typeof manageDownloadBackup>>,
@@ -4442,7 +4745,9 @@ export function useManageDownloadBackupSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
+}
 /** @summary Download Backup */
 export function useManageDownloadBackupSuspense<
   TData = Awaited<ReturnType<typeof manageDownloadBackup>>,
@@ -4457,7 +4762,9 @@ export function useManageDownloadBackupSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
+}
 /** @summary Download Backup */
 export function useManageDownloadBackupSuspense<
   TData = Awaited<ReturnType<typeof manageDownloadBackup>>,
@@ -4472,13 +4779,15 @@ export function useManageDownloadBackupSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError>
+} {
   const queryOptions = getManageDownloadBackupSuspenseQueryOptions(jobId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof manageDownloadBackup>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

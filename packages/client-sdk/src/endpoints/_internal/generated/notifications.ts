@@ -118,7 +118,12 @@ export const notificationsGetNotifications = async (
 }
 
 export const getNotificationsGetNotificationsQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/notifications/list`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/notifications/list`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof notificationsGetNotifications>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getNotificationsGetNotificationsQueryOptions = <
@@ -143,7 +148,9 @@ export const getNotificationsGetNotificationsQueryOptions = <
     Awaited<ReturnType<typeof notificationsGetNotifications>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+  }
 }
 
 export type NotificationsGetNotificationsQueryResult = NonNullable<
@@ -175,7 +182,9 @@ export function useNotificationsGetNotifications<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+}
 /** @summary Get Notifications */
 export function useNotificationsGetNotifications<
   TData = Awaited<ReturnType<typeof notificationsGetNotifications>>,
@@ -197,7 +206,9 @@ export function useNotificationsGetNotifications<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+}
 /** @summary Get Notifications */
 export function useNotificationsGetNotifications<
   TData = Awaited<ReturnType<typeof notificationsGetNotifications>>,
@@ -211,7 +222,9 @@ export function useNotificationsGetNotifications<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+}
 /** @summary Get Notifications */
 export function useNotificationsGetNotifications<
   TData = Awaited<ReturnType<typeof notificationsGetNotifications>>,
@@ -225,11 +238,13 @@ export function useNotificationsGetNotifications<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+} {
   const queryOptions = getNotificationsGetNotificationsQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -265,7 +280,9 @@ export const getNotificationsGetNotificationsSuspenseQueryOptions = <
     Awaited<ReturnType<typeof notificationsGetNotifications>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -295,7 +312,9 @@ export function useNotificationsGetNotificationsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+}
 /** @summary Get Notifications */
 export function useNotificationsGetNotificationsSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetNotifications>>,
@@ -313,7 +332,9 @@ export function useNotificationsGetNotificationsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+}
 /** @summary Get Notifications */
 export function useNotificationsGetNotificationsSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetNotifications>>,
@@ -331,7 +352,9 @@ export function useNotificationsGetNotificationsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+}
 /** @summary Get Notifications */
 export function useNotificationsGetNotificationsSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetNotifications>>,
@@ -349,13 +372,17 @@ export function useNotificationsGetNotificationsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+} {
   const queryOptions = getNotificationsGetNotificationsSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetNotifications>>, TError>
+  }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -383,7 +410,12 @@ export const notificationsGetNotificationsSchema = async (
 }
 
 export const getNotificationsGetNotificationsSchemaQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/notifications/schema`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/notifications/schema`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getNotificationsGetNotificationsSchemaQueryOptions = <
@@ -408,7 +440,13 @@ export const getNotificationsGetNotificationsSchemaQueryOptions = <
     Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+      TError
+    >
+  }
 }
 
 export type NotificationsGetNotificationsSchemaQueryResult = NonNullable<
@@ -444,7 +482,13 @@ export function useNotificationsGetNotificationsSchema<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+    TError
+  >
+}
 /** @summary Get Notifications Schema */
 export function useNotificationsGetNotificationsSchema<
   TData = Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
@@ -470,7 +514,13 @@ export function useNotificationsGetNotificationsSchema<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+    TError
+  >
+}
 /** @summary Get Notifications Schema */
 export function useNotificationsGetNotificationsSchema<
   TData = Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
@@ -488,7 +538,13 @@ export function useNotificationsGetNotificationsSchema<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+    TError
+  >
+}
 /** @summary Get Notifications Schema */
 export function useNotificationsGetNotificationsSchema<
   TData = Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
@@ -506,11 +562,21 @@ export function useNotificationsGetNotificationsSchema<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+    TError
+  >
+} {
   const queryOptions = getNotificationsGetNotificationsSchemaQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+      TError
+    >
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -546,7 +612,13 @@ export const getNotificationsGetNotificationsSchemaSuspenseQueryOptions = <
     Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+      TError
+    >
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -576,7 +648,13 @@ export function useNotificationsGetNotificationsSchemaSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+    TError
+  >
+}
 /** @summary Get Notifications Schema */
 export function useNotificationsGetNotificationsSchemaSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
@@ -594,7 +672,13 @@ export function useNotificationsGetNotificationsSchemaSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+    TError
+  >
+}
 /** @summary Get Notifications Schema */
 export function useNotificationsGetNotificationsSchemaSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
@@ -612,7 +696,13 @@ export function useNotificationsGetNotificationsSchemaSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+    TError
+  >
+}
 /** @summary Get Notifications Schema */
 export function useNotificationsGetNotificationsSchemaSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
@@ -630,13 +720,25 @@ export function useNotificationsGetNotificationsSchemaSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<
+    QueryKey,
+    Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+    TError
+  >
+} {
   const queryOptions = getNotificationsGetNotificationsSchemaSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<
+      QueryKey,
+      Awaited<ReturnType<typeof notificationsGetNotificationsSchema>>,
+      TError
+    >
+  }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -682,7 +784,15 @@ export const notificationsListItems = async (
 }
 
 export const getNotificationsListItemsQueryKey = (params?: NotificationsListItemsParams) => {
-  return [`${BitcartApiConfig.baseUrl}/notifications`, ...(params ? [params] : [])] as const
+  const queryKey = [
+    `${BitcartApiConfig.baseUrl}/notifications`,
+    ...(params ? [params] : []),
+  ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof notificationsListItems>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getNotificationsListItemsQueryOptions = <
@@ -709,7 +819,7 @@ export const getNotificationsListItemsQueryOptions = <
     Awaited<ReturnType<typeof notificationsListItems>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError> }
 }
 
 export type NotificationsListItemsQueryResult = NonNullable<
@@ -742,7 +852,9 @@ export function useNotificationsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
+}
 /** @summary List Items */
 export function useNotificationsListItems<
   TData = Awaited<ReturnType<typeof notificationsListItems>>,
@@ -765,7 +877,9 @@ export function useNotificationsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
+}
 /** @summary List Items */
 export function useNotificationsListItems<
   TData = Awaited<ReturnType<typeof notificationsListItems>>,
@@ -780,7 +894,9 @@ export function useNotificationsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
+}
 /** @summary List Items */
 export function useNotificationsListItems<
   TData = Awaited<ReturnType<typeof notificationsListItems>>,
@@ -795,11 +911,13 @@ export function useNotificationsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
+} {
   const queryOptions = getNotificationsListItemsQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -833,7 +951,9 @@ export const getNotificationsListItemsSuspenseQueryOptions = <
     Awaited<ReturnType<typeof notificationsListItems>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -860,7 +980,9 @@ export function useNotificationsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
+}
 /** @summary List Items */
 export function useNotificationsListItemsSuspense<
   TData = Awaited<ReturnType<typeof notificationsListItems>>,
@@ -875,7 +997,9 @@ export function useNotificationsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
+}
 /** @summary List Items */
 export function useNotificationsListItemsSuspense<
   TData = Awaited<ReturnType<typeof notificationsListItems>>,
@@ -890,7 +1014,9 @@ export function useNotificationsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
+}
 /** @summary List Items */
 export function useNotificationsListItemsSuspense<
   TData = Awaited<ReturnType<typeof notificationsListItems>>,
@@ -905,13 +1031,15 @@ export function useNotificationsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError>
+} {
   const queryOptions = getNotificationsListItemsSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsListItems>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1047,7 +1175,12 @@ export const notificationsGetCount = async (
 }
 
 export const getNotificationsGetCountQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/notifications/count`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/notifications/count`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof notificationsGetCount>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getNotificationsGetCountQueryOptions = <
@@ -1069,7 +1202,7 @@ export const getNotificationsGetCountQueryOptions = <
     Awaited<ReturnType<typeof notificationsGetCount>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError> }
 }
 
 export type NotificationsGetCountQueryResult = NonNullable<
@@ -1098,7 +1231,9 @@ export function useNotificationsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useNotificationsGetCount<
   TData = Awaited<ReturnType<typeof notificationsGetCount>>,
@@ -1120,7 +1255,9 @@ export function useNotificationsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useNotificationsGetCount<
   TData = Awaited<ReturnType<typeof notificationsGetCount>>,
@@ -1134,7 +1271,9 @@ export function useNotificationsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useNotificationsGetCount<
   TData = Awaited<ReturnType<typeof notificationsGetCount>>,
@@ -1148,11 +1287,13 @@ export function useNotificationsGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError>
+} {
   const queryOptions = getNotificationsGetCountQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1183,7 +1324,7 @@ export const getNotificationsGetCountSuspenseQueryOptions = <
     Awaited<ReturnType<typeof notificationsGetCount>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError> } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -1209,7 +1350,9 @@ export function useNotificationsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useNotificationsGetCountSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetCount>>,
@@ -1223,7 +1366,9 @@ export function useNotificationsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useNotificationsGetCountSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetCount>>,
@@ -1237,7 +1382,9 @@ export function useNotificationsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useNotificationsGetCountSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetCount>>,
@@ -1251,13 +1398,15 @@ export function useNotificationsGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError>
+} {
   const queryOptions = getNotificationsGetCountSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetCount>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1289,7 +1438,12 @@ export const notificationsGetItem = async (
 }
 
 export const getNotificationsGetItemQueryKey = (itemId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/notifications/${itemId}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/notifications/${itemId}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof notificationsGetItem>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getNotificationsGetItemQueryOptions = <
@@ -1318,7 +1472,7 @@ export const getNotificationsGetItemQueryOptions = <
     enabled: itemId !== null && itemId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof notificationsGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
   }
 }
 
@@ -1352,7 +1506,9 @@ export function useNotificationsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useNotificationsGetItem<
   TData = Awaited<ReturnType<typeof notificationsGetItem>>,
@@ -1375,7 +1531,9 @@ export function useNotificationsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useNotificationsGetItem<
   TData = Awaited<ReturnType<typeof notificationsGetItem>>,
@@ -1390,7 +1548,9 @@ export function useNotificationsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useNotificationsGetItem<
   TData = Awaited<ReturnType<typeof notificationsGetItem>>,
@@ -1405,11 +1565,13 @@ export function useNotificationsGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
+} {
   const queryOptions = getNotificationsGetItemQueryOptions(itemId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1440,7 +1602,7 @@ export const getNotificationsGetItemSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof notificationsGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1468,7 +1630,9 @@ export function useNotificationsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useNotificationsGetItemSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetItem>>,
@@ -1483,7 +1647,9 @@ export function useNotificationsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useNotificationsGetItemSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetItem>>,
@@ -1498,7 +1664,9 @@ export function useNotificationsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useNotificationsGetItemSuspense<
   TData = Awaited<ReturnType<typeof notificationsGetItem>>,
@@ -1513,13 +1681,15 @@ export function useNotificationsGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError>
+} {
   const queryOptions = getNotificationsGetItemSuspenseQueryOptions(itemId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof notificationsGetItem>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

@@ -113,7 +113,12 @@ export const pluginsGetPlugins = async (
 }
 
 export const getPluginsGetPluginsQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/plugins`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/plugins`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof pluginsGetPlugins>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getPluginsGetPluginsQueryOptions = <
@@ -135,7 +140,7 @@ export const getPluginsGetPluginsQueryOptions = <
     Awaited<ReturnType<typeof pluginsGetPlugins>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError> }
 }
 
 export type PluginsGetPluginsQueryResult = NonNullable<
@@ -162,7 +167,9 @@ export function usePluginsGetPlugins<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
+}
 /** @summary Get Plugins */
 export function usePluginsGetPlugins<
   TData = Awaited<ReturnType<typeof pluginsGetPlugins>>,
@@ -182,7 +189,9 @@ export function usePluginsGetPlugins<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
+}
 /** @summary Get Plugins */
 export function usePluginsGetPlugins<
   TData = Awaited<ReturnType<typeof pluginsGetPlugins>>,
@@ -194,7 +203,9 @@ export function usePluginsGetPlugins<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
+}
 /** @summary Get Plugins */
 export function usePluginsGetPlugins<
   TData = Awaited<ReturnType<typeof pluginsGetPlugins>>,
@@ -206,11 +217,13 @@ export function usePluginsGetPlugins<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
+} {
   const queryOptions = getPluginsGetPluginsQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -238,7 +251,7 @@ export const getPluginsGetPluginsSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof pluginsGetPlugins>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -265,7 +278,9 @@ export function usePluginsGetPluginsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
+}
 /** @summary Get Plugins */
 export function usePluginsGetPluginsSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetPlugins>>,
@@ -279,7 +294,9 @@ export function usePluginsGetPluginsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
+}
 /** @summary Get Plugins */
 export function usePluginsGetPluginsSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetPlugins>>,
@@ -293,7 +310,9 @@ export function usePluginsGetPluginsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
+}
 /** @summary Get Plugins */
 export function usePluginsGetPluginsSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetPlugins>>,
@@ -307,13 +326,15 @@ export function usePluginsGetPluginsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError>
+} {
   const queryOptions = getPluginsGetPluginsSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPlugins>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -547,7 +568,12 @@ export const pluginsGetPluginsList = async (
 }
 
 export const getPluginsGetPluginsListQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/plugins/settings/list`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/plugins/settings/list`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof pluginsGetPluginsList>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getPluginsGetPluginsListQueryOptions = <
@@ -569,7 +595,7 @@ export const getPluginsGetPluginsListQueryOptions = <
     Awaited<ReturnType<typeof pluginsGetPluginsList>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError> }
 }
 
 export type PluginsGetPluginsListQueryResult = NonNullable<
@@ -598,7 +624,9 @@ export function usePluginsGetPluginsList<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError>
+}
 /** @summary Get Plugins List */
 export function usePluginsGetPluginsList<
   TData = Awaited<ReturnType<typeof pluginsGetPluginsList>>,
@@ -620,7 +648,9 @@ export function usePluginsGetPluginsList<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError>
+}
 /** @summary Get Plugins List */
 export function usePluginsGetPluginsList<
   TData = Awaited<ReturnType<typeof pluginsGetPluginsList>>,
@@ -634,7 +664,9 @@ export function usePluginsGetPluginsList<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError>
+}
 /** @summary Get Plugins List */
 export function usePluginsGetPluginsList<
   TData = Awaited<ReturnType<typeof pluginsGetPluginsList>>,
@@ -648,11 +680,13 @@ export function usePluginsGetPluginsList<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError>
+} {
   const queryOptions = getPluginsGetPluginsListQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -683,7 +717,7 @@ export const getPluginsGetPluginsListSuspenseQueryOptions = <
     Awaited<ReturnType<typeof pluginsGetPluginsList>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError> } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -709,7 +743,9 @@ export function usePluginsGetPluginsListSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError>
+}
 /** @summary Get Plugins List */
 export function usePluginsGetPluginsListSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetPluginsList>>,
@@ -723,7 +759,9 @@ export function usePluginsGetPluginsListSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError>
+}
 /** @summary Get Plugins List */
 export function usePluginsGetPluginsListSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetPluginsList>>,
@@ -737,7 +775,9 @@ export function usePluginsGetPluginsListSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError>
+}
 /** @summary Get Plugins List */
 export function usePluginsGetPluginsListSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetPluginsList>>,
@@ -751,13 +791,15 @@ export function usePluginsGetPluginsListSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError>
+} {
   const queryOptions = getPluginsGetPluginsListSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginsList>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -786,7 +828,12 @@ export const pluginsGetPluginSettings = async (
 }
 
 export const getPluginsGetPluginSettingsQueryKey = (pluginName: string) => {
-  return [`${BitcartApiConfig.baseUrl}/plugins/settings/${pluginName}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/plugins/settings/${pluginName}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof pluginsGetPluginSettings>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getPluginsGetPluginSettingsQueryOptions = <
@@ -816,7 +863,7 @@ export const getPluginsGetPluginSettingsQueryOptions = <
     enabled: pluginName !== null && pluginName !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
   }
 }
 
@@ -850,7 +897,9 @@ export function usePluginsGetPluginSettings<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
+}
 /** @summary Get Plugin Settings */
 export function usePluginsGetPluginSettings<
   TData = Awaited<ReturnType<typeof pluginsGetPluginSettings>>,
@@ -873,7 +922,9 @@ export function usePluginsGetPluginSettings<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
+}
 /** @summary Get Plugin Settings */
 export function usePluginsGetPluginSettings<
   TData = Awaited<ReturnType<typeof pluginsGetPluginSettings>>,
@@ -888,7 +939,9 @@ export function usePluginsGetPluginSettings<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
+}
 /** @summary Get Plugin Settings */
 export function usePluginsGetPluginSettings<
   TData = Awaited<ReturnType<typeof pluginsGetPluginSettings>>,
@@ -903,11 +956,13 @@ export function usePluginsGetPluginSettings<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
+} {
   const queryOptions = getPluginsGetPluginSettingsQueryOptions(pluginName, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -942,7 +997,9 @@ export const getPluginsGetPluginSettingsSuspenseQueryOptions = <
     Awaited<ReturnType<typeof pluginsGetPluginSettings>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -969,7 +1026,9 @@ export function usePluginsGetPluginSettingsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
+}
 /** @summary Get Plugin Settings */
 export function usePluginsGetPluginSettingsSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetPluginSettings>>,
@@ -984,7 +1043,9 @@ export function usePluginsGetPluginSettingsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
+}
 /** @summary Get Plugin Settings */
 export function usePluginsGetPluginSettingsSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetPluginSettings>>,
@@ -999,7 +1060,9 @@ export function usePluginsGetPluginSettingsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
+}
 /** @summary Get Plugin Settings */
 export function usePluginsGetPluginSettingsSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetPluginSettings>>,
@@ -1014,13 +1077,15 @@ export function usePluginsGetPluginSettingsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError>
+} {
   const queryOptions = getPluginsGetPluginSettingsSuspenseQueryOptions(pluginName, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetPluginSettings>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1155,7 +1220,12 @@ export const pluginsGetLicenses = async (
 }
 
 export const getPluginsGetLicensesQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/plugins/licenses`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/plugins/licenses`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof pluginsGetLicenses>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getPluginsGetLicensesQueryOptions = <
@@ -1177,7 +1247,7 @@ export const getPluginsGetLicensesQueryOptions = <
     Awaited<ReturnType<typeof pluginsGetLicenses>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError> }
 }
 
 export type PluginsGetLicensesQueryResult = NonNullable<
@@ -1204,7 +1274,9 @@ export function usePluginsGetLicenses<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
+}
 /** @summary Get Licenses */
 export function usePluginsGetLicenses<
   TData = Awaited<ReturnType<typeof pluginsGetLicenses>>,
@@ -1226,7 +1298,9 @@ export function usePluginsGetLicenses<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
+}
 /** @summary Get Licenses */
 export function usePluginsGetLicenses<
   TData = Awaited<ReturnType<typeof pluginsGetLicenses>>,
@@ -1238,7 +1312,9 @@ export function usePluginsGetLicenses<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
+}
 /** @summary Get Licenses */
 export function usePluginsGetLicenses<
   TData = Awaited<ReturnType<typeof pluginsGetLicenses>>,
@@ -1250,11 +1326,13 @@ export function usePluginsGetLicenses<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
+} {
   const queryOptions = getPluginsGetLicensesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1282,7 +1360,7 @@ export const getPluginsGetLicensesSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof pluginsGetLicenses>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1309,7 +1387,9 @@ export function usePluginsGetLicensesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
+}
 /** @summary Get Licenses */
 export function usePluginsGetLicensesSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetLicenses>>,
@@ -1323,7 +1403,9 @@ export function usePluginsGetLicensesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
+}
 /** @summary Get Licenses */
 export function usePluginsGetLicensesSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetLicenses>>,
@@ -1337,7 +1419,9 @@ export function usePluginsGetLicensesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
+}
 /** @summary Get Licenses */
 export function usePluginsGetLicensesSuspense<
   TData = Awaited<ReturnType<typeof pluginsGetLicenses>>,
@@ -1351,13 +1435,15 @@ export function usePluginsGetLicensesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError>
+} {
   const queryOptions = getPluginsGetLicensesSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof pluginsGetLicenses>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

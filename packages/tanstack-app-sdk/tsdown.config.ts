@@ -20,6 +20,6 @@ export default defineConfig({
   outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
   plugins: [reactCompilerPlugin()],
   sourcemap: true,
-  tsconfig: "./tsconfig.lib.json",
+  tsconfig: "./src/tsconfig.json",
   unbundle: true,
 })

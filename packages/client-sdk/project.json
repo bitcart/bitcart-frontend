@@ -38,7 +38,13 @@
     },
 
     "typecheck": {
-      "dependsOn": ["generate:api", "^build", "^typecheck"]
+      "dependsOn": ["generate:api", "^build", "^typecheck"],
+      "executor": "nx:run-commands",
+
+      "options": {
+        "command": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p src/tsconfig.json && tsrs --noEmit -p tests/tsconfig.json && tsrs --noEmit -p scripts/tsconfig.json",
+        "cwd": "packages/client-sdk"
+      }
     },
 
     "lint:check": {

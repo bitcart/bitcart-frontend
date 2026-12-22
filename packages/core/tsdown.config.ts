@@ -21,6 +21,6 @@ export default defineConfig({
   hooks: staleOutputRemovalHooks,
   outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
   sourcemap: true,
-  tsconfig: "./tsconfig.lib.json",
+  tsconfig: "./src/tsconfig.json",
   unbundle: true,
 })

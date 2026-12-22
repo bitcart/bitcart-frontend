@@ -35,6 +35,6 @@ export default defineConfig({
   ],
 
   sourcemap: true,
-  tsconfig: "./tsconfig.json",
+  tsconfig: "./src/tsconfig.json",
   unbundle: true,
 })

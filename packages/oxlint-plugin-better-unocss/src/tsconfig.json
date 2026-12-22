@@ -5,14 +5,14 @@
   ],
 
   "compilerOptions": {
-    "rootDir": "./src",
-    "outDir": "./dist",
     "isolatedDeclarations": true,
 
     "paths": {
-      "#/*": ["./src/*"]
+      "#/*": ["./*"],
+      "#package/*": ["../*"]
     }
   },
 
-  "include": ["src"]
+  "exclude": ["**/*.spec.ts", "**/*.spec.tsx"],
+  "include": ["."]
 }

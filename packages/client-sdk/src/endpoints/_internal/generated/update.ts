@@ -67,7 +67,12 @@ export const updateCheckUpdates = async (
 }
 
 export const getUpdateCheckUpdatesQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/update/check`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/update/check`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof updateCheckUpdates>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getUpdateCheckUpdatesQueryOptions = <
@@ -89,7 +94,7 @@ export const getUpdateCheckUpdatesQueryOptions = <
     Awaited<ReturnType<typeof updateCheckUpdates>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError> }
 }
 
 export type UpdateCheckUpdatesQueryResult = NonNullable<
@@ -116,7 +121,9 @@ export function useUpdateCheckUpdates<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
+}
 /** @summary Check Updates */
 export function useUpdateCheckUpdates<
   TData = Awaited<ReturnType<typeof updateCheckUpdates>>,
@@ -138,7 +145,9 @@ export function useUpdateCheckUpdates<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
+}
 /** @summary Check Updates */
 export function useUpdateCheckUpdates<
   TData = Awaited<ReturnType<typeof updateCheckUpdates>>,
@@ -150,7 +159,9 @@ export function useUpdateCheckUpdates<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
+}
 /** @summary Check Updates */
 export function useUpdateCheckUpdates<
   TData = Awaited<ReturnType<typeof updateCheckUpdates>>,
@@ -162,11 +173,13 @@ export function useUpdateCheckUpdates<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
+} {
   const queryOptions = getUpdateCheckUpdatesQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -194,7 +207,7 @@ export const getUpdateCheckUpdatesSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof updateCheckUpdates>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -221,7 +234,9 @@ export function useUpdateCheckUpdatesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
+}
 /** @summary Check Updates */
 export function useUpdateCheckUpdatesSuspense<
   TData = Awaited<ReturnType<typeof updateCheckUpdates>>,
@@ -235,7 +250,9 @@ export function useUpdateCheckUpdatesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
+}
 /** @summary Check Updates */
 export function useUpdateCheckUpdatesSuspense<
   TData = Awaited<ReturnType<typeof updateCheckUpdates>>,
@@ -249,7 +266,9 @@ export function useUpdateCheckUpdatesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
+}
 /** @summary Check Updates */
 export function useUpdateCheckUpdatesSuspense<
   TData = Awaited<ReturnType<typeof updateCheckUpdates>>,
@@ -263,13 +282,15 @@ export function useUpdateCheckUpdatesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError>
+} {
   const queryOptions = getUpdateCheckUpdatesSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof updateCheckUpdates>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

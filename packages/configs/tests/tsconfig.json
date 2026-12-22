@@ -1,0 +1,14 @@
+{
+  "extends": "../src/by-target-platform/nodejs-ts.json",
+
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+
+    "paths": {
+      "#tests/*": ["../tests/*"]
+    }
+  },
+
+  "include": ["."]
+}

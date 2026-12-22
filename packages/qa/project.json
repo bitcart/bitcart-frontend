@@ -1,0 +1,16 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@bitcart/qa",
+
+  "targets": {
+    "typecheck": {
+      "dependsOn": ["^build", "^typecheck"],
+      "executor": "nx:run-commands",
+
+      "options": {
+        "command": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p src/tsconfig.json",
+        "cwd": "packages/qa"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@bitcart/tanstack-app-sdk",
+
+  "targets": {
+    "typecheck": {
+      "dependsOn": ["^build", "^typecheck"],
+      "executor": "nx:run-commands",
+
+      "options": {
+        "command": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p src/tsconfig.json && tsrs --noEmit -p tests/tsconfig.json",
+        "cwd": "packages/tanstack-app-sdk"
+      }
+    }
+  }
+}

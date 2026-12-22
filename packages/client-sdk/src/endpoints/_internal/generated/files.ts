@@ -136,7 +136,12 @@ export const filesListItems = async (
 }
 
 export const getFilesListItemsQueryKey = (params?: FilesListItemsParams) => {
-  return [`${BitcartApiConfig.baseUrl}/files`, ...(params ? [params] : [])] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/files`, ...(params ? [params] : [])] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof filesListItems>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getFilesListItemsQueryOptions = <
@@ -161,7 +166,7 @@ export const getFilesListItemsQueryOptions = <
     Awaited<ReturnType<typeof filesListItems>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError> }
 }
 
 export type FilesListItemsQueryResult = NonNullable<Awaited<ReturnType<typeof filesListItems>>>
@@ -190,7 +195,9 @@ export function useFilesListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
+}
 /** @summary List Items */
 export function useFilesListItems<
   TData = Awaited<ReturnType<typeof filesListItems>>,
@@ -211,7 +218,9 @@ export function useFilesListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
+}
 /** @summary List Items */
 export function useFilesListItems<
   TData = Awaited<ReturnType<typeof filesListItems>>,
@@ -224,7 +233,9 @@ export function useFilesListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
+}
 /** @summary List Items */
 export function useFilesListItems<
   TData = Awaited<ReturnType<typeof filesListItems>>,
@@ -237,11 +248,13 @@ export function useFilesListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
+} {
   const queryOptions = getFilesListItemsQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -272,7 +285,7 @@ export const getFilesListItemsSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof filesListItems>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -300,7 +313,9 @@ export function useFilesListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
+}
 /** @summary List Items */
 export function useFilesListItemsSuspense<
   TData = Awaited<ReturnType<typeof filesListItems>>,
@@ -315,7 +330,9 @@ export function useFilesListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
+}
 /** @summary List Items */
 export function useFilesListItemsSuspense<
   TData = Awaited<ReturnType<typeof filesListItems>>,
@@ -330,7 +347,9 @@ export function useFilesListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
+}
 /** @summary List Items */
 export function useFilesListItemsSuspense<
   TData = Awaited<ReturnType<typeof filesListItems>>,
@@ -345,13 +364,15 @@ export function useFilesListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError>
+} {
   const queryOptions = getFilesListItemsSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesListItems>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -486,7 +507,12 @@ export const filesGetCount = async (
 }
 
 export const getFilesGetCountQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/files/count`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/files/count`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof filesGetCount>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getFilesGetCountQueryOptions = <
@@ -508,7 +534,7 @@ export const getFilesGetCountQueryOptions = <
     Awaited<ReturnType<typeof filesGetCount>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError> }
 }
 
 export type FilesGetCountQueryResult = NonNullable<Awaited<ReturnType<typeof filesGetCount>>>
@@ -533,7 +559,9 @@ export function useFilesGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useFilesGetCount<
   TData = Awaited<ReturnType<typeof filesGetCount>>,
@@ -553,7 +581,9 @@ export function useFilesGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useFilesGetCount<
   TData = Awaited<ReturnType<typeof filesGetCount>>,
@@ -565,7 +595,9 @@ export function useFilesGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useFilesGetCount<
   TData = Awaited<ReturnType<typeof filesGetCount>>,
@@ -577,11 +609,13 @@ export function useFilesGetCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
+} {
   const queryOptions = getFilesGetCountQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -607,7 +641,7 @@ export const getFilesGetCountSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof filesGetCount>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -631,7 +665,9 @@ export function useFilesGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useFilesGetCountSuspense<
   TData = Awaited<ReturnType<typeof filesGetCount>>,
@@ -645,7 +681,9 @@ export function useFilesGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useFilesGetCountSuspense<
   TData = Awaited<ReturnType<typeof filesGetCount>>,
@@ -659,7 +697,9 @@ export function useFilesGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
+}
 /** @summary Get Count */
 export function useFilesGetCountSuspense<
   TData = Awaited<ReturnType<typeof filesGetCount>>,
@@ -673,13 +713,15 @@ export function useFilesGetCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError>
+} {
   const queryOptions = getFilesGetCountSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetCount>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -710,7 +752,12 @@ export const filesGetItem = async (
 }
 
 export const getFilesGetItemQueryKey = (itemId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/files/${itemId}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/files/${itemId}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof filesGetItem>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getFilesGetItemQueryOptions = <
@@ -737,7 +784,7 @@ export const getFilesGetItemQueryOptions = <
     enabled: itemId !== null && itemId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof filesGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
   }
 }
 
@@ -767,7 +814,9 @@ export function useFilesGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useFilesGetItem<
   TData = Awaited<ReturnType<typeof filesGetItem>>,
@@ -788,7 +837,9 @@ export function useFilesGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useFilesGetItem<
   TData = Awaited<ReturnType<typeof filesGetItem>>,
@@ -801,7 +852,9 @@ export function useFilesGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useFilesGetItem<
   TData = Awaited<ReturnType<typeof filesGetItem>>,
@@ -814,11 +867,13 @@ export function useFilesGetItem<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
+} {
   const queryOptions = getFilesGetItemQueryOptions(itemId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -849,7 +904,7 @@ export const getFilesGetItemSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof filesGetItem>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -873,7 +928,9 @@ export function useFilesGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useFilesGetItemSuspense<
   TData = Awaited<ReturnType<typeof filesGetItem>>,
@@ -888,7 +945,9 @@ export function useFilesGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useFilesGetItemSuspense<
   TData = Awaited<ReturnType<typeof filesGetItem>>,
@@ -903,7 +962,9 @@ export function useFilesGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
+}
 /** @summary Get Item */
 export function useFilesGetItemSuspense<
   TData = Awaited<ReturnType<typeof filesGetItem>>,
@@ -918,13 +979,15 @@ export function useFilesGetItemSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError>
+} {
   const queryOptions = getFilesGetItemSuspenseQueryOptions(itemId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesGetItem>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1263,7 +1326,12 @@ export const filesHandleFile = async (
 }
 
 export const getFilesHandleFileQueryKey = (modelId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/files/handle/${modelId}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/files/handle/${modelId}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof filesHandleFile>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getFilesHandleFileQueryOptions = <
@@ -1290,7 +1358,7 @@ export const getFilesHandleFileQueryOptions = <
     enabled: modelId !== null && modelId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof filesHandleFile>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
   }
 }
 
@@ -1320,7 +1388,9 @@ export function useFilesHandleFile<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
+}
 /** @summary Handle File */
 export function useFilesHandleFile<
   TData = Awaited<ReturnType<typeof filesHandleFile>>,
@@ -1341,7 +1411,9 @@ export function useFilesHandleFile<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
+}
 /** @summary Handle File */
 export function useFilesHandleFile<
   TData = Awaited<ReturnType<typeof filesHandleFile>>,
@@ -1354,7 +1426,9 @@ export function useFilesHandleFile<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
+}
 /** @summary Handle File */
 export function useFilesHandleFile<
   TData = Awaited<ReturnType<typeof filesHandleFile>>,
@@ -1367,11 +1441,13 @@ export function useFilesHandleFile<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
+} {
   const queryOptions = getFilesHandleFileQueryOptions(modelId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1402,7 +1478,7 @@ export const getFilesHandleFileSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof filesHandleFile>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1430,7 +1506,9 @@ export function useFilesHandleFileSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
+}
 /** @summary Handle File */
 export function useFilesHandleFileSuspense<
   TData = Awaited<ReturnType<typeof filesHandleFile>>,
@@ -1445,7 +1523,9 @@ export function useFilesHandleFileSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
+}
 /** @summary Handle File */
 export function useFilesHandleFileSuspense<
   TData = Awaited<ReturnType<typeof filesHandleFile>>,
@@ -1460,7 +1540,9 @@ export function useFilesHandleFileSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
+}
 /** @summary Handle File */
 export function useFilesHandleFileSuspense<
   TData = Awaited<ReturnType<typeof filesHandleFile>>,
@@ -1475,13 +1557,15 @@ export function useFilesHandleFileSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError>
+} {
   const queryOptions = getFilesHandleFileSuspenseQueryOptions(modelId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof filesHandleFile>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

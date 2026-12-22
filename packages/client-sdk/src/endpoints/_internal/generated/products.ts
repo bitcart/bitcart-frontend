@@ -138,7 +138,15 @@ export const productsCategories = async (
 }
 
 export const getProductsCategoriesQueryKey = (params?: ProductsCategoriesParams) => {
-  return [`${BitcartApiConfig.baseUrl}/products/categories`, ...(params ? [params] : [])] as const
+  const queryKey = [
+    `${BitcartApiConfig.baseUrl}/products/categories`,
+    ...(params ? [params] : []),
+  ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof productsCategories>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getProductsCategoriesQueryOptions = <
@@ -163,7 +171,7 @@ export const getProductsCategoriesQueryOptions = <
     Awaited<ReturnType<typeof productsCategories>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError> }
 }
 
 export type ProductsCategoriesQueryResult = NonNullable<
@@ -194,7 +202,9 @@ export function useProductsCategories<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
+}
 /** @summary Categories */
 export function useProductsCategories<
   TData = Awaited<ReturnType<typeof productsCategories>>,
@@ -217,7 +227,9 @@ export function useProductsCategories<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
+}
 /** @summary Categories */
 export function useProductsCategories<
   TData = Awaited<ReturnType<typeof productsCategories>>,
@@ -230,7 +242,9 @@ export function useProductsCategories<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
+}
 /** @summary Categories */
 export function useProductsCategories<
   TData = Awaited<ReturnType<typeof productsCategories>>,
@@ -243,11 +257,13 @@ export function useProductsCategories<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
+} {
   const queryOptions = getProductsCategoriesQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -278,7 +294,7 @@ export const getProductsCategoriesSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof productsCategories>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -306,7 +322,9 @@ export function useProductsCategoriesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
+}
 /** @summary Categories */
 export function useProductsCategoriesSuspense<
   TData = Awaited<ReturnType<typeof productsCategories>>,
@@ -321,7 +339,9 @@ export function useProductsCategoriesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
+}
 /** @summary Categories */
 export function useProductsCategoriesSuspense<
   TData = Awaited<ReturnType<typeof productsCategories>>,
@@ -336,7 +356,9 @@ export function useProductsCategoriesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
+}
 /** @summary Categories */
 export function useProductsCategoriesSuspense<
   TData = Awaited<ReturnType<typeof productsCategories>>,
@@ -351,13 +373,15 @@ export function useProductsCategoriesSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError>
+} {
   const queryOptions = getProductsCategoriesSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsCategories>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -402,7 +426,15 @@ export const productsGetMaxProductPrice = async (
 export const getProductsGetMaxProductPriceQueryKey = (
   params?: ProductsGetMaxProductPriceParams,
 ) => {
-  return [`${BitcartApiConfig.baseUrl}/products/maxprice`, ...(params ? [params] : [])] as const
+  const queryKey = [
+    `${BitcartApiConfig.baseUrl}/products/maxprice`,
+    ...(params ? [params] : []),
+  ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof productsGetMaxProductPrice>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getProductsGetMaxProductPriceQueryOptions = <
@@ -430,7 +462,9 @@ export const getProductsGetMaxProductPriceQueryOptions = <
     Awaited<ReturnType<typeof productsGetMaxProductPrice>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+  }
 }
 
 export type ProductsGetMaxProductPriceQueryResult = NonNullable<
@@ -463,7 +497,9 @@ export function useProductsGetMaxProductPrice<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+}
 /** @summary Get Max Product Price */
 export function useProductsGetMaxProductPrice<
   TData = Awaited<ReturnType<typeof productsGetMaxProductPrice>>,
@@ -486,7 +522,9 @@ export function useProductsGetMaxProductPrice<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+}
 /** @summary Get Max Product Price */
 export function useProductsGetMaxProductPrice<
   TData = Awaited<ReturnType<typeof productsGetMaxProductPrice>>,
@@ -501,7 +539,9 @@ export function useProductsGetMaxProductPrice<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+}
 /** @summary Get Max Product Price */
 export function useProductsGetMaxProductPrice<
   TData = Awaited<ReturnType<typeof productsGetMaxProductPrice>>,
@@ -516,11 +556,13 @@ export function useProductsGetMaxProductPrice<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+} {
   const queryOptions = getProductsGetMaxProductPriceQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -555,7 +597,9 @@ export const getProductsGetMaxProductPriceSuspenseQueryOptions = <
     Awaited<ReturnType<typeof productsGetMaxProductPrice>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -582,7 +626,9 @@ export function useProductsGetMaxProductPriceSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+}
 /** @summary Get Max Product Price */
 export function useProductsGetMaxProductPriceSuspense<
   TData = Awaited<ReturnType<typeof productsGetMaxProductPrice>>,
@@ -597,7 +643,9 @@ export function useProductsGetMaxProductPriceSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+}
 /** @summary Get Max Product Price */
 export function useProductsGetMaxProductPriceSuspense<
   TData = Awaited<ReturnType<typeof productsGetMaxProductPrice>>,
@@ -612,7 +660,9 @@ export function useProductsGetMaxProductPriceSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+}
 /** @summary Get Max Product Price */
 export function useProductsGetMaxProductPriceSuspense<
   TData = Awaited<ReturnType<typeof productsGetMaxProductPrice>>,
@@ -627,13 +677,17 @@ export function useProductsGetMaxProductPriceSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+} {
   const queryOptions = getProductsGetMaxProductPriceSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetMaxProductPrice>>, TError>
+  }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1115,7 +1169,12 @@ export const productsListItems = async (
 }
 
 export const getProductsListItemsQueryKey = (params?: ProductsListItemsParams) => {
-  return [`${BitcartApiConfig.baseUrl}/products`, ...(params ? [params] : [])] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/products`, ...(params ? [params] : [])] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof productsListItems>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getProductsListItemsQueryOptions = <
@@ -1140,7 +1199,7 @@ export const getProductsListItemsQueryOptions = <
     Awaited<ReturnType<typeof productsListItems>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError> }
 }
 
 export type ProductsListItemsQueryResult = NonNullable<
@@ -1171,7 +1230,9 @@ export function useProductsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
+}
 /** @summary List Items */
 export function useProductsListItems<
   TData = Awaited<ReturnType<typeof productsListItems>>,
@@ -1192,7 +1253,9 @@ export function useProductsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
+}
 /** @summary List Items */
 export function useProductsListItems<
   TData = Awaited<ReturnType<typeof productsListItems>>,
@@ -1205,7 +1268,9 @@ export function useProductsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
+}
 /** @summary List Items */
 export function useProductsListItems<
   TData = Awaited<ReturnType<typeof productsListItems>>,
@@ -1218,11 +1283,13 @@ export function useProductsListItems<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
+} {
   const queryOptions = getProductsListItemsQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1253,7 +1320,7 @@ export const getProductsListItemsSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof productsListItems>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1281,7 +1348,9 @@ export function useProductsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
+}
 /** @summary List Items */
 export function useProductsListItemsSuspense<
   TData = Awaited<ReturnType<typeof productsListItems>>,
@@ -1296,7 +1365,9 @@ export function useProductsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
+}
 /** @summary List Items */
 export function useProductsListItemsSuspense<
   TData = Awaited<ReturnType<typeof productsListItems>>,
@@ -1311,7 +1382,9 @@ export function useProductsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
+}
 /** @summary List Items */
 export function useProductsListItemsSuspense<
   TData = Awaited<ReturnType<typeof productsListItems>>,
@@ -1326,13 +1399,15 @@ export function useProductsListItemsSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError>
+} {
   const queryOptions = getProductsListItemsSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsListItems>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1376,7 +1451,15 @@ export const productsProductsCount = async (
 }
 
 export const getProductsProductsCountQueryKey = (params?: ProductsProductsCountParams) => {
-  return [`${BitcartApiConfig.baseUrl}/products/count`, ...(params ? [params] : [])] as const
+  const queryKey = [
+    `${BitcartApiConfig.baseUrl}/products/count`,
+    ...(params ? [params] : []),
+  ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof productsProductsCount>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getProductsProductsCountQueryOptions = <
@@ -1403,7 +1486,7 @@ export const getProductsProductsCountQueryOptions = <
     Awaited<ReturnType<typeof productsProductsCount>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError> }
 }
 
 export type ProductsProductsCountQueryResult = NonNullable<
@@ -1436,7 +1519,9 @@ export function useProductsProductsCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError>
+}
 /** @summary Products Count */
 export function useProductsProductsCount<
   TData = Awaited<ReturnType<typeof productsProductsCount>>,
@@ -1459,7 +1544,9 @@ export function useProductsProductsCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError>
+}
 /** @summary Products Count */
 export function useProductsProductsCount<
   TData = Awaited<ReturnType<typeof productsProductsCount>>,
@@ -1474,7 +1561,9 @@ export function useProductsProductsCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError>
+}
 /** @summary Products Count */
 export function useProductsProductsCount<
   TData = Awaited<ReturnType<typeof productsProductsCount>>,
@@ -1489,11 +1578,13 @@ export function useProductsProductsCount<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError>
+} {
   const queryOptions = getProductsProductsCountQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1527,7 +1618,7 @@ export const getProductsProductsCountSuspenseQueryOptions = <
     Awaited<ReturnType<typeof productsProductsCount>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError> } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -1554,7 +1645,9 @@ export function useProductsProductsCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError>
+}
 /** @summary Products Count */
 export function useProductsProductsCountSuspense<
   TData = Awaited<ReturnType<typeof productsProductsCount>>,
@@ -1569,7 +1662,9 @@ export function useProductsProductsCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError>
+}
 /** @summary Products Count */
 export function useProductsProductsCountSuspense<
   TData = Awaited<ReturnType<typeof productsProductsCount>>,
@@ -1584,7 +1679,9 @@ export function useProductsProductsCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError>
+}
 /** @summary Products Count */
 export function useProductsProductsCountSuspense<
   TData = Awaited<ReturnType<typeof productsProductsCount>>,
@@ -1599,13 +1696,15 @@ export function useProductsProductsCountSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError>
+} {
   const queryOptions = getProductsProductsCountSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsProductsCount>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1650,7 +1749,15 @@ export const getProductsGetProductQueryKey = (
   modelId: string,
   params?: ProductsGetProductParams,
 ) => {
-  return [`${BitcartApiConfig.baseUrl}/products/${modelId}`, ...(params ? [params] : [])] as const
+  const queryKey = [
+    `${BitcartApiConfig.baseUrl}/products/${modelId}`,
+    ...(params ? [params] : []),
+  ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof productsGetProduct>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getProductsGetProductQueryOptions = <
@@ -1678,7 +1785,7 @@ export const getProductsGetProductQueryOptions = <
     enabled: modelId !== null && modelId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof productsGetProduct>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
   }
 }
 
@@ -1711,7 +1818,9 @@ export function useProductsGetProduct<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
+}
 /** @summary Get Product */
 export function useProductsGetProduct<
   TData = Awaited<ReturnType<typeof productsGetProduct>>,
@@ -1735,7 +1844,9 @@ export function useProductsGetProduct<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
+}
 /** @summary Get Product */
 export function useProductsGetProduct<
   TData = Awaited<ReturnType<typeof productsGetProduct>>,
@@ -1749,7 +1860,9 @@ export function useProductsGetProduct<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
+}
 /** @summary Get Product */
 export function useProductsGetProduct<
   TData = Awaited<ReturnType<typeof productsGetProduct>>,
@@ -1763,11 +1876,13 @@ export function useProductsGetProduct<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
+} {
   const queryOptions = getProductsGetProductQueryOptions(modelId, params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1799,7 +1914,7 @@ export const getProductsGetProductSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof productsGetProduct>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1828,7 +1943,9 @@ export function useProductsGetProductSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
+}
 /** @summary Get Product */
 export function useProductsGetProductSuspense<
   TData = Awaited<ReturnType<typeof productsGetProduct>>,
@@ -1844,7 +1961,9 @@ export function useProductsGetProductSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
+}
 /** @summary Get Product */
 export function useProductsGetProductSuspense<
   TData = Awaited<ReturnType<typeof productsGetProduct>>,
@@ -1860,7 +1979,9 @@ export function useProductsGetProductSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
+}
 /** @summary Get Product */
 export function useProductsGetProductSuspense<
   TData = Awaited<ReturnType<typeof productsGetProduct>>,
@@ -1876,13 +1997,15 @@ export function useProductsGetProductSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError>
+} {
   const queryOptions = getProductsGetProductSuspenseQueryOptions(modelId, params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof productsGetProduct>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

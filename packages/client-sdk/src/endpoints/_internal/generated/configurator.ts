@@ -211,7 +211,12 @@ export const configuratorGetDeployResult = async (
 }
 
 export const getConfiguratorGetDeployResultQueryKey = (deployId: string) => {
-  return [`${BitcartApiConfig.baseUrl}/configurator/deploy-result/${deployId}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/configurator/deploy-result/${deployId}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof configuratorGetDeployResult>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getConfiguratorGetDeployResultQueryOptions = <
@@ -241,7 +246,7 @@ export const getConfiguratorGetDeployResultQueryOptions = <
     enabled: deployId !== null && deployId !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
   }
 }
 
@@ -275,7 +280,9 @@ export function useConfiguratorGetDeployResult<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+}
 /** @summary Get Deploy Result */
 export function useConfiguratorGetDeployResult<
   TData = Awaited<ReturnType<typeof configuratorGetDeployResult>>,
@@ -298,7 +305,9 @@ export function useConfiguratorGetDeployResult<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+}
 /** @summary Get Deploy Result */
 export function useConfiguratorGetDeployResult<
   TData = Awaited<ReturnType<typeof configuratorGetDeployResult>>,
@@ -313,7 +322,9 @@ export function useConfiguratorGetDeployResult<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+}
 /** @summary Get Deploy Result */
 export function useConfiguratorGetDeployResult<
   TData = Awaited<ReturnType<typeof configuratorGetDeployResult>>,
@@ -328,11 +339,13 @@ export function useConfiguratorGetDeployResult<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+} {
   const queryOptions = getConfiguratorGetDeployResultQueryOptions(deployId, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -371,7 +384,9 @@ export const getConfiguratorGetDeployResultSuspenseQueryOptions = <
     Awaited<ReturnType<typeof configuratorGetDeployResult>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -402,7 +417,9 @@ export function useConfiguratorGetDeployResultSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+}
 /** @summary Get Deploy Result */
 export function useConfiguratorGetDeployResultSuspense<
   TData = Awaited<ReturnType<typeof configuratorGetDeployResult>>,
@@ -421,7 +438,9 @@ export function useConfiguratorGetDeployResultSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+}
 /** @summary Get Deploy Result */
 export function useConfiguratorGetDeployResultSuspense<
   TData = Awaited<ReturnType<typeof configuratorGetDeployResult>>,
@@ -440,7 +459,9 @@ export function useConfiguratorGetDeployResultSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+}
 /** @summary Get Deploy Result */
 export function useConfiguratorGetDeployResultSuspense<
   TData = Awaited<ReturnType<typeof configuratorGetDeployResult>>,
@@ -459,13 +480,17 @@ export function useConfiguratorGetDeployResultSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+} {
   const queryOptions = getConfiguratorGetDeployResultSuspenseQueryOptions(deployId, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorGetDeployResult>>, TError>
+  }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -611,10 +636,15 @@ export const configuratorCheckDnsEntry = async (
 }
 
 export const getConfiguratorCheckDnsEntryQueryKey = (params?: ConfiguratorCheckDnsEntryParams) => {
-  return [
+  const queryKey = [
     `${BitcartApiConfig.baseUrl}/configurator/dns-resolve`,
     ...(params ? [params] : []),
   ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof configuratorCheckDnsEntry>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getConfiguratorCheckDnsEntryQueryOptions = <
@@ -642,7 +672,7 @@ export const getConfiguratorCheckDnsEntryQueryOptions = <
     Awaited<ReturnType<typeof configuratorCheckDnsEntry>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError> }
 }
 
 export type ConfiguratorCheckDnsEntryQueryResult = NonNullable<
@@ -675,7 +705,9 @@ export function useConfiguratorCheckDnsEntry<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
+}
 /** @summary Check Dns Entry */
 export function useConfiguratorCheckDnsEntry<
   TData = Awaited<ReturnType<typeof configuratorCheckDnsEntry>>,
@@ -698,7 +730,9 @@ export function useConfiguratorCheckDnsEntry<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
+}
 /** @summary Check Dns Entry */
 export function useConfiguratorCheckDnsEntry<
   TData = Awaited<ReturnType<typeof configuratorCheckDnsEntry>>,
@@ -713,7 +747,9 @@ export function useConfiguratorCheckDnsEntry<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
+}
 /** @summary Check Dns Entry */
 export function useConfiguratorCheckDnsEntry<
   TData = Awaited<ReturnType<typeof configuratorCheckDnsEntry>>,
@@ -728,11 +764,13 @@ export function useConfiguratorCheckDnsEntry<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
+} {
   const queryOptions = getConfiguratorCheckDnsEntryQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -767,7 +805,9 @@ export const getConfiguratorCheckDnsEntrySuspenseQueryOptions = <
     Awaited<ReturnType<typeof configuratorCheckDnsEntry>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -794,7 +834,9 @@ export function useConfiguratorCheckDnsEntrySuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
+}
 /** @summary Check Dns Entry */
 export function useConfiguratorCheckDnsEntrySuspense<
   TData = Awaited<ReturnType<typeof configuratorCheckDnsEntry>>,
@@ -809,7 +851,9 @@ export function useConfiguratorCheckDnsEntrySuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
+}
 /** @summary Check Dns Entry */
 export function useConfiguratorCheckDnsEntrySuspense<
   TData = Awaited<ReturnType<typeof configuratorCheckDnsEntry>>,
@@ -824,7 +868,9 @@ export function useConfiguratorCheckDnsEntrySuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
+}
 /** @summary Check Dns Entry */
 export function useConfiguratorCheckDnsEntrySuspense<
   TData = Awaited<ReturnType<typeof configuratorCheckDnsEntry>>,
@@ -839,13 +885,15 @@ export function useConfiguratorCheckDnsEntrySuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError>
+} {
   const queryOptions = getConfiguratorCheckDnsEntrySuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof configuratorCheckDnsEntry>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

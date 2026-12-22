@@ -1,0 +1,15 @@
+{
+  "extends": ["@bitcart/configs/by-target-platform/nodejs-ts"],
+
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+
+    "paths": {
+      "#package/*": ["../*"],
+      "#tests/*": ["../tests/*"]
+    }
+  },
+
+  "include": ["."]
+}

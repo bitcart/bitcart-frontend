@@ -69,7 +69,12 @@ export const cryptosGetCryptos = async (
 }
 
 export const getCryptosGetCryptosQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/cryptos`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/cryptos`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof cryptosGetCryptos>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getCryptosGetCryptosQueryOptions = <
@@ -91,7 +96,7 @@ export const getCryptosGetCryptosQueryOptions = <
     Awaited<ReturnType<typeof cryptosGetCryptos>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError> }
 }
 
 export type CryptosGetCryptosQueryResult = NonNullable<
@@ -118,7 +123,9 @@ export function useCryptosGetCryptos<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
+}
 /** @summary Get Cryptos */
 export function useCryptosGetCryptos<
   TData = Awaited<ReturnType<typeof cryptosGetCryptos>>,
@@ -138,7 +145,9 @@ export function useCryptosGetCryptos<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
+}
 /** @summary Get Cryptos */
 export function useCryptosGetCryptos<
   TData = Awaited<ReturnType<typeof cryptosGetCryptos>>,
@@ -150,7 +159,9 @@ export function useCryptosGetCryptos<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
+}
 /** @summary Get Cryptos */
 export function useCryptosGetCryptos<
   TData = Awaited<ReturnType<typeof cryptosGetCryptos>>,
@@ -162,11 +173,13 @@ export function useCryptosGetCryptos<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
+} {
   const queryOptions = getCryptosGetCryptosQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -194,7 +207,7 @@ export const getCryptosGetCryptosSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof cryptosGetCryptos>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -221,7 +234,9 @@ export function useCryptosGetCryptosSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
+}
 /** @summary Get Cryptos */
 export function useCryptosGetCryptosSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetCryptos>>,
@@ -235,7 +250,9 @@ export function useCryptosGetCryptosSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
+}
 /** @summary Get Cryptos */
 export function useCryptosGetCryptosSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetCryptos>>,
@@ -249,7 +266,9 @@ export function useCryptosGetCryptosSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
+}
 /** @summary Get Cryptos */
 export function useCryptosGetCryptosSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetCryptos>>,
@@ -263,13 +282,15 @@ export function useCryptosGetCryptosSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError>
+} {
   const queryOptions = getCryptosGetCryptosSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetCryptos>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -297,7 +318,12 @@ export const cryptosGetSupportedCryptos = async (
 }
 
 export const getCryptosGetSupportedCryptosQueryKey = () => {
-  return [`${BitcartApiConfig.baseUrl}/cryptos/supported`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/cryptos/supported`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>,
+    globalThis.Error & { info?: unknown; status?: number }
+  >
 }
 
 export const getCryptosGetSupportedCryptosQueryOptions = <
@@ -322,7 +348,9 @@ export const getCryptosGetSupportedCryptosQueryOptions = <
     Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+  }
 }
 
 export type CryptosGetSupportedCryptosQueryResult = NonNullable<
@@ -354,7 +382,9 @@ export function useCryptosGetSupportedCryptos<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+}
 /** @summary Get Supported Cryptos */
 export function useCryptosGetSupportedCryptos<
   TData = Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>,
@@ -376,7 +406,9 @@ export function useCryptosGetSupportedCryptos<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+}
 /** @summary Get Supported Cryptos */
 export function useCryptosGetSupportedCryptos<
   TData = Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>,
@@ -390,7 +422,9 @@ export function useCryptosGetSupportedCryptos<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+}
 /** @summary Get Supported Cryptos */
 export function useCryptosGetSupportedCryptos<
   TData = Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>,
@@ -404,11 +438,13 @@ export function useCryptosGetSupportedCryptos<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+} {
   const queryOptions = getCryptosGetSupportedCryptosQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -440,7 +476,9 @@ export const getCryptosGetSupportedCryptosSuspenseQueryOptions = <
     Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -466,7 +504,9 @@ export function useCryptosGetSupportedCryptosSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+}
 /** @summary Get Supported Cryptos */
 export function useCryptosGetSupportedCryptosSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>,
@@ -480,7 +520,9 @@ export function useCryptosGetSupportedCryptosSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+}
 /** @summary Get Supported Cryptos */
 export function useCryptosGetSupportedCryptosSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>,
@@ -494,7 +536,9 @@ export function useCryptosGetSupportedCryptosSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+}
 /** @summary Get Supported Cryptos */
 export function useCryptosGetSupportedCryptosSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>,
@@ -508,13 +552,17 @@ export function useCryptosGetSupportedCryptosSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+} {
   const queryOptions = getCryptosGetSupportedCryptosSuspenseQueryOptions(options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetSupportedCryptos>>, TError>
+  }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -558,7 +606,15 @@ export const cryptosRate = async (
 }
 
 export const getCryptosRateQueryKey = (params?: CryptosRateParams) => {
-  return [`${BitcartApiConfig.baseUrl}/cryptos/rate`, ...(params ? [params] : [])] as const
+  const queryKey = [
+    `${BitcartApiConfig.baseUrl}/cryptos/rate`,
+    ...(params ? [params] : []),
+  ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof cryptosRate>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getCryptosRateQueryOptions = <
@@ -583,7 +639,7 @@ export const getCryptosRateQueryOptions = <
     Awaited<ReturnType<typeof cryptosRate>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError> }
 }
 
 export type CryptosRateQueryResult = NonNullable<Awaited<ReturnType<typeof cryptosRate>>>
@@ -612,7 +668,9 @@ export function useCryptosRate<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
+}
 /** @summary Rate */
 export function useCryptosRate<
   TData = Awaited<ReturnType<typeof cryptosRate>>,
@@ -633,7 +691,9 @@ export function useCryptosRate<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
+}
 /** @summary Rate */
 export function useCryptosRate<
   TData = Awaited<ReturnType<typeof cryptosRate>>,
@@ -646,7 +706,9 @@ export function useCryptosRate<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
+}
 /** @summary Rate */
 export function useCryptosRate<
   TData = Awaited<ReturnType<typeof cryptosRate>>,
@@ -659,11 +721,13 @@ export function useCryptosRate<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
+} {
   const queryOptions = getCryptosRateQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -692,7 +756,7 @@ export const getCryptosRateSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof cryptosRate>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -716,7 +780,9 @@ export function useCryptosRateSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
+}
 /** @summary Rate */
 export function useCryptosRateSuspense<
   TData = Awaited<ReturnType<typeof cryptosRate>>,
@@ -729,7 +795,9 @@ export function useCryptosRateSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
+}
 /** @summary Rate */
 export function useCryptosRateSuspense<
   TData = Awaited<ReturnType<typeof cryptosRate>>,
@@ -742,7 +810,9 @@ export function useCryptosRateSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
+}
 /** @summary Rate */
 export function useCryptosRateSuspense<
   TData = Awaited<ReturnType<typeof cryptosRate>>,
@@ -755,13 +825,15 @@ export function useCryptosRateSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError>
+} {
   const queryOptions = getCryptosRateSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosRate>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -802,7 +874,15 @@ export const cryptosGetFiatlist = async (
 }
 
 export const getCryptosGetFiatlistQueryKey = (params?: CryptosGetFiatlistParams) => {
-  return [`${BitcartApiConfig.baseUrl}/cryptos/fiatlist`, ...(params ? [params] : [])] as const
+  const queryKey = [
+    `${BitcartApiConfig.baseUrl}/cryptos/fiatlist`,
+    ...(params ? [params] : []),
+  ] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof cryptosGetFiatlist>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getCryptosGetFiatlistQueryOptions = <
@@ -827,7 +907,7 @@ export const getCryptosGetFiatlistQueryOptions = <
     Awaited<ReturnType<typeof cryptosGetFiatlist>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError> }
 }
 
 export type CryptosGetFiatlistQueryResult = NonNullable<
@@ -858,7 +938,9 @@ export function useCryptosGetFiatlist<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
+}
 /** @summary Get Fiatlist */
 export function useCryptosGetFiatlist<
   TData = Awaited<ReturnType<typeof cryptosGetFiatlist>>,
@@ -881,7 +963,9 @@ export function useCryptosGetFiatlist<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
+}
 /** @summary Get Fiatlist */
 export function useCryptosGetFiatlist<
   TData = Awaited<ReturnType<typeof cryptosGetFiatlist>>,
@@ -894,7 +978,9 @@ export function useCryptosGetFiatlist<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
+}
 /** @summary Get Fiatlist */
 export function useCryptosGetFiatlist<
   TData = Awaited<ReturnType<typeof cryptosGetFiatlist>>,
@@ -907,11 +993,13 @@ export function useCryptosGetFiatlist<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
+} {
   const queryOptions = getCryptosGetFiatlistQueryOptions(params, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -942,7 +1030,7 @@ export const getCryptosGetFiatlistSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -970,7 +1058,9 @@ export function useCryptosGetFiatlistSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
+}
 /** @summary Get Fiatlist */
 export function useCryptosGetFiatlistSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetFiatlist>>,
@@ -985,7 +1075,9 @@ export function useCryptosGetFiatlistSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
+}
 /** @summary Get Fiatlist */
 export function useCryptosGetFiatlistSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetFiatlist>>,
@@ -1000,7 +1092,9 @@ export function useCryptosGetFiatlistSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
+}
 /** @summary Get Fiatlist */
 export function useCryptosGetFiatlistSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetFiatlist>>,
@@ -1015,13 +1109,15 @@ export function useCryptosGetFiatlistSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError>
+} {
   const queryOptions = getCryptosGetFiatlistSuspenseQueryOptions(params, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetFiatlist>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1050,7 +1146,12 @@ export const cryptosGetTokens = async (
 }
 
 export const getCryptosGetTokensQueryKey = (currency: string) => {
-  return [`${BitcartApiConfig.baseUrl}/cryptos/tokens/${currency}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/cryptos/tokens/${currency}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof cryptosGetTokens>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getCryptosGetTokensQueryOptions = <
@@ -1077,7 +1178,7 @@ export const getCryptosGetTokensQueryOptions = <
     enabled: currency !== null && currency !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof cryptosGetTokens>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
   }
 }
 
@@ -1107,7 +1208,9 @@ export function useCryptosGetTokens<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
+}
 /** @summary Get Tokens */
 export function useCryptosGetTokens<
   TData = Awaited<ReturnType<typeof cryptosGetTokens>>,
@@ -1128,7 +1231,9 @@ export function useCryptosGetTokens<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
+}
 /** @summary Get Tokens */
 export function useCryptosGetTokens<
   TData = Awaited<ReturnType<typeof cryptosGetTokens>>,
@@ -1141,7 +1246,9 @@ export function useCryptosGetTokens<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
+}
 /** @summary Get Tokens */
 export function useCryptosGetTokens<
   TData = Awaited<ReturnType<typeof cryptosGetTokens>>,
@@ -1154,11 +1261,13 @@ export function useCryptosGetTokens<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
+} {
   const queryOptions = getCryptosGetTokensQueryOptions(currency, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1189,7 +1298,7 @@ export const getCryptosGetTokensSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof cryptosGetTokens>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1217,7 +1326,9 @@ export function useCryptosGetTokensSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
+}
 /** @summary Get Tokens */
 export function useCryptosGetTokensSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetTokens>>,
@@ -1232,7 +1343,9 @@ export function useCryptosGetTokensSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
+}
 /** @summary Get Tokens */
 export function useCryptosGetTokensSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetTokens>>,
@@ -1247,7 +1360,9 @@ export function useCryptosGetTokensSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
+}
 /** @summary Get Tokens */
 export function useCryptosGetTokensSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetTokens>>,
@@ -1262,13 +1377,15 @@ export function useCryptosGetTokensSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError>
+} {
   const queryOptions = getCryptosGetTokensSuspenseQueryOptions(currency, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokens>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1297,7 +1414,12 @@ export const cryptosGetTokensAbi = async (
 }
 
 export const getCryptosGetTokensAbiQueryKey = (currency: string) => {
-  return [`${BitcartApiConfig.baseUrl}/cryptos/tokens/${currency}/abi`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/cryptos/tokens/${currency}/abi`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof cryptosGetTokensAbi>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getCryptosGetTokensAbiQueryOptions = <
@@ -1324,7 +1446,7 @@ export const getCryptosGetTokensAbiQueryOptions = <
     enabled: currency !== null && currency !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
   }
 }
 
@@ -1358,7 +1480,9 @@ export function useCryptosGetTokensAbi<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
+}
 /** @summary Get Tokens Abi */
 export function useCryptosGetTokensAbi<
   TData = Awaited<ReturnType<typeof cryptosGetTokensAbi>>,
@@ -1381,7 +1505,9 @@ export function useCryptosGetTokensAbi<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
+}
 /** @summary Get Tokens Abi */
 export function useCryptosGetTokensAbi<
   TData = Awaited<ReturnType<typeof cryptosGetTokensAbi>>,
@@ -1394,7 +1520,9 @@ export function useCryptosGetTokensAbi<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
+}
 /** @summary Get Tokens Abi */
 export function useCryptosGetTokensAbi<
   TData = Awaited<ReturnType<typeof cryptosGetTokensAbi>>,
@@ -1407,11 +1535,13 @@ export function useCryptosGetTokensAbi<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
+} {
   const queryOptions = getCryptosGetTokensAbiQueryOptions(currency, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1442,7 +1572,7 @@ export const getCryptosGetTokensAbiSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1470,7 +1600,9 @@ export function useCryptosGetTokensAbiSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
+}
 /** @summary Get Tokens Abi */
 export function useCryptosGetTokensAbiSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetTokensAbi>>,
@@ -1485,7 +1617,9 @@ export function useCryptosGetTokensAbiSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
+}
 /** @summary Get Tokens Abi */
 export function useCryptosGetTokensAbiSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetTokensAbi>>,
@@ -1500,7 +1634,9 @@ export function useCryptosGetTokensAbiSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
+}
 /** @summary Get Tokens Abi */
 export function useCryptosGetTokensAbiSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetTokensAbi>>,
@@ -1515,13 +1651,15 @@ export function useCryptosGetTokensAbiSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError>
+} {
   const queryOptions = getCryptosGetTokensAbiSuspenseQueryOptions(currency, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetTokensAbi>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1550,7 +1688,12 @@ export const cryptosGetDefaultExplorer = async (
 }
 
 export const getCryptosGetDefaultExplorerQueryKey = (currency: string) => {
-  return [`${BitcartApiConfig.baseUrl}/cryptos/explorer/${currency}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/cryptos/explorer/${currency}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getCryptosGetDefaultExplorerQueryOptions = <
@@ -1580,7 +1723,7 @@ export const getCryptosGetDefaultExplorerQueryOptions = <
     enabled: currency !== null && currency !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
   }
 }
 
@@ -1614,7 +1757,9 @@ export function useCryptosGetDefaultExplorer<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
+}
 /** @summary Get Default Explorer */
 export function useCryptosGetDefaultExplorer<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>,
@@ -1637,7 +1782,9 @@ export function useCryptosGetDefaultExplorer<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
+}
 /** @summary Get Default Explorer */
 export function useCryptosGetDefaultExplorer<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>,
@@ -1652,7 +1799,9 @@ export function useCryptosGetDefaultExplorer<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
+}
 /** @summary Get Default Explorer */
 export function useCryptosGetDefaultExplorer<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>,
@@ -1667,11 +1816,13 @@ export function useCryptosGetDefaultExplorer<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
+} {
   const queryOptions = getCryptosGetDefaultExplorerQueryOptions(currency, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1706,7 +1857,9 @@ export const getCryptosGetDefaultExplorerSuspenseQueryOptions = <
     Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>,
     TError,
     TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> } & {
+  > & {
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
+  } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
 }
@@ -1733,7 +1886,9 @@ export function useCryptosGetDefaultExplorerSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
+}
 /** @summary Get Default Explorer */
 export function useCryptosGetDefaultExplorerSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>,
@@ -1748,7 +1903,9 @@ export function useCryptosGetDefaultExplorerSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
+}
 /** @summary Get Default Explorer */
 export function useCryptosGetDefaultExplorerSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>,
@@ -1763,7 +1920,9 @@ export function useCryptosGetDefaultExplorerSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
+}
 /** @summary Get Default Explorer */
 export function useCryptosGetDefaultExplorerSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>,
@@ -1778,13 +1937,15 @@ export function useCryptosGetDefaultExplorerSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError>
+} {
   const queryOptions = getCryptosGetDefaultExplorerSuspenseQueryOptions(currency, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultExplorer>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }
@@ -1813,7 +1974,12 @@ export const cryptosGetDefaultRpc = async (
 }
 
 export const getCryptosGetDefaultRpcQueryKey = (currency: string) => {
-  return [`${BitcartApiConfig.baseUrl}/cryptos/rpc/${currency}`] as const
+  const queryKey = [`${BitcartApiConfig.baseUrl}/cryptos/rpc/${currency}`] as const
+  return queryKey as DataTag<
+    typeof queryKey,
+    Awaited<ReturnType<typeof cryptosGetDefaultRpc>>,
+    globalThis.Error & { info?: HTTPValidationError; status?: number }
+  >
 }
 
 export const getCryptosGetDefaultRpcQueryOptions = <
@@ -1842,7 +2008,7 @@ export const getCryptosGetDefaultRpcQueryOptions = <
     enabled: currency !== null && currency !== undefined,
     ...queryOptions,
   } as UseQueryOptions<Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
   }
 }
 
@@ -1876,7 +2042,9 @@ export function useCryptosGetDefaultRpc<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
+}
 /** @summary Get Default Rpc */
 export function useCryptosGetDefaultRpc<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultRpc>>,
@@ -1899,7 +2067,9 @@ export function useCryptosGetDefaultRpc<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
+}
 /** @summary Get Default Rpc */
 export function useCryptosGetDefaultRpc<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultRpc>>,
@@ -1914,7 +2084,9 @@ export function useCryptosGetDefaultRpc<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
+}
 /** @summary Get Default Rpc */
 export function useCryptosGetDefaultRpc<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultRpc>>,
@@ -1929,11 +2101,13 @@ export function useCryptosGetDefaultRpc<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
+} {
   const queryOptions = getCryptosGetDefaultRpcQueryOptions(currency, options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
   }
 
   return withQueryKey(query, queryOptions.queryKey)
@@ -1964,7 +2138,7 @@ export const getCryptosGetDefaultRpcSuspenseQueryOptions = <
     ...queryOptions,
     queryFn: queryOptions?.queryFn ?? queryFn,
   }) as UseSuspenseQueryOptions<Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError, TData> & {
-    queryKey: DataTag<QueryKey, TData, TError>
+    queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
   } & {
     throwOnError?: ((this: never, error: TError) => boolean) & { readonly __inferenceOnly: never }
   }
@@ -1992,7 +2166,9 @@ export function useCryptosGetDefaultRpcSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
+}
 /** @summary Get Default Rpc */
 export function useCryptosGetDefaultRpcSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultRpc>>,
@@ -2007,7 +2183,9 @@ export function useCryptosGetDefaultRpcSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
+}
 /** @summary Get Default Rpc */
 export function useCryptosGetDefaultRpcSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultRpc>>,
@@ -2022,7 +2200,9 @@ export function useCryptosGetDefaultRpcSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
+}
 /** @summary Get Default Rpc */
 export function useCryptosGetDefaultRpcSuspense<
   TData = Awaited<ReturnType<typeof cryptosGetDefaultRpc>>,
@@ -2037,13 +2217,15 @@ export function useCryptosGetDefaultRpcSuspense<
     fetcher?: typeof globalThis.fetch
   },
   queryClient?: QueryClient,
-): UseSuspenseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+): UseSuspenseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError>
+} {
   const queryOptions = getCryptosGetDefaultRpcSuspenseQueryOptions(currency, options)
 
   const query = useSuspenseQuery(queryOptions, queryClient) as UseSuspenseQueryResult<
     TData,
     TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> }
+  > & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof cryptosGetDefaultRpc>>, TError> }
 
   return withQueryKey(query, queryOptions.queryKey)
 }

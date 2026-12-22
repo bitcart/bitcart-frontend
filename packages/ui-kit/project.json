@@ -42,6 +42,16 @@
     "build": {
       "dependsOn": ["generate:coin-icons", "i18n:extract-locales", "^build"],
       "inputs": ["packageBuildInputs", "^packageBuildInputs", "packageCatalogs"]
+    },
+
+    "typecheck": {
+      "dependsOn": ["^build", "^typecheck"],
+      "executor": "nx:run-commands",
+
+      "options": {
+        "command": "tsrs --noEmit -p tsconfig.json && tsrs --noEmit -p src/tsconfig.json && tsrs --noEmit -p tests/tsconfig.json && tsrs --noEmit -p scripts/tsconfig.json",
+        "cwd": "packages/ui-kit"
+      }
     }
   }
 }
