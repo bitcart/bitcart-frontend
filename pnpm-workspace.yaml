@@ -148,22 +148,6 @@ overrides:
   # TODO: Remove once vike-react-query depends on react-error-boundary 6 (https://github.com/vikejs/vike-react)
   "vike-react-query>react-error-boundary": ^6.1.6
 
-  #* @qalisa/vike-plugin-sitemap@1.7.0 still declares `vite: ^6`, but its
-  #* source only uses stable Vite plugin APIs and works fine on vite 8.
-  # TODO: Remove once upstream widens the peer range (https://github.com/Qalisa/vike-plugin-sitemap)
-  "@qalisa/vike-plugin-sitemap>vite:peer": ^6 || ^8
-
-  #* nx@24.1.0 declares the `typescript` it already required at runtime as an optional peer. Its
-  #* TypeScript-only paths need TypeScript 6's programmatic API, and this workspace's project graph
-  #* doesn't reach them.
-  # TODO: Remove once nx supports TypeScript 7 (https://github.com/nrwl/nx/issues/36104)
-  "nx>typescript:peer": ^5.8.0 || ^6.0.0 || ^7
-
-  #* @vitejs/plugin-react, up to 6.3.0, caps `oxc-transform-react` below 0.157, but 0.157+ only
-  #* adds TypeScript options to the transform the React Compiler integration calls.
-  # TODO: Remove once upstream widens the peer range (https://github.com/vitejs/vite-plugin-react/issues/1437)
-  "@vitejs/plugin-react>oxc-transform-react:peer": ">=0.152.0"
-
 packageExtensions:
   dependency-cruiser:
     dependencies:
@@ -171,3 +155,22 @@ packageExtensions:
       #! ships. Against TS 7 it cruises zero modules and still reports success.
       # TODO: Remove once dependency-cruiser supports TypeScript 7 (https://github.com/sverweij/dependency-cruiser)
       typescript: npm:@typescript/typescript6@6.0.2
+
+# TODO: Move these back to `overrides` as `:peer` selectors once Renovate can parse them (https://github.com/renovatebot/renovate/issues/48740)
+peerDependencyRules:
+  allowedVersions:
+    #* @qalisa/vike-plugin-sitemap@1.7.0 still declares `vite: ^6`, but its
+    #* source only uses stable Vite plugin APIs and works fine on vite 8.
+    # TODO: Remove once upstream widens the peer range (https://github.com/Qalisa/vike-plugin-sitemap)
+    "@qalisa/vike-plugin-sitemap>vite": ^6 || ^8
+
+    #* nx@24.1.0 declares the `typescript` it already required at runtime as an optional peer. Its
+    #* TypeScript-only paths need TypeScript 6's programmatic API, and this workspace's project graph
+    #* doesn't reach them.
+    # TODO: Remove once nx supports TypeScript 7 (https://github.com/nrwl/nx/issues/36104)
+    "nx>typescript": ^5.8.0 || ^6.0.0 || ^7
+
+    #* @vitejs/plugin-react, up to 6.3.0, caps `oxc-transform-react` below 0.157, but 0.157+ only
+    #* adds TypeScript options to the transform the React Compiler integration calls.
+    # TODO: Remove once upstream widens the peer range (https://github.com/vitejs/vite-plugin-react/issues/1437)
+    "@vitejs/plugin-react>oxc-transform-react": ">=0.152.0"

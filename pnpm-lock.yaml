@@ -481,9 +481,6 @@ overrides:
   '@eslint/config-array>minimatch': ^11.0.10
   nx>minimatch: ^11.0.10
   vike-react-query>react-error-boundary: ^6.1.6
-  '@qalisa/vike-plugin-sitemap>vite:peer': ^6 || ^8
-  nx>typescript:peer: ^5.8.0 || ^6.0.0 || ^7
-  '@vitejs/plugin-react>oxc-transform-react:peer': '>=0.152.0'
 
 packageExtensionsChecksum: sha256-yO3rUISp2Y4ah1jg/R+Tkn/ZrTP8tMj6B0BkRdDGQqQ=
 
@@ -4194,7 +4191,7 @@ packages:
   '@qalisa/vike-plugin-sitemap@1.7.1':
     resolution: {integrity: sha512-5xMk2ZHDdm3tqyIwGxNjh+HDvbolyje7KAFEixcjll6Ew2+3UJPtkEPPe45DFvBSheVsoEDYV6+2r07y1QDlsg==}
     peerDependencies:
-      vite: ^6 || ^8
+      vite: ^6
 
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
@@ -5929,7 +5926,7 @@ packages:
     peerDependencies:
       '@rolldown/plugin-babel': ^0.1.7 || ^0.2.0 || ^0.3.0
       babel-plugin-react-compiler: ^1.0.0
-      oxc-transform-react: '>=0.152.0'
+      oxc-transform-react: '>=0.152.0 <0.157.0'
       vite: ^8.0.0
     peerDependenciesMeta:
       '@rolldown/plugin-babel':
@@ -7550,7 +7547,7 @@ packages:
     peerDependencies:
       '@swc-node/register': ^1.11.1
       '@swc/core': ^1.15.8
-      typescript: ^5.8.0 || ^6.0.0 || ^7
+      typescript: ^5.8.0 || ^6.0.0
     peerDependenciesMeta:
       '@swc-node/register':
         optional: true
