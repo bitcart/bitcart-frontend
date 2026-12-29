@@ -49,7 +49,7 @@ const TEMPLATE = `
       <button type="button" class="close" aria-label="Close">${CLOSE_ICON}</button>
       <div class="status" role="status">
         <div class="spinner"></div>
-        <span class="visually-hidden">Loading checkout\u2026</span>
+        <span class="visually-hidden">Loading checkout&#8230;</span>
         <p class="fallback" hidden>
           The checkout is taking longer than usual.
           <a target="_blank" rel="noopener">Open in new tab</a>
